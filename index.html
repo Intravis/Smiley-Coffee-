@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Smiley Coffee | Drink it. Smile :)</title>
+  <meta name="description" content="Smiley Coffee ร้านกาแฟและเครื่องดื่ม กาแฟอาราบิก้า 100% ชา น้ำปั่น โยเกิร์ต และอิตาเลียนโซดา เปิดทุกวัน 07:00 - 17:30 น. ซอยสุขสวัสดิ์ 30 ราษฎร์บูรณะ กรุงเทพฯ โทร 086-337-6712">
+  <meta property="og:title" content="Smiley Coffee | Drink it. Smile :)">
+  <meta property="og:description" content="กาแฟหอม ๆ น้ำปั่นเข้ม ๆ อร่อยเข้มข้น ยิ้มได้ทุกแก้ว">
+  <meta property="og:image" content="images/slide1.png">
+  <link rel="icon" href="images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
@@ -18,7 +23,7 @@
       --text: #3a2a25;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body { font-family: 'Kanit', sans-serif; color: var(--text); background: var(--cream); line-height: 1.6; }
     img { max-width: 100%; display: block; }
     a { text-decoration: none; color: inherit; }
@@ -51,6 +56,8 @@
     .menu a { color: #f3e6e0; font-size: .95rem; transition: color .2s; }
     .menu a:hover, .menu a.active { color: var(--pink); }
     .menu a.active { border-bottom: 2px solid var(--pink); padding-bottom: 4px; }
+    .skip-link { position: absolute; left: -999px; top: 8px; z-index: 500; background: var(--pink); color: #fff; padding: 8px 16px; border-radius: 8px; }
+    .skip-link:focus { left: 8px; }
     .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
 
     /* ===== Hero (สไลด์แบนเนอร์) ===== */
@@ -157,6 +164,7 @@
     .recommend .pic { position: relative; width: 100%; height: 340px; background: none; }
     .recommend .pic img { position: absolute; inset: 0; object-fit: contain; filter: drop-shadow(0 18px 20px rgba(59,31,23,.25)); transition: transform .4s ease; }
     .recommend .pic::before { font-size: 8rem; }
+    .recommend .pic:has(img)::before { content: none; }   /* มีรูปแล้ว ไม่ต้องแสดงอีโมจิด้านหลัง */
     .recommend .pic img, .recommend .pic::before { animation: float 3.5s ease-in-out infinite; }
     .recommend-box:hover .pic img { transform: scale(1.06) rotate(-3deg); }
     @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
@@ -195,17 +203,120 @@
     .about p { margin-bottom: 24px; color: #6b5a54; }
     .about .pic { height: 320px; border-radius: 24px; background: #e9d9d2; box-shadow: 0 12px 30px rgba(0,0,0,.12); }
 
-    /* ===== Footer ===== */
-    footer { background: var(--brown-dark); color: #f3e6e0; padding: 30px 0 20px; }
-    .contact { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 16px; margin-bottom: 20px; }
-    .contact a, .contact div { display: flex; align-items: center; gap: 10px; }
-    .contact .icon {
-      width: 36px; height: 36px; border-radius: 50%; background: var(--pink);
-      display: grid; place-items: center; font-size: 1rem;
+    /* ===== เมนูทั้งหมด ===== */
+    .menu-all { padding: 10px 0 80px; }
+    .cat-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+    .cat-tab {
+      font-family: inherit; font-size: 1rem; cursor: pointer; border: 2px solid var(--pink);
+      background: #fff; color: var(--pink); padding: 8px 22px; border-radius: 999px; transition: .25s;
     }
+    .cat-tab:hover { transform: translateY(-2px); }
+    .cat-tab.active { background: var(--pink); color: #fff; }
+    .cat-tab span { font-size: .85rem; opacity: .8; }
+    .menu-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .menu-card {
+      background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 24px rgba(59,31,23,.08);
+      transition: transform .3s, box-shadow .3s; animation: cardIn .5s ease both;
+    }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(59,31,23,.15); }
+    .menu-card .pic { aspect-ratio: 3 / 4; background: var(--pink-soft); }
+    .menu-card .pic img { transition: transform .5s; }
+    .menu-card:hover .pic img { transform: scale(1.07); }
+    .menu-card .info { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px 14px; }
+    .menu-card h3 { font-size: 1rem; font-weight: 500; color: var(--brown); line-height: 1.35; }
+    .menu-card .price-tag { flex-shrink: 0; background: var(--pink); color: #fff; font-weight: 600; padding: 2px 12px; border-radius: 999px; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+
+    /* ท็อปปิ้ง */
+    .topping { margin-top: 44px; background: #fff; border-radius: 24px; padding: 26px 30px; box-shadow: 0 8px 24px rgba(59,31,23,.06); text-align: center; }
+    .topping h3 { font-size: 1.4rem; color: var(--brown); margin-bottom: 14px; }
+    .topping-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .topping-list span { background: var(--pink-soft); color: var(--brown); padding: 6px 16px; border-radius: 999px; }
+    .topping-list b { color: var(--pink); margin-left: 4px; }
+
+    /* ===== จุดเด่นของร้าน ===== */
+    .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+    .highlight { background: #fff; border-radius: 18px; padding: 16px; text-align: center; box-shadow: 0 6px 18px rgba(59,31,23,.06); }
+    .highlight .ico { font-size: 1.8rem; }
+    .highlight strong { display: block; color: var(--brown); }
+    .highlight small { color: #8a7069; }
+
+    /* ===== แกลเลอรี ===== */
+    .gallery { padding: 0 0 80px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 14px; }
+    .gallery-grid .pic { border-radius: 20px; background: #f0e2dc; cursor: zoom-in; }
+    .gallery-grid .pic:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-grid .pic img { transition: transform .5s; }
+    .gallery-grid .pic:hover img { transform: scale(1.06); }
+    .lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(20,10,7,.88); display: none; place-items: center; padding: 30px; cursor: zoom-out; }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: 92vw; max-height: 88vh; border-radius: 16px; }
+
+    /* ===== วิธีสั่ง ===== */
+    .order { padding: 0 0 80px; }
+    .order-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .order-card {
+      background: #fff; border-radius: 24px; padding: 28px 20px; text-align: center;
+      box-shadow: 0 8px 24px rgba(59,31,23,.08); transition: transform .3s, box-shadow .3s;
+    }
+    .order-card:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(59,31,23,.15); }
+    .order-card .ico { width: 70px; height: 70px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; background: var(--pink-soft); }
+    .order-card h3 { color: var(--brown); font-size: 1.2rem; }
+    .order-card p { color: #8a7069; font-size: .95rem; margin: 4px 0 16px; }
+    .order-card .btn { padding: 8px 20px; font-size: .95rem; }
+
+    /* ===== ติดต่อ & แผนที่ ===== */
+    .contact-sec { padding: 0 0 80px; }
+    .contact-box { display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; background: #fff; border-radius: 28px; padding: 30px; box-shadow: 0 10px 30px rgba(59,31,23,.08); }
+    .contact-info h3 { font-size: 1.6rem; color: var(--brown); margin-bottom: 6px; }
+    .open-status { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px; border-radius: 999px; font-size: .95rem; margin-bottom: 18px; background: #eee; }
+    .open-status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+    .open-status.is-open { background: #e3f6e8; color: #1f8a46; }
+    .open-status.is-closed { background: #fde8e8; color: #c0392b; }
+    .info-row { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed #eadbd5; }
+    .info-row:last-child { border-bottom: none; }
+    .info-row .ico { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--pink); color: #fff; display: grid; place-items: center; }
+    .info-row small { display: block; color: #8a7069; }
+    .info-row a { color: var(--brown); font-weight: 500; }
+    .info-row a:hover { color: var(--pink); }
+    .map-box { border-radius: 20px; overflow: hidden; min-height: 340px; background: var(--pink-soft); display: grid; place-items: center; text-align: center; color: #8a7069; }
+    .map-btn { grid-column: 2; justify-self: start; margin-top: -14px; }
+    .map-box iframe { width: 100%; height: 100%; min-height: 340px; border: 0; }
+
+    /* ===== Footer ===== */
+    footer { background: var(--brown-dark); color: #f3e6e0; padding: 50px 0 20px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+    footer h4 { color: #fff; font-size: 1.1rem; margin-bottom: 12px; }
+    footer p, footer li { font-size: .95rem; opacity: .85; }
+    footer ul { list-style: none; display: grid; gap: 6px; }
+    address { font-style: normal; }
+    footer a:hover { color: var(--pink); }
+    .footer-brand .logo { margin-bottom: 12px; }
+    .socials { display: flex; gap: 10px; margin-top: 14px; }
+    .socials a { width: 38px; height: 38px; border-radius: 50%; background: var(--pink); display: grid; place-items: center; font-weight: 700; transition: transform .2s; }
+    .socials a:hover { color: #fff; transform: translateY(-3px); }
     .copy { text-align: center; font-size: .85rem; opacity: .7; border-top: 1px solid rgba(255,255,255,.1); padding-top: 16px; }
 
+    /* ===== ปุ่มลอย ===== */
+    .float-line {
+      position: fixed; right: 20px; bottom: 20px; z-index: 150; width: 58px; height: 58px; border-radius: 50%;
+      background: #06c755; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .85rem;
+      box-shadow: 0 8px 20px rgba(6,199,85,.45); animation: ring 2.5s ease-in-out infinite;
+    }
+    @keyframes ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(6,199,85,.5), 0 8px 20px rgba(6,199,85,.45); } 50% { box-shadow: 0 0 0 12px rgba(6,199,85,0), 0 8px 20px rgba(6,199,85,.45); } }
+    .to-top {
+      position: fixed; right: 26px; bottom: 90px; z-index: 150; width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+      background: var(--brown); color: #fff; font-size: 1.3rem; opacity: 0; pointer-events: none; transform: translateY(10px); transition: .3s;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+
+    /* ส่วนต่าง ๆ ค่อย ๆ ลอยขึ้นตอนเลื่อนมาถึง */
+    .fade-in { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .fade-in { opacity: 1; transform: none; transition: none; } .menu-card, .float-line { animation: none; } }
+
     /* ===== มือถือ ===== */
+    @media (max-width: 1000px) and (min-width: 901px) { .menu { gap: 16px; } .menu a { font-size: .88rem; } }
     @media (max-width: 900px) {
       .menu-toggle { display: block; }
       .menu {
@@ -232,15 +343,26 @@
       .slide.banner::before { font-size: 3.5rem; }
       .menu-grid { grid-template-columns: repeat(2, 1fr); }
       .menu-item .pic { width: 120px; height: 120px; }
-      .contact { flex-direction: column; align-items: center; }
+      .menu-list { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .menu-card .info { flex-direction: column; align-items: flex-start; padding: 10px 12px 12px; }
+      .highlights { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+      .order-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .order-card { padding: 20px 12px; }
+      .contact-box { grid-template-columns: 1fr; padding: 20px; }
+      .map-btn { grid-column: 1; justify-self: center; margin-top: 0; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: span 2; }
     }
   </style>
 </head>
 <body>
 
+  <a href="#main-content" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
+
   <!-- ===== Header ===== -->
   <header>
-    <nav class="container nav">
+    <nav class="container nav" aria-label="เมนูหลัก">
       <a href="#home" class="logo">
         <div class="logo-icon">😊</div>
         <div>Smiley<br><span>Coffee</span></div>
@@ -248,17 +370,23 @@
       <button class="menu-toggle" aria-label="เปิดเมนู" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
       <ul class="menu">
         <li><a href="#home" class="active">หน้าแรก</a></li>
-        <li><a href="#popular">เมนูเครื่องดื่ม</a></li>
         <li><a href="#recommend">เมนูแนะนำ</a></li>
+        <li><a href="#menu">เมนูทั้งหมด</a></li>
         <li><a href="#about">เกี่ยวกับร้าน</a></li>
+        <li><a href="#order">วิธีสั่ง</a></li>
         <li><a href="#contact">ติดต่อเรา</a></li>
-        <li><a href="#contact" class="btn">🛒 สั่งออนไลน์</a></li>
+        <li><a href="#order" class="btn">🛒 สั่งออนไลน์</a></li>
       </ul>
     </nav>
   </header>
 
+  <!-- ================================================= -->
+  <!--  MAIN CONTENT : เนื้อหาหลักทั้งหมดของหน้าอยู่ในนี้   -->
+  <!-- ================================================= -->
+  <main id="main-content">
+
   <!-- ===== Hero ===== -->
-  <section class="hero" id="home">
+  <section class="hero" id="home" aria-label="แบนเนอร์โปรโมชั่น">
 
     <!-- สไลด์ที่ 1: รูปแบนเนอร์เต็มภาพ -->
     <div class="slide banner pic active" data-emoji="☕">
@@ -281,41 +409,41 @@
   </section>
 
   <!-- ===== เมนูยอดนิยม ===== -->
-  <section class="popular" id="popular">
+  <section class="popular fade-in" id="popular" aria-labelledby="popular-title">
     <div class="container">
-      <h2 class="section-title">เมนูยอดนิยม</h2>
+      <h2 class="section-title" id="popular-title">เมนูยอดนิยม</h2>
       <div class="menu-grid">
         <div class="menu-item">
-          <div class="pic" data-emoji="☕"><img src="images/coffee.png" alt="กาแฟเย็น" onerror="this.remove()"></div>
-          <h3>กาแฟเย็น</h3>
-          <div class="price">35.-</div>
-        </div>
-        <div class="menu-item">
-          <div class="pic" data-emoji="🍵"><img src="images/matcha.png" alt="ชาเขียวมัทฉะ" onerror="this.remove()"></div>
-          <h3>ชาเขียวมัทฉะ</h3>
-          <div class="price">40.-</div>
-        </div>
-        <div class="menu-item">
-          <div class="pic" data-emoji="🍓"><img src="images/strawberry.png" alt="สตรอเบอร์รี่ปั่น" onerror="this.remove()"></div>
-          <h3>สตรอเบอร์รี่ปั่น</h3>
+          <div class="pic" data-emoji="☕"><img src="images/menu/m02.jpg" alt="ชาไทย" loading="lazy" onerror="this.remove()"></div>
+          <h3>ชาไทย</h3>
           <div class="price">45.-</div>
         </div>
         <div class="menu-item">
-          <div class="pic" data-emoji="🍪"><img src="images/oreo.png" alt="โอริโอ้ปั่น" onerror="this.remove()"></div>
-          <h3>โอริโอ้ปั่น</h3>
-          <div class="price">45.-</div>
+          <div class="pic" data-emoji="☕"><img src="images/menu/m09.jpg" alt="อเมริกาโน่" loading="lazy" onerror="this.remove()"></div>
+          <h3>อเมริกาโน่</h3>
+          <div class="price">65.-</div>
         </div>
         <div class="menu-item">
-          <div class="pic" data-emoji="🍫"><img src="images/chocolate.png" alt="ช็อกโกแลตเย็น" onerror="this.remove()"></div>
-          <h3>ช็อกโกแลตเย็น</h3>
-          <div class="price">40.-</div>
+          <div class="pic" data-emoji="🍓"><img src="images/menu/m17.jpg" alt="สตรอเบอรี่โยเกิร์ต" loading="lazy" onerror="this.remove()"></div>
+          <h3>สตรอเบอรี่โยเกิร์ต</h3>
+          <div class="price">70.-</div>
+        </div>
+        <div class="menu-item">
+          <div class="pic" data-emoji="🍵"><img src="images/menu/m25.jpg" alt="ชาเขียวปั่น" loading="lazy" onerror="this.remove()"></div>
+          <h3>ชาเขียวปั่น</h3>
+          <div class="price">65.-</div>
+        </div>
+        <div class="menu-item">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m28.jpg" alt="นมชมพูปั่น" loading="lazy" onerror="this.remove()"></div>
+          <h3>นมชมพูปั่น</h3>
+          <div class="price">65.-</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===== เมนูแนะนำ ===== -->
-  <section class="recommend" id="recommend">
+  <section class="recommend fade-in" id="recommend" aria-label="เมนูแนะนำ">
     <div class="container">
       <div class="recommend-box">
         <!-- ฟองลอยในพื้นหลัง -->
@@ -336,10 +464,10 @@
             <div class="rec-count rv"><b>01</b>/ 03</div>
             <div class="rec-script rv">Orange Americano</div>
             <h2 class="rv">อเมริกาโน่ส้ม</h2>
-            <p class="rv">กาแฟดำเข้ม ๆ ตัดกับน้ำส้ม สดชื่นทุกจิบ</p>
+            <p class="rv">ช็อตกาแฟอาราบิก้าเข้ม ๆ ลอยบนน้ำส้มเย็นฉ่ำ หอมกาแฟ สดชื่นทุกจิบ</p>
             <div class="rec-price-row rv">
               <div class="price-badge">85.-</div>
-              <div class="rec-note"><strong>เมนูแนะนำ</strong>สดชื่น ตื่นตัว</div>
+              <div class="rec-note"><strong>เมนูแนะนำ</strong>สองชั้นสวย ถ่ายรูปปัง</div>
             </div>
           </div>
           <div class="rec-visual">
@@ -357,10 +485,10 @@
             <div class="rec-count rv"><b>02</b>/ 03</div>
             <div class="rec-script rv">Banana Cocoa</div>
             <h2 class="rv">โกโก้กล้วยปั่น</h2>
-            <p class="rv">โกโก้เข้มข้นปั่นกับกล้วยหอม เนียนนุ่ม</p>
+            <p class="rv">โกโก้เข้มข้นปั่นกับกล้วยหอมทอง เนียนนุ่ม ท็อปวิปครีมเต็มแก้ว</p>
             <div class="rec-price-row rv">
               <div class="price-badge">75.-</div>
-              <div class="rec-note"><strong>เมนูแนะนำ</strong>หอมหวาน เนียนนุ่ม</div>
+              <div class="rec-note"><strong>เมนูแนะนำ</strong>หวานหอม อิ่มอร่อย</div>
             </div>
           </div>
           <div class="rec-visual">
@@ -378,10 +506,10 @@
             <div class="rec-count rv"><b>03</b>/ 03</div>
             <div class="rec-script rv">Caramel Espresso</div>
             <h2 class="rv">เอสเพรสโซ่ปั่นคาราเมล</h2>
-            <p class="rv">เอสเพรสโซ่เข้ม ปั่นเนียน หอมคาราเมล</p>
+            <p class="rv">เอสเพรสโซ่ปั่นเนียน ราดซอสคาราเมลรอบแก้ว หอมหวานเข้มข้น</p>
             <div class="rec-price-row rv">
               <div class="price-badge">80.-</div>
-              <div class="rec-note"><strong>เมนูแนะนำ</strong>เข้มข้น หอมหวาน</div>
+              <div class="rec-note"><strong>เมนูแนะนำ</strong>สายกาแฟห้ามพลาด</div>
             </div>
           </div>
           <div class="rec-visual">
@@ -398,15 +526,233 @@
     </div>
   </section>
 
+  <!-- ===== เมนูทั้งหมด ===== -->
+  <!-- เพิ่มเมนู: คัดลอก <div class="menu-card"> ... </div> 1 ชุด แล้วแก้ data-cat (tea / frappe / iced / soda), รูป, ชื่อ และราคา -->
+  <section class="menu-all fade-in" id="menu" aria-labelledby="menu-title">
+    <div class="container">
+      <h2 class="section-title" id="menu-title">เมนูทั้งหมด</h2>
+      <div class="cat-tabs">
+        <button class="cat-tab active" data-cat="tea">☕ ชา - กาแฟ <span>(15)</span></button>
+        <button class="cat-tab" data-cat="frappe">🥤 เมนูปั่น <span>(22)</span></button>
+        <button class="cat-tab" data-cat="iced">🧋 เมนูเย็น <span>(5)</span></button>
+        <button class="cat-tab" data-cat="soda">🍹 อิตาเลียนโซดา <span>(4)</span></button>
+      </div>
+      <div class="menu-list">
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m01.jpg" alt="อเมริกาโน่ มะพร้าว (สด)" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>อเมริกาโน่ มะพร้าว (สด)</h3><span class="price-tag">85.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m02.jpg" alt="ชาไทย" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>ชาไทย</h3><span class="price-tag">45.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m03.jpg" alt="ชาเขียวดำ" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>ชาเขียวดำ</h3><span class="price-tag">40.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m04.jpg" alt="ชามะนาว" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>ชามะนาว</h3><span class="price-tag">50.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m05.jpg" alt="ชาดำเย็น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>ชาดำเย็น</h3><span class="price-tag">40.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m06.jpg" alt="ชาไทยแก้วโอ่ง (32 oz)" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>ชาไทยแก้วโอ่ง (32 oz)</h3><span class="price-tag">50.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m07.jpg" alt="ชานมไต้หวัน" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>ชานมไต้หวัน</h3><span class="price-tag">45.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m08.jpg" alt="เนสกาแฟ" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>เนสกาแฟ</h3><span class="price-tag">45.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m09.jpg" alt="อเมริกาโน่" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>อเมริกาโน่</h3><span class="price-tag">65.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m10.jpg" alt="ชาเขียว" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>ชาเขียว</h3><span class="price-tag">45.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m11.jpg" alt="ลาเต้" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>ลาเต้</h3><span class="price-tag">65.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m12.jpg" alt="คาปูชิโน่" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>คาปูชิโน่</h3><span class="price-tag">65.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m13.jpg" alt="เนสกาแฟแก้วโอ่ง (32 oz)" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>เนสกาแฟแก้วโอ่ง (32 oz)</h3><span class="price-tag">50.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m14.jpg" alt="อเมริกาโน่ส้ม" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>อเมริกาโน่ส้ม</h3><span class="price-tag">85.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m15.jpg" alt="เอสเพรสโซ่" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>เอสเพรสโซ่</h3><span class="price-tag">65.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m16.jpg" alt="M150ปั่น+ปีโป้" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>M150ปั่น+ปีโป้</h3><span class="price-tag">65.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m17.jpg" alt="สตรอเบอรี่โยเกิร์ต" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>สตรอเบอรี่โยเกิร์ต</h3><span class="price-tag">70.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m18.jpg" alt="เสาวรสโยเกิร์ต" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>เสาวรสโยเกิร์ต</h3><span class="price-tag">70.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m19.jpg" alt="บลูเบอรรี่โยเกิร์ต" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>บลูเบอรรี่โยเกิร์ต</h3><span class="price-tag">70.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m20.jpg" alt="ชาเขียวโอริโอ้" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>ชาเขียวโอริโอ้</h3><span class="price-tag">70.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m21.jpg" alt="มะพร้าวนมสด" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>มะพร้าวนมสด</h3><span class="price-tag">65.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m22.jpg" alt="นมสดโอริโอ้" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>นมสดโอริโอ้</h3><span class="price-tag">70.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m23.jpg" alt="กล้วยปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>กล้วยปั่น</h3><span class="price-tag">65.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m24.jpg" alt="โกโก้กล้วย" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>โกโก้กล้วย</h3><span class="price-tag">75.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m25.jpg" alt="ชาเขียวปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>ชาเขียวปั่น</h3><span class="price-tag">65.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m26.jpg" alt="กีวี่ปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>กีวี่ปั่น</h3><span class="price-tag">65.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m27.jpg" alt="แตงโมปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>แตงโมปั่น</h3><span class="price-tag">65.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m28.jpg" alt="นมชมพูปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>นมชมพูปั่น</h3><span class="price-tag">65.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m29.jpg" alt="นมชมพูปั่น+โอริโอ้" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>นมชมพูปั่น+โอริโอ้</h3><span class="price-tag">70.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m30.jpg" alt="มิกซ์เบอรรี่โยเกิร์ต" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>มิกซ์เบอรรี่โยเกิร์ต</h3><span class="price-tag">70.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m31.jpg" alt="เอสเพรสโซ่ปั่นคาราเมล" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>เอสเพรสโซ่ปั่นคาราเมล</h3><span class="price-tag">80.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m32.jpg" alt="สตรอเบอรรี่นมสดปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>สตรอเบอรรี่นมสดปั่น</h3><span class="price-tag">65.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m33.jpg" alt="เผือกปั่นคาราเมล" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>เผือกปั่นคาราเมล</h3><span class="price-tag">70.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m34.jpg" alt="นมสดคาราเมลปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>นมสดคาราเมลปั่น</h3><span class="price-tag">70.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m35.jpg" alt="โยเกิร์ตปีโป้ปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>โยเกิร์ตปีโป้ปั่น</h3><span class="price-tag">70.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m36.jpg" alt="ยาคูลย์ปีโป้ปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>ยาคูลย์ปีโป้ปั่น</h3><span class="price-tag">70.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="frappe">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m37.jpg" alt="บ๊วยมะนาวโซดาปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>บ๊วยมะนาวโซดาปั่น</h3><span class="price-tag">75.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="iced">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/m38.jpg" alt="นมสดบราวน์ชูการ์" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>นมสดบราวน์ชูการ์</h3><span class="price-tag">50.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="iced">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/m39.jpg" alt="น้ำผึ้งมะนาว" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>น้ำผึ้งมะนาว</h3><span class="price-tag">45.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="iced">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/m40.jpg" alt="แดงโซดา" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>แดงโซดา</h3><span class="price-tag">40.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="iced">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/m41.jpg" alt="นมชมพูเย็น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>นมชมพูเย็น</h3><span class="price-tag">45.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="iced">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/m42.jpg" alt="นมสดเย็น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>นมสดเย็น</h3><span class="price-tag">45.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="soda">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/m43.jpg" alt="แอปเปิ้ลเขียวโซดา" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>แอปเปิ้ลเขียวโซดา</h3><span class="price-tag">50.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="soda">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/m44.jpg" alt="บลูเบอรี่โซดา" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>บลูเบอรี่โซดา</h3><span class="price-tag">50.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="soda">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/m45.jpg" alt="บลูฮาวาย" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>บลูฮาวาย</h3><span class="price-tag">50.-</span></div>
+        </div>
+        <div class="menu-card" data-cat="soda">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/m46.jpg" alt="สตรอเบอรรี่โซดา" loading="lazy" onerror="this.remove()"></div>
+          <div class="info"><h3>สตรอเบอรรี่โซดา</h3><span class="price-tag">50.-</span></div>
+        </div>
+      </div>
+
+      <!-- ท็อปปิ้ง -->
+      <div class="topping">
+        <h3>✨ เพิ่มท็อปปิ้ง</h3>
+        <div class="topping-list">
+          <span>มะนาว<b>+5.-</b></span>
+          <span>โอริโอ้<b>+5.-</b></span>
+          <span>ไข่มุก<b>+5.-</b></span>
+          <span>เยลลี่<b>+5.- / +10.-</b></span>
+          <span>โยเกิร์ต<b>+10.-</b></span>
+          <span>วิปครีม<b>+10.- / +20.-</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== เกี่ยวกับร้าน ===== -->
-  <section class="about" id="about">
+  <section class="about fade-in" id="about" aria-label="เกี่ยวกับร้าน">
     <div class="container">
       <div>
         <small>เกี่ยวกับร้าน</small>
         <h2>Smiley Coffee</h2>
         <p>ร้านกาแฟเล็กๆ ที่ตั้งใจทำเครื่องดื่มทุกแก้วด้วยหัวใจ คัดวัตถุดิบคุณภาพดี
            ทั้งกาแฟ ชา และน้ำปั่นผลไม้ เพื่อให้ทุกคนได้ดื่มแล้วอารมณ์ดี ยิ้มได้ทุกวัน :)</p>
-        <a href="#contact" class="btn">อ่านเพิ่มเติม</a>
+        <a href="#menu" class="btn">ดูเมนูทั้งหมด</a>
+        <div class="highlights">
+          <div class="highlight"><div class="ico">☕</div><strong>อาราบิก้า 100%</strong><small>เมล็ดกาแฟคุณภาพ</small></div>
+          <div class="highlight"><div class="ico">🥤</div><strong>45+ เมนู</strong><small>ชา กาแฟ ปั่น โซดา</small></div>
+          <div class="highlight"><div class="ico">🕖</div><strong>07:00 - 17:30</strong><small>เปิดทุกวัน</small></div>
+        </div>
       </div>
       <div class="pic" data-emoji="🏪">
         <img src="images/shop.jpg" alt="หน้าร้าน Smiley Coffee" onerror="this.remove()">
@@ -414,18 +760,129 @@
     </div>
   </section>
 
-  <!-- ===== Footer ===== -->
-  <footer id="contact">
+  <!-- ===== แกลเลอรี ===== -->
+  <!-- เปลี่ยนรูป: แก้ src="..." เป็นรูปบรรยากาศร้าน เช่น images/gallery/1.jpg (รูปแรกจะแสดงใหญ่สุด มีทั้งหมด 5 รูป) -->
+  <section class="gallery fade-in" id="gallery" aria-labelledby="gallery-title">
     <div class="container">
-      <div class="contact">
-        <a href="tel:0863376712"><span class="icon">📞</span> 086-337-6712</a>
-        <div><span class="icon">f</span> Smiley Coffee</div>
-        <div><span class="icon">💬</span> @smileycoffee</div>
-        <div><span class="icon">🕖</span> 07:00 - 19:00 น.</div>
+      <h2 class="section-title" id="gallery-title">บรรยากาศร้าน</h2>
+      <div class="gallery-grid">
+        <div class="pic" data-emoji="📷"><img src="images/menu/m14.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
+        <div class="pic" data-emoji="📷"><img src="images/menu/m24.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
+        <div class="pic" data-emoji="📷"><img src="images/menu/m31.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
+        <div class="pic" data-emoji="📷"><img src="images/menu/m17.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
+        <div class="pic" data-emoji="📷"><img src="images/menu/m45.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
       </div>
-      <div class="copy">© 2024 Smiley Coffee. All Rights Reserved.</div>
+    </div>
+  </section>
+  <div class="lightbox" aria-hidden="true"><img alt=""></div>
+
+  <!-- ===== วิธีสั่ง ===== -->
+  <!-- ถ้ามีร้านใน Grab / LINE MAN ให้แก้ลิงก์ปุ่ม "สั่งเดลิเวอรี่" เป็นลิงก์ร้านนั้น -->
+  <section class="order fade-in" id="order" aria-labelledby="order-title">
+    <div class="container">
+      <h2 class="section-title" id="order-title">สั่งเครื่องดื่มได้ง่าย ๆ</h2>
+      <div class="order-grid">
+        <div class="order-card">
+          <div class="ico">🏪</div>
+          <h3>มาที่ร้าน</h3>
+          <p>เปิดทุกวัน<br>07:00 - 17:30 น.</p>
+          <a href="#contact" class="btn">ดูแผนที่</a>
+        </div>
+        <div class="order-card">
+          <div class="ico">📞</div>
+          <h3>โทรสั่ง</h3>
+          <p>086-337-6712<br>&nbsp;</p>
+          <a href="tel:0863376712" class="btn">โทรเลย</a>
+        </div>
+        <div class="order-card">
+          <div class="ico">💬</div>
+          <h3>สั่งผ่าน LINE</h3>
+          <p>LINE ID<br>SmileyCoffee</p>
+          <a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener" class="btn">แชทเลย</a>
+        </div>
+        <div class="order-card">
+          <div class="ico">🛵</div>
+          <h3>เดลิเวอรี่</h3>
+          <p>อังคาร - อาทิตย์<br>08:00 - 16:00 น.</p>
+          <a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener" class="btn">สั่งเดลิเวอรี่</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ติดต่อ & แผนที่ ===== -->
+  <section class="contact-sec fade-in" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <h2 class="section-title" id="contact-title">ติดต่อเรา</h2>
+      <div class="contact-box">
+        <div class="contact-info">
+          <h3>Smiley Coffee</h3>
+          <span class="open-status" id="openStatus">กำลังตรวจสอบเวลาเปิดร้าน...</span>
+          <div class="info-row"><span class="ico">📍</span><div><small>ที่อยู่ร้าน</small><address>เลขที่ 373 ซอยสุขสวัสดิ์ 30 แขวงบางปะกอก<br>เขตราษฎร์บูรณะ กรุงเทพมหานคร</address></div></div>
+          <div class="info-row"><span class="ico">🕖</span><div><small>เวลาเปิด - ปิดหน้าร้าน</small>เปิดทุกวัน 07:00 - 17:30 น.</div></div>
+          <div class="info-row"><span class="ico">🛵</span><div><small>เดลิเวอรี่</small>วันอังคาร - วันอาทิตย์ 08:00 - 16:00 น.</div></div>
+          <div class="info-row"><span class="ico">📞</span><div><small>โทรศัพท์</small><a href="tel:0863376712">086-337-6712</a></div></div>
+          <div class="info-row"><span class="ico">💬</span><div><small>LINE ID</small><a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener">SmileyCoffee</a></div></div>
+          <div class="info-row"><span class="ico">f</span><div><small>Facebook</small><a href="https://www.facebook.com/search/top?q=SmileyCoffee" target="_blank" rel="noopener">SmileyCoffee</a></div></div>
+        </div>
+        <!-- แผนที่: ค้นหาจากที่อยู่ร้าน ถ้าหมุดไม่ตรง ให้เปิด Google Maps > ค้นหาร้าน > แชร์ > ฝังแผนที่ แล้วนำลิงก์ src มาแทน -->
+        <div class="map-box">
+          <iframe src="https://www.google.com/maps?q=Smiley%20Coffee%20373%20%E0%B8%8B%E0%B8%AD%E0%B8%A2%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B4%E0%B9%8C%2030%20%E0%B9%81%E0%B8%82%E0%B8%A7%E0%B8%87%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%B0%E0%B8%81%E0%B8%AD%E0%B8%81%20%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%A9%E0%B8%8E%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B9%E0%B8%A3%E0%B8%93%E0%B8%B0%20%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="แผนที่ร้าน Smiley Coffee"></iframe>
+        </div>
+        <a class="btn map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Smiley%20Coffee%20373%20%E0%B8%8B%E0%B8%AD%E0%B8%A2%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B4%E0%B9%8C%2030%20%E0%B9%81%E0%B8%82%E0%B8%A7%E0%B8%87%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B8%9B%E0%B8%B0%E0%B8%81%E0%B8%AD%E0%B8%81%20%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%A9%E0%B8%8E%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%B9%E0%B8%A3%E0%B8%93%E0%B8%B0%20%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3" target="_blank" rel="noopener">📍 เปิดใน Google Maps เพื่อนำทาง</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+  <!-- ===== จบ MAIN CONTENT ===== -->
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo"><div class="logo-icon">😊</div><div>Smiley<br><span>Coffee</span></div></a>
+          <p>กาแฟหอม ๆ น้ำปั่นเข้ม ๆ อร่อยเข้มข้น ยิ้มได้ทุกแก้ว :)</p>
+          <div class="socials">
+            <a href="https://www.facebook.com/search/top?q=SmileyCoffee" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+            <a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener" aria-label="LINE">L</a>
+            <a href="tel:0863376712" aria-label="โทร">📞</a>
+          </div>
+        </div>
+        <div>
+          <h4>เมนู</h4>
+          <ul>
+            <li><a href="#recommend">เมนูแนะนำ</a></li>
+            <li><a href="#menu">เมนูทั้งหมด</a></li>
+            <li><a href="#gallery">บรรยากาศร้าน</a></li>
+            <li><a href="#about">เกี่ยวกับร้าน</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ติดต่อ</h4>
+          <ul>
+            <li><a href="tel:0863376712">📞 086-337-6712</a></li>
+            <li><a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener">💬 SmileyCoffee</a></li>
+            <li><a href="https://www.facebook.com/search/top?q=SmileyCoffee" target="_blank" rel="noopener">f SmileyCoffee</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>เวลาเปิด</h4>
+          <ul>
+            <li>หน้าร้าน: ทุกวัน 07:00 - 17:30 น.</li>
+            <li>เดลิเวอรี่: อังคาร - อาทิตย์ 08:00 - 16:00 น.</li>
+            <li>📍 ซอยสุขสวัสดิ์ 30 ราษฎร์บูรณะ กทม.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copy">© <span id="year">2026</span> Smiley Coffee. All Rights Reserved.</div>
     </div>
   </footer>
+
+  <!-- ===== ปุ่มลอย ===== -->
+  <a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener" class="float-line" aria-label="แชท LINE">LINE</a>
+  <button class="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
 
   <!-- ===== สคริปต์สไลด์แบนเนอร์ ===== -->
   <script>
@@ -532,6 +989,63 @@
     new IntersectionObserver((entries, obs) => {
       entries.forEach(e => { if (e.isIntersecting) { recBox.classList.add('show'); recRestart(); obs.disconnect(); } });
     }, { threshold: 0.25 }).observe(recBox);
+
+    // ===== เมนูทั้งหมด: กดแท็บเพื่อเปลี่ยนหมวด =====
+    const catTabs = document.querySelectorAll('.cat-tab');
+    const menuCards = document.querySelectorAll('.menu-card');
+    function showCat(cat) {
+      catTabs.forEach(t => t.classList.toggle('active', t.dataset.cat === cat));
+      let i = 0;
+      menuCards.forEach(c => {
+        const show = c.dataset.cat === cat;
+        c.style.display = show ? '' : 'none';
+        if (show) { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; c.style.animationDelay = (i++ * 0.05) + 's'; }
+      });
+    }
+    catTabs.forEach(t => t.addEventListener('click', () => showCat(t.dataset.cat)));
+    showCat('tea');
+
+    // ===== แกลเลอรี: กดรูปเพื่อดูภาพใหญ่ =====
+    const lightbox = document.querySelector('.lightbox');
+    document.querySelectorAll('.gallery-grid img').forEach(img => img.addEventListener('click', () => {
+      lightbox.querySelector('img').src = img.src; lightbox.classList.add('open');
+    }));
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+
+    // ===== บอกว่าร้านเปิดอยู่ไหม (เวลาไทย) =====
+    const OPEN = 7 * 60, CLOSE = 17 * 60 + 30;   // 07:00 - 17:30
+    function updateOpen() {
+      const th = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Bangkok' }));
+      const now = th.getHours() * 60 + th.getMinutes();
+      const el = document.getElementById('openStatus');
+      const open = now >= OPEN && now < CLOSE;
+      el.className = 'open-status ' + (open ? 'is-open' : 'is-closed');
+      el.textContent = open ? 'เปิดอยู่ตอนนี้ · ปิด 17:30 น.' : 'ปิดแล้ว · เปิดอีกครั้ง 07:00 น.';
+    }
+    updateOpen(); setInterval(updateOpen, 60000);
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===== ส่วนต่าง ๆ ลอยขึ้นเมื่อเลื่อนมาถึง =====
+    const fadeObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); fadeObs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => fadeObs.observe(el));
+
+    // ===== เมนูด้านบน: ไฮไลต์ส่วนที่กำลังดู + ปิดเมนูมือถือเมื่อกดลิงก์ =====
+    const navLinks = document.querySelectorAll('.menu a:not(.btn)');
+    const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const toTop = document.querySelector('.to-top');
+    function onScroll() {
+      const y = window.scrollY + 120;
+      let current = sections[0];
+      sections.forEach(sec => { if (sec.offsetTop <= y) current = sec; });
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+      toTop.classList.toggle('show', window.scrollY > 600);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => document.querySelector('.menu').classList.remove('open')));
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   </script>
 
 </body>
