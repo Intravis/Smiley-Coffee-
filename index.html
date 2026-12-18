@@ -54,51 +54,13 @@
     .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
 
     /* ===== Hero (สไลด์แบนเนอร์) ===== */
-    /* ขนาดแบนเนอร์คงที่ สัดส่วน 1920 x 800 (รูปแบนเนอร์ทุกรูปควรเป็นขนาดนี้) */
-    .hero { position: relative; width: 100%; aspect-ratio: 1920 / 800; overflow: hidden; color: #fff; background: var(--brown-dark); }
-
-    /* สไลด์แบบรูปแบนเนอร์: รูปเต็มกรอบพอดี ไม่ตัด ไม่มีขอบ */
-    .slide.banner { background: radial-gradient(circle at 70% 50%, #6b3a28, #2a140e 75%); }
-    .slide.banner::before { font-size: 7rem; }
-    .slide.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .slide.banner.active img { animation: fadeIn 1s ease forwards; }
-    @keyframes fadeIn { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: scale(1); } }
+    /* ขนาดแบนเนอร์คงที่ สัดส่วน 1920 x 800 ตรงกับรูป จึงแสดงเต็มรูปพอดี */
+    .hero { position: relative; width: 100%; aspect-ratio: 1920 / 800; overflow: hidden; background: var(--brown-dark); }
     .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s; }
     .slide.active { opacity: 1; visibility: visible; z-index: 1; }
-
-    /* พื้นหลังของแต่ละสไลด์ (ซูมช้า ๆ ตอนแสดง) */
-    .slide-bg {
-      position: absolute; inset: 0;
-      background:
-        linear-gradient(90deg, rgba(42,20,14,.92) 0%, rgba(42,20,14,.65) 55%, rgba(42,20,14,.3) 100%),
-        var(--bg) center/cover no-repeat,
-        var(--fallback);
-    }
-    .slide.active .slide-bg { animation: zoomBg 7s ease-out forwards; }
-
-    .slide .container {
-      position: relative; height: 100%;
-      display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 30px;
-    }
-    .hero-script { font-family: 'Dancing Script', cursive; color: var(--pink); font-size: 4rem; line-height: 1; }
-    .hero h1 { font-size: 5.5rem; font-weight: 700; line-height: 1.05; margin-bottom: 20px; }
-    .hero p { font-size: 1.35rem; font-weight: 300; margin-bottom: 30px; }
-
-    /* ข้อความลอยขึ้นทีละบรรทัด */
-    .anim { opacity: 0; transform: translateY(40px); }
-    .slide.active .anim { animation: fadeUp .8s ease forwards; animation-delay: var(--d, 0s); }
-
-    /* แก้วเครื่องดื่ม: เลื่อนเข้าจากขวา แล้วลอยขึ้นลง */
-    .hero-cup { height: 440px; background: none; opacity: 0; transform: translateX(80px) scale(.9); }
-    .slide.active .hero-cup { animation: cupIn 1s .3s ease forwards; }
-    .hero-cup img, .hero-cup::before { animation: float 3.5s ease-in-out infinite; }
-    .hero-cup img { object-fit: contain; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
-    .hero-cup::before { font-size: 9rem; }
-
-    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-    @keyframes cupIn  { to { opacity: 1; transform: translateX(0) scale(1); } }
-    @keyframes float  { 0%, 100% { translate: 0 0; } 50% { translate: 0 -18px; } }
-    @keyframes zoomBg { from { transform: scale(1.12); } to { transform: scale(1); } }
+    .slide.banner::before { font-size: 7rem; }
+    /* contain = แสดงทั้งรูปเสมอ ไม่ตัดขอบ */
+    .slide.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 
     /* ปุ่มลูกศรและจุดบอกสไลด์ */
     .slider-arrow {
@@ -118,10 +80,7 @@
     .dot.active { width: 34px; background: var(--pink); }
 
     /* ผู้ที่ตั้งค่าเครื่องให้ลดการเคลื่อนไหว */
-    @media (prefers-reduced-motion: reduce) {
-      .slide, .slide * { animation: none !important; transition: none !important; }
-      .anim, .hero-cup { opacity: 1; transform: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
 
     /* ===== หัวข้อ section ===== */
     .section-title { text-align: center; font-size: 1.8rem; font-weight: 600; color: var(--brown); margin-bottom: 40px; }
@@ -186,13 +145,7 @@
         background: var(--brown-dark); flex-direction: column; padding: 20px 0; gap: 18px;
       }
       .menu.open { display: flex; }
-      .slide .container, .recommend-box, .about .container { grid-template-columns: 1fr; text-align: center; }
-      .slide .container { align-content: center; gap: 10px; }
-      .hero h1 { font-size: 3.2rem; }
-      .hero-script { font-size: 2.6rem; }
-      .hero p { font-size: 1.1rem; margin-bottom: 20px; }
-      .hero-cup { height: 240px; order: -1; }
-      .hero-cup::before { font-size: 6rem; }
+      .recommend-box, .about .container { grid-template-columns: 1fr; text-align: center; }
       .slider-arrow { display: none; }
       .dots { bottom: 10px; }
       .dot { width: 8px; height: 8px; }
@@ -231,17 +184,17 @@
   <section class="hero" id="home">
 
     <!-- สไลด์ที่ 1: รูปแบนเนอร์เต็มภาพ -->
-    <div class="slide banner pic active" style="--img: url('images/slide1.jpg')" data-emoji="☕">
+    <div class="slide banner pic active" data-emoji="☕">
       <img src="images/slide1.jpg" alt="Signature Coffee กาแฟหอม เข้มข้น กลมกล่อม ลงตัว" onerror="this.remove()">
     </div>
 
     <!-- สไลด์ที่ 2 -->
-    <div class="slide banner pic" style="--img: url('images/slide2.jpg')" data-emoji="🍵">
+    <div class="slide banner pic" data-emoji="🍵">
       <img src="images/slide2.jpg" alt="Yogurt Smiley Coffee" onerror="this.remove()">
     </div>
 
     <!-- สไลด์ที่ 3 -->
-    <div class="slide banner pic" style="--img: url('images/slide3.jpg')" data-emoji="🍓">
+    <div class="slide banner pic" data-emoji="🍓">
       <img src="images/slide3.jpg" alt="Italian Soda Smiley Coffee" onerror="this.remove()">
     </div>
 
