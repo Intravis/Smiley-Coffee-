@@ -245,7 +245,9 @@
     }
     .menu-card:hover { transform: translateY(-6px); box-shadow: 0 16px 32px rgba(59,31,23,.15); }
     .menu-card .pic { aspect-ratio: 3 / 4; background: var(--pink-soft); }
-    .menu-card .pic img { transition: transform .5s; }
+    .menu-card .pic img { transition: transform .5s, opacity .3s; }
+    .menu-card .pic img.missing { display: none; }          /* ยังไม่มีรูป -> แสดงอีโมจิแทน */
+    .menu-card .pic img.fading { opacity: 0; }
     .menu-card:hover .pic img { transform: scale(1.07); }
     .menu-card .info { padding: 12px 14px 14px; }
     .menu-card h3 { font-size: 1.02rem; font-weight: 500; color: var(--brown); line-height: 1.35; margin-bottom: 8px; min-height: 2.7em; }
@@ -459,7 +461,7 @@
       <div class="menu-grid">
         <div class="menu-item">
           <div class="pic" data-emoji="☕">
-            <img src="images/pop1.jpg" alt="เนสกาแฟ" loading="lazy" onerror="this.remove()">
+            <img src="images/menu/tea-05.jpg" alt="เนสกาแฟ" loading="lazy" onerror="this.remove()">
             <div class="pop-overlay"><span class="pp cold"><small>เย็น</small>25.-</span><span class="pp frappe"><small>ปั่น</small>45.-</span></div>
           </div>
           <h3>เนสกาแฟ</h3>
@@ -467,7 +469,7 @@
         </div>
         <div class="menu-item">
           <div class="pic" data-emoji="🧋">
-            <img src="images/pop2.jpg" alt="ชาไทย" loading="lazy" onerror="this.remove()">
+            <img src="images/menu/tea-02.jpg" alt="ชาไทย" loading="lazy" onerror="this.remove()">
             <div class="pop-overlay"><span class="pp cold"><small>เย็น</small>25.-</span><span class="pp frappe"><small>ปั่น</small>45.-</span></div>
           </div>
           <h3>ชาไทย</h3>
@@ -475,7 +477,7 @@
         </div>
         <div class="menu-item">
           <div class="pic" data-emoji="🍹">
-            <img src="images/pop3.png" alt="น้ำแดงโซดา" loading="lazy" onerror="this.remove()">
+            <img src="images/menu/soda-01.jpg" alt="น้ำแดงโซดา" loading="lazy" onerror="this.remove()">
             <div class="pop-overlay"><span class="pp cold"><small>เย็น</small>25.-</span><span class="pp frappe"><small>ปั่น</small>45.-</span></div>
           </div>
           <h3>น้ำแดงโซดา</h3>
@@ -483,7 +485,7 @@
         </div>
         <div class="menu-item">
           <div class="pic" data-emoji="🧋">
-            <img src="images/pop4.jpg" alt="ชานมไต้หวัน" loading="lazy" onerror="this.remove()">
+            <img src="images/menu/popular-taiwan-milk-tea.jpg" alt="ชานมไต้หวัน" loading="lazy" onerror="this.remove()">
             <div class="pop-overlay"><span class="pp cold"><small>เย็น</small>25.-</span></div>
           </div>
           <h3>ชานมไต้หวัน</h3>
@@ -491,7 +493,7 @@
         </div>
         <div class="menu-item">
           <div class="pic" data-emoji="🥥">
-            <img src="images/pop5.jpg" alt="มะพร้าวนมสด" loading="lazy" onerror="this.remove()">
+            <img src="images/menu/fruit-09.jpg" alt="มะพร้าวนมสด" loading="lazy" onerror="this.remove()">
             <div class="pop-overlay"><span class="pp frappe"><small>ปั่น</small>45.-</span></div>
           </div>
           <h3>มะพร้าวนมสด</h3>
@@ -586,9 +588,9 @@
   </section>
 
   <!-- ===== เมนูทั้งหมด ===== -->
-  <!-- เพิ่มเมนู: คัดลอก <div class="menu-card"> ... </div> 1 ชุด แล้วแก้ data-cat (coffee / tea / soda / special / fruit), รูป, ชื่อ และราคา
-       มี 2 แบบ: ใส่ราคาที่ data-price ของปุ่ม เย็น และ ปั่น / มีแบบเดียว: ใช้ <div class="variant single"> แบบเมนูอื่นที่มีแบบเดียว
-       ถ้ามีรูปแบบปั่นแยก ใส่ data-img-frappe="images/menu/ชื่อรูป.jpg" ที่ <div class="menu-card"> รูปจะเปลี่ยนตอนกด "ปั่น" -->
+  <!-- รูปเมนู: images/menu/รหัสเมนู.jpg (แบบเย็น หรือแบบเดียว) และ images/menu/รหัสเมนู-frappe.jpg (แบบปั่น) ขนาด 360 x 480 px
+       เช่น ชานมเย็น = tea-02.jpg และ tea-02-frappe.jpg  ถ้ายังไม่มีรูปปั่น เว็บจะแสดงรูปเย็นแทนไปก่อน
+       เพิ่มเมนู: คัดลอก <div class="menu-card"> ... </div> 1 ชุด แล้วแก้ data-cat (coffee / tea / soda / special / fruit), รูป, ชื่อ และราคา -->
   <section class="menu-all fade-in" id="menu" aria-labelledby="menu-title">
     <div class="container">
       <h2 class="section-title" id="menu-title">เมนูทั้งหมด</h2>
@@ -602,7 +604,7 @@
       <p class="price-note">💡 ราคาหน้าร้าน · สั่งผ่านแอปเดลิเวอรี่ราคาจะแตกต่างจากนี้</p>
       <div class="menu-list">
         <div class="menu-card" data-cat="coffee">
-          <div class="pic" data-emoji="☕"><img src="images/m1.png" alt="เอสเพรสโซ่" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="☕"><img src="images/menu/coffee-01.jpg" alt="เอสเพรสโซ่" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>เอสเพรสโซ่</h3>
             <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
@@ -610,7 +612,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="coffee">
-          <div class="pic" data-emoji="☕"><img src="images/m2.png" alt="คาปูชิโน่" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="☕"><img src="images/menu/coffee-02.jpg" alt="คาปูชิโน่" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>คาปูชิโน่</h3>
             <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
@@ -618,7 +620,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="coffee">
-          <div class="pic" data-emoji="☕"><img src="images/m3.png" alt="ลาเต้" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="☕"><img src="images/menu/coffee-03.jpg" alt="ลาเต้" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>ลาเต้</h3>
             <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
@@ -626,7 +628,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="coffee">
-          <div class="pic" data-emoji="☕"><img src="images/m4.png" alt="อเมริกาโน่" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="☕"><img src="images/menu/coffee-04.jpg" alt="มอคค่า" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>มอคค่า</h3>
             <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
@@ -634,7 +636,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="coffee">
-          <div class="pic" data-emoji="☕"><img src="images/m5.jpg" alt="อเมริกาโน่" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="☕"><img src="images/menu/coffee-05.jpg" alt="อเมริกาโน่" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>อเมริกาโน่</h3>
             <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
@@ -642,7 +644,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="coffee">
-          <div class="pic" data-emoji="☕"><img src="images/m6.png" alt="อเมริกาโน่น้ำผึ้ง" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="☕"><img src="images/menu/coffee-06.jpg" alt="อเมริกาโน่น้ำผึ้ง" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>อเมริกาโน่น้ำผึ้ง</h3>
             <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
@@ -650,7 +652,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="coffee">
-          <div class="pic" data-emoji="☕"><img src="images/m7.png" alt="อเมริกาโน่มะนาวสด" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="☕"><img src="images/menu/coffee-07.jpg" alt="อเมริกาโน่ น้ำผึ้ง มะนาวสด" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>อเมริกาโน่ น้ำผึ้ง มะนาวสด</h3>
             <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
@@ -658,15 +660,15 @@
           </div>
         </div>
         <div class="menu-card" data-cat="coffee">
-          <div class="pic" data-emoji="☕"><img src="images/m8.jpg" alt="อเมริกาโน่ส้ม" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="☕"><img src="images/menu/coffee-08.jpg" alt="อเมริกาโน่ส้ม" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>อเมริกาโน่ส้ม</h3>
             <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
             <div class="price-big">65.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="🧋"></div>
+        <div class="menu-card" data-cat="tea" data-img-frappe="images/menu/tea-01-frappe.jpg">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/tea-01.jpg" alt="กาแฟโบราณ" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>กาแฟโบราณ</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -676,8 +678,8 @@
             <div class="price-big">25.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="🧋"><img src="images/menu/m02.jpg" alt="ชานมเย็น" loading="lazy" onerror="this.remove()"></div>
+        <div class="menu-card" data-cat="tea" data-img-frappe="images/menu/tea-02-frappe.jpg">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/tea-02.jpg" alt="ชานมเย็น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>ชานมเย็น</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -687,8 +689,8 @@
             <div class="price-big">25.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="🧋"><img src="images/menu/m10.jpg" alt="ชาเขียวนมสด" loading="lazy" onerror="this.remove()"></div>
+        <div class="menu-card" data-cat="tea" data-img-frappe="images/menu/tea-03-frappe.jpg">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/tea-03.jpg" alt="ชาเขียวนมสด" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>ชาเขียวนมสด</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -698,8 +700,8 @@
             <div class="price-big">25.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="🧋"></div>
+        <div class="menu-card" data-cat="tea" data-img-frappe="images/menu/tea-04-frappe.jpg">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/tea-04.jpg" alt="โกโก้นมสด" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>โกโก้นมสด</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -709,8 +711,8 @@
             <div class="price-big">25.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="🧋"><img src="images/menu/m08.jpg" alt="เนสกาแฟ" loading="lazy" onerror="this.remove()"></div>
+        <div class="menu-card" data-cat="tea" data-img-frappe="images/menu/tea-05-frappe.jpg">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/tea-05.jpg" alt="เนสกาแฟ" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>เนสกาแฟ</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -720,8 +722,8 @@
             <div class="price-big">25.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="🧋"><img src="images/menu/m05.jpg" alt="ชาดำเย็น" loading="lazy" onerror="this.remove()"></div>
+        <div class="menu-card" data-cat="tea" data-img-frappe="images/menu/tea-06-frappe.jpg">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/tea-06.jpg" alt="ชาดำเย็น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>ชาดำเย็น</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -731,8 +733,8 @@
             <div class="price-big">25.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="🧋"></div>
+        <div class="menu-card" data-cat="tea" data-img-frappe="images/menu/tea-07-frappe.jpg">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/tea-07.jpg" alt="โอวัลตินนมสด" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>โอวัลตินนมสด</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -742,8 +744,8 @@
             <div class="price-big">25.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="🧋"></div>
+        <div class="menu-card" data-cat="tea" data-img-frappe="images/menu/tea-08-frappe.jpg">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/tea-08.jpg" alt="ไมโลนมสด" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>ไมโลนมสด</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -753,8 +755,8 @@
             <div class="price-big">25.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="🧋"><img src="images/menu/m41.jpg" alt="นมชมพู" loading="lazy" onerror="this.remove()"></div>
+        <div class="menu-card" data-cat="tea" data-img-frappe="images/menu/tea-09-frappe.jpg">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/tea-09.jpg" alt="นมชมพู" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>นมชมพู</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -764,8 +766,8 @@
             <div class="price-big">25.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="🧋"><img src="images/menu/m42.jpg" alt="นมสดเย็น" loading="lazy" onerror="this.remove()"></div>
+        <div class="menu-card" data-cat="tea" data-img-frappe="images/menu/tea-10-frappe.jpg">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/tea-10.jpg" alt="นมสดเย็น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>นมสดเย็น</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -775,8 +777,8 @@
             <div class="price-big">25.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"><img src="images/menu/m40.jpg" alt="แดงโซดา" loading="lazy" onerror="this.remove()"></div>
+        <div class="menu-card" data-cat="soda" data-img-frappe="images/menu/soda-01-frappe.jpg">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/soda-01.jpg" alt="แดงโซดา" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>แดงโซดา</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -786,8 +788,8 @@
             <div class="price-big">25.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"><img src="images/menu/m43.jpg" alt="เขียวโซดา" loading="lazy" onerror="this.remove()"></div>
+        <div class="menu-card" data-cat="soda" data-img-frappe="images/menu/soda-02-frappe.jpg">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/soda-02.jpg" alt="เขียวโซดา" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>เขียวโซดา</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -797,8 +799,8 @@
             <div class="price-big">25.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"></div>
+        <div class="menu-card" data-cat="soda" data-img-frappe="images/menu/soda-03-frappe.jpg">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/soda-03.jpg" alt="บ๊วยโซดา" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>บ๊วยโซดา</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -808,8 +810,8 @@
             <div class="price-big">30.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"></div>
+        <div class="menu-card" data-cat="soda" data-img-frappe="images/menu/soda-04-frappe.jpg">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/soda-04.jpg" alt="แดงมะนาวโซดา" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>แดงมะนาวโซดา</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -819,8 +821,8 @@
             <div class="price-big">30.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"></div>
+        <div class="menu-card" data-cat="soda" data-img-frappe="images/menu/soda-05-frappe.jpg">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/soda-05.jpg" alt="บ๊วยมะนาวโซดา" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>บ๊วยมะนาวโซดา</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -830,8 +832,8 @@
             <div class="price-big">30.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"></div>
+        <div class="menu-card" data-cat="soda" data-img-frappe="images/menu/soda-06-frappe.jpg">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/soda-06.jpg" alt="มะนาวสดโซดา" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>มะนาวสดโซดา</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -841,8 +843,8 @@
             <div class="price-big">30.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"><img src="images/menu/m46.jpg" alt="สตรอเบอร์รี่โซดา" loading="lazy" onerror="this.remove()"></div>
+        <div class="menu-card" data-cat="soda" data-img-frappe="images/menu/soda-07-frappe.jpg">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/soda-07.jpg" alt="สตรอเบอร์รี่โซดา" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>สตรอเบอร์รี่โซดา</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -852,8 +854,8 @@
             <div class="price-big">30.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"></div>
+        <div class="menu-card" data-cat="soda" data-img-frappe="images/menu/soda-08-frappe.jpg">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/soda-08.jpg" alt="ลิ้นจี่โซดา" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>ลิ้นจี่โซดา</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -863,8 +865,8 @@
             <div class="price-big">30.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"></div>
+        <div class="menu-card" data-cat="soda" data-img-frappe="images/menu/soda-09-frappe.jpg">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/soda-09.jpg" alt="กีวี่โซดา" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>กีวี่โซดา</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -874,8 +876,8 @@
             <div class="price-big">30.-</div>
           </div>
         </div>
-        <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"><img src="images/menu/m45.jpg" alt="บลูฮาวาย" loading="lazy" onerror="this.remove()"></div>
+        <div class="menu-card" data-cat="soda" data-img-frappe="images/menu/soda-10-frappe.jpg">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/soda-10.jpg" alt="บลูฮาวาย" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>บลูฮาวาย</h3>
             <div class="variant" role="group" aria-label="เลือกแบบ">
@@ -886,7 +888,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="special">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m16.jpg" alt="M150 ปีโป้ปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🥤"><img src="images/menu/special-01.jpg" alt="M150 ปีโป้ปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>M150 ปีโป้ปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -894,7 +896,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="special">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m36.jpg" alt="ยาคูลท์ปีโป้ปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🥤"><img src="images/menu/special-02.jpg" alt="ยาคูลท์ปีโป้ปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>ยาคูลท์ปีโป้ปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -902,7 +904,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="special">
-          <div class="pic" data-emoji="🥤"></div>
+          <div class="pic" data-emoji="🥤"><img src="images/menu/special-03.jpg" alt="เนสวีต้านมสดปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>เนสวีต้านมสดปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -910,7 +912,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="special">
-          <div class="pic" data-emoji="🥤"></div>
+          <div class="pic" data-emoji="🥤"><img src="images/menu/special-04.jpg" alt="นมหมีสีเหลืองปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>นมหมีสีเหลืองปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -918,7 +920,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="special">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m22.jpg" alt="โอรีโอนมสดปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🥤"><img src="images/menu/special-05.jpg" alt="โอรีโอนมสดปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>โอรีโอนมสดปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -926,7 +928,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="special">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m35.jpg" alt="โยเกิร์ตปีโป้ปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🥤"><img src="images/menu/special-06.jpg" alt="โยเกิร์ตปีโป้ปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>โยเกิร์ตปีโป้ปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -934,7 +936,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="special">
-          <div class="pic" data-emoji="🥤"></div>
+          <div class="pic" data-emoji="🥤"><img src="images/menu/special-07.jpg" alt="โกโก้โอรีโอปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>โกโก้โอรีโอปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -942,7 +944,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="special">
-          <div class="pic" data-emoji="🥤"></div>
+          <div class="pic" data-emoji="🥤"><img src="images/menu/special-08.jpg" alt="กาแฟโอรีโอปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>กาแฟโอรีโอปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -950,7 +952,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="special">
-          <div class="pic" data-emoji="🥤"></div>
+          <div class="pic" data-emoji="🥤"><img src="images/menu/special-09.jpg" alt="โอวัลตินปั่นภูเขาไฟ" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>โอวัลตินปั่นภูเขาไฟ</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -958,7 +960,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="special">
-          <div class="pic" data-emoji="🥤"></div>
+          <div class="pic" data-emoji="🥤"><img src="images/menu/special-10.jpg" alt="น้ำผึ้งมะนาวโซดาปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>น้ำผึ้งมะนาวโซดาปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -966,7 +968,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="special">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m24.jpg" alt="โกโก้ กล้วยหอมทองปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🥤"><img src="images/menu/special-11.jpg" alt="โกโก้ กล้วยหอมทองปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>โกโก้ กล้วยหอมทองปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -974,7 +976,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="fruit">
-          <div class="pic" data-emoji="🍓"></div>
+          <div class="pic" data-emoji="🍓"><img src="images/menu/fruit-01.jpg" alt="ส้มปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>ส้มปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -982,7 +984,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="fruit">
-          <div class="pic" data-emoji="🍓"><img src="images/menu/m27.jpg" alt="แตงโมปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🍓"><img src="images/menu/fruit-02.jpg" alt="แตงโมปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>แตงโมปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -990,7 +992,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="fruit">
-          <div class="pic" data-emoji="🍓"><img src="images/menu/m23.jpg" alt="กล้วยหอมปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🍓"><img src="images/menu/fruit-03.jpg" alt="กล้วยหอมปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>กล้วยหอมปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -998,7 +1000,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="fruit">
-          <div class="pic" data-emoji="🍓"></div>
+          <div class="pic" data-emoji="🍓"><img src="images/menu/fruit-04.jpg" alt="มะนาวปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>มะนาวปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -1006,7 +1008,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="fruit">
-          <div class="pic" data-emoji="🍓"></div>
+          <div class="pic" data-emoji="🍓"><img src="images/menu/fruit-05.jpg" alt="เสาวรสปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>เสาวรสปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -1014,7 +1016,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="fruit">
-          <div class="pic" data-emoji="🍓"></div>
+          <div class="pic" data-emoji="🍓"><img src="images/menu/fruit-06.jpg" alt="สตรอเบอร์รี่ปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>สตรอเบอร์รี่ปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -1022,7 +1024,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="fruit">
-          <div class="pic" data-emoji="🍓"><img src="images/menu/m26.jpg" alt="กีวี่ปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🍓"><img src="images/menu/fruit-07.jpg" alt="กีวี่ปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>กีวี่ปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -1030,7 +1032,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="fruit">
-          <div class="pic" data-emoji="🍓"></div>
+          <div class="pic" data-emoji="🍓"><img src="images/menu/fruit-08.jpg" alt="มิกซ์เบอร์รี่ปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>มิกซ์เบอร์รี่ปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -1038,7 +1040,7 @@
           </div>
         </div>
         <div class="menu-card" data-cat="fruit">
-          <div class="pic" data-emoji="🍓"><img src="images/menu/m21.jpg" alt="มะพร้าวนมสดปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🍓"><img src="images/menu/fruit-09.jpg" alt="มะพร้าวนมสดปั่น" loading="lazy" onerror="this.classList.add('missing')"></div>
           <div class="info">
             <h3>มะพร้าวนมสดปั่น</h3>
             <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
@@ -1084,16 +1086,16 @@
   </section>
 
   <!-- ===== แกลเลอรี ===== -->
-  <!-- เปลี่ยนรูป: แก้ src="..." เป็นรูปบรรยากาศร้าน เช่น images/gallery/1.jpg (รูปแรกจะแสดงใหญ่สุด มีทั้งหมด 5 รูป) -->
+  <!-- เปลี่ยนรูป: อัปโหลดรูปบรรยากาศร้านทับไฟล์ images/gallery/1.jpg ถึง 5.jpg (รูปแรกจะแสดงใหญ่สุด มีทั้งหมด 5 รูป) -->
   <section class="gallery fade-in" id="gallery" aria-labelledby="gallery-title">
     <div class="container">
       <h2 class="section-title" id="gallery-title">บรรยากาศร้าน</h2>
       <div class="gallery-grid">
-        <div class="pic" data-emoji="📷"><img src="images/menu/m14.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
-        <div class="pic" data-emoji="📷"><img src="images/menu/m24.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
-        <div class="pic" data-emoji="📷"><img src="images/menu/m31.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
-        <div class="pic" data-emoji="📷"><img src="images/menu/m17.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
-        <div class="pic" data-emoji="📷"><img src="images/menu/m45.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
+        <div class="pic" data-emoji="📷"><img src="images/gallery/1.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
+        <div class="pic" data-emoji="📷"><img src="images/gallery/2.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
+        <div class="pic" data-emoji="📷"><img src="images/gallery/3.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
+        <div class="pic" data-emoji="📷"><img src="images/gallery/4.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
+        <div class="pic" data-emoji="📷"><img src="images/gallery/5.jpg" alt="บรรยากาศ Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
       </div>
     </div>
   </section>
@@ -1347,11 +1349,18 @@
       const price = card.querySelector('.price-big');
       price.textContent = btn.dataset.price + '.-';
       price.classList.remove('bump'); void price.offsetWidth; price.classList.add('bump');
-      // เปลี่ยนรูป (ถ้ามีรูปแบบปั่นแยก)
+      // เปลี่ยนรูปตามแบบ: ถ้ามีรูปแบบปั่นจะสลับรูป ถ้ายังไม่มีจะใช้รูปเดิม
       const img = card.querySelector('.pic img');
       if (img && card.dataset.imgFrappe) {
         img.dataset.cold = img.dataset.cold || img.getAttribute('src');
-        img.src = btn.classList.contains('frappe') ? card.dataset.imgFrappe : img.dataset.cold;
+        const want = btn.classList.contains('frappe') ? card.dataset.imgFrappe : img.dataset.cold;
+        const test = new Image();
+        test.onload = () => {
+          img.classList.add('fading');
+          setTimeout(() => { img.src = want; img.classList.remove('missing'); img.classList.remove('fading'); }, 250);
+        };
+        test.onerror = () => { if (want === img.dataset.cold) { img.src = want; } };   // ไม่มีรูปปั่น -> คงรูปเดิม
+        test.src = want;
       }
     });
     showCat('coffee');
