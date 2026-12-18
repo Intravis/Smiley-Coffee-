@@ -53,21 +53,67 @@
     .menu a.active { border-bottom: 2px solid var(--pink); padding-bottom: 4px; }
     .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
 
-    /* ===== Hero ===== */
-    .hero {
+    /* ===== Hero (สไลด์แบนเนอร์) ===== */
+    .hero { position: relative; height: 600px; overflow: hidden; color: #fff; background: var(--brown-dark); }
+    .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s; }
+    .slide.active { opacity: 1; visibility: visible; z-index: 1; }
+
+    /* พื้นหลังของแต่ละสไลด์ (ซูมช้า ๆ ตอนแสดง) */
+    .slide-bg {
+      position: absolute; inset: 0;
       background:
         linear-gradient(90deg, rgba(42,20,14,.92) 0%, rgba(42,20,14,.65) 55%, rgba(42,20,14,.3) 100%),
-        url('images/hero-bg.jpg') center/cover,
-        radial-gradient(circle at 75% 50%, #6b3a28, #2a140e 70%);
-      color: #fff; padding: 70px 0 80px;
+        var(--bg) center/cover no-repeat,
+        var(--fallback);
     }
-    .hero .container { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 30px; }
+    .slide.active .slide-bg { animation: zoomBg 7s ease-out forwards; }
+
+    .slide .container {
+      position: relative; height: 100%;
+      display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 30px;
+    }
     .hero-script { font-family: 'Dancing Script', cursive; color: var(--pink); font-size: 4rem; line-height: 1; }
-    .hero h1 { font-size: 5.5rem; font-weight: 700; line-height: 1; margin-bottom: 20px; }
+    .hero h1 { font-size: 5.5rem; font-weight: 700; line-height: 1.05; margin-bottom: 20px; }
     .hero p { font-size: 1.35rem; font-weight: 300; margin-bottom: 30px; }
-    .hero-cup { height: 440px; background: none; }
+
+    /* ข้อความลอยขึ้นทีละบรรทัด */
+    .anim { opacity: 0; transform: translateY(40px); }
+    .slide.active .anim { animation: fadeUp .8s ease forwards; animation-delay: var(--d, 0s); }
+
+    /* แก้วเครื่องดื่ม: เลื่อนเข้าจากขวา แล้วลอยขึ้นลง */
+    .hero-cup { height: 440px; background: none; opacity: 0; transform: translateX(80px) scale(.9); }
+    .slide.active .hero-cup { animation: cupIn 1s .3s ease forwards; }
+    .hero-cup img, .hero-cup::before { animation: float 3.5s ease-in-out infinite; }
     .hero-cup img { object-fit: contain; filter: drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
     .hero-cup::before { font-size: 9rem; }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes cupIn  { to { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes float  { 0%, 100% { translate: 0 0; } 50% { translate: 0 -18px; } }
+    @keyframes zoomBg { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+    /* ปุ่มลูกศรและจุดบอกสไลด์ */
+    .slider-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+      width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer;
+      background: rgba(255,255,255,.15); color: #fff; font-size: 1.4rem;
+      transition: background .2s;
+    }
+    .slider-arrow:hover { background: var(--pink); }
+    .slider-arrow.prev { left: 20px; }
+    .slider-arrow.next { right: 20px; }
+    .dots { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 5; display: flex; gap: 10px; }
+    .dot {
+      width: 12px; height: 12px; border-radius: 999px; border: none; cursor: pointer;
+      background: rgba(255,255,255,.4); transition: width .3s, background .3s;
+    }
+    .dot.active { width: 34px; background: var(--pink); }
+
+    /* ผู้ที่ตั้งค่าเครื่องให้ลดการเคลื่อนไหว */
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .slide * { animation: none !important; transition: none !important; }
+      .anim, .hero-cup { opacity: 1; transform: none; }
+    }
 
     /* ===== หัวข้อ section ===== */
     .section-title { text-align: center; font-size: 1.8rem; font-weight: 600; color: var(--brown); margin-bottom: 40px; }
@@ -132,10 +178,15 @@
         background: var(--brown-dark); flex-direction: column; padding: 20px 0; gap: 18px;
       }
       .menu.open { display: flex; }
-      .hero .container, .recommend-box, .about .container { grid-template-columns: 1fr; text-align: center; }
-      .hero h1 { font-size: 4rem; }
-      .hero-script { font-size: 3rem; }
-      .hero-cup { height: 300px; }
+      .slide .container, .recommend-box, .about .container { grid-template-columns: 1fr; text-align: center; }
+      .hero { height: 680px; }
+      .slide .container { align-content: center; gap: 10px; }
+      .hero h1 { font-size: 3.2rem; }
+      .hero-script { font-size: 2.6rem; }
+      .hero p { font-size: 1.1rem; margin-bottom: 20px; }
+      .hero-cup { height: 240px; order: -1; }
+      .hero-cup::before { font-size: 6rem; }
+      .slider-arrow { display: none; }
       .menu-grid { grid-template-columns: repeat(2, 1fr); }
       .menu-item .pic { width: 120px; height: 120px; }
       .recommend-box { padding: 30px 24px; }
@@ -167,17 +218,58 @@
 
   <!-- ===== Hero ===== -->
   <section class="hero" id="home">
-    <div class="container">
-      <div>
-        <div class="hero-script">Drink it.</div>
-        <h1>Smile :)</h1>
-        <p>กาแฟหอมๆ น้ำปั่นเข้มๆ<br>อร่อยเข้มข้น ยิ้มได้ทุกแก้ว</p>
-        <a href="#popular" class="btn">ดูเมนูทั้งหมด →</a>
-      </div>
-      <div class="pic hero-cup" data-emoji="🧋">
-        <img src="images/hero-cup.png" alt="กาแฟเย็น Smiley Coffee" onerror="this.remove()">
+
+    <!-- สไลด์ที่ 1 -->
+    <div class="slide active">
+      <div class="slide-bg" style="--bg: url('images/slide1.jpg'); --fallback: radial-gradient(circle at 75% 50%, #6b3a28, #2a140e 70%);"></div>
+      <div class="container">
+        <div>
+          <div class="hero-script anim" style="--d: .1s">Drink it.</div>
+          <h1 class="anim" style="--d: .3s">Smile :)</h1>
+          <p class="anim" style="--d: .5s">กาแฟหอมๆ น้ำปั่นเข้มๆ<br>อร่อยเข้มข้น ยิ้มได้ทุกแก้ว</p>
+          <a href="#popular" class="btn anim" style="--d: .7s">ดูเมนูทั้งหมด →</a>
+        </div>
+        <div class="pic hero-cup" data-emoji="🧋">
+          <img src="images/slide1-cup.png" alt="กาแฟเย็น Smiley Coffee" onerror="this.remove()">
+        </div>
       </div>
     </div>
+
+    <!-- สไลด์ที่ 2 -->
+    <div class="slide">
+      <div class="slide-bg" style="--bg: url('images/slide2.jpg'); --fallback: radial-gradient(circle at 75% 50%, #4f6b2e, #1d2a12 70%);"></div>
+      <div class="container">
+        <div>
+          <div class="hero-script anim" style="--d: .1s">Fresh &amp; Green</div>
+          <h1 class="anim" style="--d: .3s">มัทฉะแท้</h1>
+          <p class="anim" style="--d: .5s">ชาเขียวมัทฉะเข้มข้น หอมละมุน<br>แก้วละ 40.- เท่านั้น</p>
+          <a href="#popular" class="btn anim" style="--d: .7s">ดูเมนูทั้งหมด →</a>
+        </div>
+        <div class="pic hero-cup" data-emoji="🍵">
+          <img src="images/slide2-cup.png" alt="ชาเขียวมัทฉะ" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+
+    <!-- สไลด์ที่ 3 -->
+    <div class="slide">
+      <div class="slide-bg" style="--bg: url('images/slide3.jpg'); --fallback: radial-gradient(circle at 75% 50%, #a8334f, #3a0f1c 70%);"></div>
+      <div class="container">
+        <div>
+          <div class="hero-script anim" style="--d: .1s">Sweet Pink</div>
+          <h1 class="anim" style="--d: .3s">สตรอเบอร์รี่ปั่น</h1>
+          <p class="anim" style="--d: .5s">หวานเปรี้ยว สดชื่น<br>เมนูแนะนำของร้าน 45.-</p>
+          <a href="#recommend" class="btn anim" style="--d: .7s">ดูเมนูแนะนำ →</a>
+        </div>
+        <div class="pic hero-cup" data-emoji="🍓">
+          <img src="images/slide3-cup.png" alt="สตรอเบอร์รี่ปั่น" onerror="this.remove()">
+        </div>
+      </div>
+    </div>
+
+    <button class="slider-arrow prev" aria-label="สไลด์ก่อนหน้า">‹</button>
+    <button class="slider-arrow next" aria-label="สไลด์ถัดไป">›</button>
+    <div class="dots"></div>
   </section>
 
   <!-- ===== เมนูยอดนิยม ===== -->
@@ -259,6 +351,51 @@
       <div class="copy">© 2024 Smiley Coffee. All Rights Reserved.</div>
     </div>
   </footer>
+
+  <!-- ===== สคริปต์สไลด์แบนเนอร์ ===== -->
+  <script>
+    const hero = document.querySelector('.hero');
+    const slides = hero.querySelectorAll('.slide');
+    const dotsBox = hero.querySelector('.dots');
+    const DELAY = 5000;            // เปลี่ยนสไลด์ทุก 5 วินาที
+    let current = 0, timer;
+
+    // สร้างจุดตามจำนวนสไลด์
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'ไปสไลด์ที่ ' + (i + 1));
+      dot.onclick = () => { goTo(i); restart(); };
+      dotsBox.appendChild(dot);
+    });
+    const dots = dotsBox.querySelectorAll('.dot');
+
+    function goTo(n) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (n + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+    function restart() { clearInterval(timer); timer = setInterval(() => goTo(current + 1), DELAY); }
+
+    hero.querySelector('.next').onclick = () => { goTo(current + 1); restart(); };
+    hero.querySelector('.prev').onclick = () => { goTo(current - 1); restart(); };
+
+    // หยุดเลื่อนตอนเอาเมาส์ไปวางบนแบนเนอร์
+    hero.addEventListener('mouseenter', () => clearInterval(timer));
+    hero.addEventListener('mouseleave', restart);
+
+    // ปัดซ้าย-ขวาบนมือถือ
+    let startX = 0;
+    hero.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
+    hero.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].clientX - startX;
+      if (Math.abs(diff) > 50) { goTo(current + (diff < 0 ? 1 : -1)); restart(); }
+    });
+
+    restart();
+  </script>
 
 </body>
 </html>
