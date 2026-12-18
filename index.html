@@ -54,14 +54,22 @@
     .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
 
     /* ===== Hero (สไลด์แบนเนอร์) ===== */
-    /* ความสูงแบนเนอร์ตามสัดส่วนรูป 1942 x 809 จะได้ไม่โดนตัดขอบ */
-    .hero { position: relative; aspect-ratio: 1942 / 809; width: 100%; overflow: hidden; color: #fff; background: var(--brown-dark); }
+    /* ความสูงแบนเนอร์: ตามสัดส่วนแบนเนอร์ แต่ไม่สูงเกินหน้าจอ */
+    .hero { position: relative; aspect-ratio: 1942 / 809; max-height: calc(100vh - 72px); width: 100%; overflow: hidden; color: #fff; background: var(--brown-dark); }
 
-    /* สไลด์แบบรูปแบนเนอร์สำเร็จรูป */
+    /* สไลด์แบบรูปแบนเนอร์: แสดงรูปครบทุกส่วนเสมอ (ไม่ตัดขอบ) */
     .slide.banner { background: radial-gradient(circle at 70% 50%, #6b3a28, #2a140e 75%); }
-    .slide.banner::before { font-size: 7rem; }
-    .slide.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .slide.banner.active img { animation: zoomBg 7s ease-out forwards; }
+    .slide.banner::before { font-size: 7rem; z-index: 0; }
+    /* พื้นหลังเบลอจากรูปเดียวกัน ไว้เติมช่องว่างข้างรูป */
+    .slide.banner::after {
+      content: ""; position: absolute; inset: -30px; z-index: 0;
+      background: var(--img) center/cover no-repeat;
+      filter: blur(25px) brightness(.6);
+    }
+    .slide.banner.active::after { animation: zoomBg 7s ease-out forwards; }
+    .slide.banner img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
+    .slide.banner.active img { animation: fadeIn 1s ease forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: scale(1); } }
     .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s; }
     .slide.active { opacity: 1; visibility: visible; z-index: 1; }
 
@@ -230,18 +238,18 @@
   <section class="hero" id="home">
 
     <!-- สไลด์ที่ 1: รูปแบนเนอร์เต็มภาพ -->
-    <div class="slide banner pic active" data-emoji="☕">
+    <div class="slide banner pic active" style="--img: url('images/slide1.png')" data-emoji="☕">
       <img src="images/slide1.png" alt="Signature Coffee กาแฟหอม เข้มข้น กลมกล่อม ลงตัว" onerror="this.remove()">
     </div>
 
     <!-- สไลด์ที่ 2 -->
-    <div class="slide banner pic" data-emoji="🍵">
-      <img src="images/slide2.png" alt="ชาเขียวมัทฉะ Smiley Coffee" onerror="this.remove()">
+    <div class="slide banner pic" style="--img: url('images/slide2.png')" data-emoji="🍵">
+      <img src="images/slide2.png" alt="Yogurt Smiley Coffee" onerror="this.remove()">
     </div>
 
     <!-- สไลด์ที่ 3 -->
-    <div class="slide banner pic" data-emoji="🍓">
-      <img src="images/slide3.png" alt="สตรอเบอร์รี่ปั่น Smiley Coffee" onerror="this.remove()">
+    <div class="slide banner pic" style="--img: url('images/slide3.png')" data-emoji="🍓">
+      <img src="images/slide3.png" alt="Italian Soda Smiley Coffee" onerror="this.remove()">
     </div>
 
     <button class="slider-arrow prev" aria-label="สไลด์ก่อนหน้า">‹</button>
