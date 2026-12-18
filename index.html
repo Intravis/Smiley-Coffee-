@@ -101,55 +101,90 @@
     .menu-item h3 { font-size: 1.05rem; font-weight: 500; }
     .price { color: var(--pink); font-weight: 600; font-size: 1.1rem; }
 
-    /* ===== เมนูแนะนำ ===== */
+    /* ===== เมนูแนะนำ (กล่องเดียว เปลี่ยนเมนูด้วยเอฟเฟกต์เทน้ำ) ===== */
     .recommend { padding: 0 0 70px; }
     .recommend-box {
-      position: relative; overflow: hidden;
-      background: var(--box-bg, linear-gradient(120deg, #ffd6e3, #fff0f5 50%, #ffd6e3));
-      background-size: 200% 200%; animation: bgMove 8s ease-in-out infinite;
-      border-radius: 28px; padding: 40px 50px;
-      display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px;
+      position: relative; overflow: hidden; border-radius: 32px;
+      background-color: var(--box-color, #ffd6e3);
+      padding: 50px 60px 64px; min-height: 440px;
+      display: grid; align-items: center;
     }
-    .recommend-box > * { position: relative; z-index: 1; }
-    .recommend-box + .recommend-box { margin-top: 30px; }
-    /* กล่องที่ 2: สลับให้รูปอยู่ซ้าย */
-    .recommend-box.reverse .pic { order: -1; }
-    .recommend-box.reverse .rv-right { transform: translateX(-80px); }
-    .tag { display: inline-block; background: var(--brown); color: #fff; padding: 4px 18px; border-radius: 999px; font-size: .9rem; margin-bottom: 10px; }
-    .recommend h2 { font-size: 2.8rem; color: var(--pink); line-height: 1.2; }
-    .recommend p { font-size: 1.15rem; margin-bottom: 20px; }
-    .price-badge {
-      width: 90px; height: 90px; border-radius: 50%; background: var(--brown); color: #fff;
-      display: grid; place-items: center; font-size: 1.6rem; font-weight: 600;
+    /* แสงวิบวับไล่ผ่านพื้นหลังช้า ๆ */
+    .recommend-box::before {
+      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.5) 50%, transparent 70%);
+      background-size: 250% 100%; animation: shine 7s ease-in-out infinite;
     }
-    .recommend .pic { height: 320px; background: none; }
-    .recommend .pic img { position: absolute; inset: 0; object-fit: contain; transition: transform .4s ease; }
-    .recommend .pic::before { font-size: 8rem; }
+    @keyframes shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 
-    /* --- ลูกเล่นเคลื่อนไหว --- */
-    /* 1) พื้นหลังสีชมพูไล่สีช้า ๆ */
-    @keyframes bgMove { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-    /* 2) ฟองวงกลมลอยขึ้นเบา ๆ ในพื้นหลัง */
-    .bubble { position: absolute; z-index: 0; bottom: -40px; border-radius: 50%; background: rgba(255,255,255,.55); animation: rise linear infinite; }
-    @keyframes rise { from { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(-460px); opacity: 0; } }
-    /* 3) รูปลอยขึ้นลง และขยายเล็กน้อยเมื่อเอาเมาส์ชี้ */
+    /* ฟองลอยในพื้นหลัง */
+    .bubble { position: absolute; z-index: 0; bottom: -40px; border-radius: 50%; background: rgba(255,255,255,.6); animation: rise linear infinite; }
+    @keyframes rise { from { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(-520px); opacity: 0; } }
+
+    /* น้ำสีใหม่ที่ไหลขึ้นจากด้านล่าง */
+    .liquid { position: absolute; left: 0; right: 0; bottom: 0; height: 0; z-index: 3; pointer-events: none; background: var(--pour-color, #ffcfdf); visibility: hidden; }
+    .liquid.pour { visibility: visible; height: 118%; transition: height 1.1s cubic-bezier(.45,.05,.35,1); }
+    .liquid svg { position: absolute; left: 0; top: -26px; width: 200%; height: 28px; animation: wave 1.2s linear infinite; }
+    .liquid path { fill: var(--pour-color, #ffcfdf); }
+    @keyframes wave { to { transform: translateX(-50%); } }
+    .pour-bubble { position: absolute; bottom: 0; border-radius: 50%; background: rgba(255,255,255,.75); }
+
+    /* --- เนื้อหาแต่ละเมนู --- */
+    .rec-item { display: none; position: relative; z-index: 2; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 30px; }
+    .rec-item.active { display: grid; }
+
+    .rec-count { font-size: 1rem; font-weight: 600; color: var(--brown); letter-spacing: 2px; margin-bottom: 6px; }
+    .rec-count b { font-size: 2.6rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--brown); margin-right: 6px; }
+    .rec-script { font-family: 'Dancing Script', cursive; font-size: 2.3rem; color: var(--pink); line-height: 1; }
+    .recommend h2 { font-size: 3rem; color: var(--brown); line-height: 1.2; margin: 4px 0 10px; }
+    .recommend p { font-size: 1.15rem; color: #6b4a40; margin-bottom: 26px; max-width: 360px; }
+    .rec-price-row { display: flex; align-items: center; gap: 16px; }
+    .price-badge {
+      width: 96px; height: 96px; border-radius: 50%; background: var(--brown); color: #fff;
+      display: grid; place-items: center; font-size: 1.7rem; font-weight: 600;
+      box-shadow: 0 0 0 6px rgba(255,255,255,.6);
+    }
+    .rec-note { font-size: .95rem; color: #6b4a40; line-height: 1.4; }
+    .rec-note strong { display: block; font-size: 1.1rem; color: var(--brown); }
+
+    /* ฝั่งรูป: จานวงกลม + ตัวหนังสือจาง ๆ ด้านหลัง */
+    .rec-visual { position: relative; height: 340px; display: grid; place-items: center; }
+    .rec-word {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-8deg);
+      font-size: 5.5rem; font-weight: 700; color: rgba(255,255,255,.55); white-space: nowrap; letter-spacing: 4px;
+    }
+    .rec-plate { position: absolute; width: 290px; height: 290px; border-radius: 50%; background: rgba(255,255,255,.65); box-shadow: 0 25px 40px -20px rgba(59,31,23,.35); }
+    .recommend .pic { position: relative; width: 100%; height: 340px; background: none; }
+    .recommend .pic img { position: absolute; inset: 0; object-fit: contain; filter: drop-shadow(0 18px 20px rgba(59,31,23,.25)); transition: transform .4s ease; }
+    .recommend .pic::before { font-size: 8rem; }
     .recommend .pic img, .recommend .pic::before { animation: float 3.5s ease-in-out infinite; }
     .recommend-box:hover .pic img { transform: scale(1.06) rotate(-3deg); }
     @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
-    /* 4) ป้ายราคาเด้งเบา ๆ เป็นจังหวะ */
-    .price-badge { animation: beat 2.4s ease-in-out infinite; }
-    @keyframes beat { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.12); } 90% { transform: scale(.97); } }
-    /* 5) เลื่อนหน้าจอมาถึง: ข้อความไล่ขึ้นทีละบรรทัด รูปเลื่อนเข้าจากขวา */
-    .recommend-box .rv { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
-    .recommend-box .rv-right { transform: translateX(80px); }
-    .recommend-box.show .rv, .recommend-box.reverse.show .rv-right { opacity: 1; transform: none; }
-    .recommend-box.show .rv:nth-child(2) { transition-delay: .12s; }
-    .recommend-box.show .rv:nth-child(3) { transition-delay: .24s; }
-    .recommend-box.show .rv:nth-child(4) { transition-delay: .36s; }
-    .recommend-box.show .rv-right { transition-delay: .2s; }
+
+    /* ตอนเมนูโผล่: ข้อความไล่ขึ้น รูปเด้งเข้ามา */
+    .recommend-box.show .rec-item.active .rv { animation: fadeUp .7s ease both; }
+    .recommend-box.show .rec-item.active .rv:nth-child(2) { animation-delay: .1s; }
+    .recommend-box.show .rec-item.active .rv:nth-child(3) { animation-delay: .2s; }
+    .recommend-box.show .rec-item.active .rv:nth-child(4) { animation-delay: .3s; }
+    .recommend-box.show .rec-item.active .rv:nth-child(5) { animation-delay: .4s; }
+    .recommend-box.show .rec-item.active .rec-visual { animation: popIn .8s .15s cubic-bezier(.3,1.4,.5,1) both; }
+    .recommend-box.show .rec-item.active .price-badge { animation: beat 2.4s 1.4s ease-in-out infinite; }
+    .rec-item .rv, .rec-item .rec-visual { opacity: 0; }
+    .recommend-box.show .rec-item.active .rv, .recommend-box.show .rec-item.active .rec-visual { opacity: 1; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+    @keyframes popIn { from { opacity: 0; transform: scale(.6) rotate(-10deg); } to { opacity: 1; transform: none; } }
+    @keyframes beat { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.1); } 90% { transform: scale(.97); } }
+
+    /* จุดบอกเมนู */
+    .rec-dots { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 4; display: flex; gap: 8px; }
+    .rec-dot { width: 10px; height: 10px; border: none; border-radius: 999px; cursor: pointer; background: rgba(59,31,23,.25); transition: width .3s, background .3s; }
+    .rec-dot.active { width: 30px; background: var(--brown); }
+
     @media (prefers-reduced-motion: reduce) {
-      .recommend-box, .bubble, .price-badge, .recommend .pic img, .recommend .pic::before { animation: none; }
-      .recommend-box .rv { opacity: 1; transform: none; transition: none; }
+      .recommend-box::before, .bubble, .recommend .pic img, .recommend .pic::before, .liquid svg,
+      .recommend-box.show .rec-item.active .rv, .recommend-box.show .rec-item.active .rec-visual,
+      .recommend-box.show .rec-item.active .price-badge { animation: none; }
+      .liquid.pour { transition: none; }
     }
 
     /* ===== เกี่ยวกับร้าน ===== */
@@ -179,10 +214,17 @@
       }
       .menu.open { display: flex; }
       .about .container { grid-template-columns: 1fr; text-align: center; }
-      .recommend-box { grid-template-columns: 1fr; text-align: center; padding: 30px 24px; }
-      .price-badge { margin: 0 auto; }
-      .recommend-box .pic { order: -1; height: 240px; }
+      .recommend-box { padding: 30px 22px 56px; text-align: center; }
+      .rec-item { grid-template-columns: 1fr; gap: 6px; }
+      .rec-visual { order: -1; height: 250px; }
+      .rec-plate { width: 210px; height: 210px; }
+      .recommend .pic { height: 250px; }
+      .rec-word { font-size: 3.6rem; }
+      .rec-script { font-size: 1.9rem; }
       .recommend h2 { font-size: 2.2rem; }
+      .recommend p { margin: 0 auto 18px; }
+      .rec-price-row { justify-content: center; }
+      .price-badge { width: 80px; height: 80px; font-size: 1.4rem; }
       .slider-arrow { display: none; }
       .dots { bottom: 10px; }
       .dot { width: 8px; height: 8px; }
@@ -275,58 +317,83 @@
   <!-- ===== เมนูแนะนำ ===== -->
   <section class="recommend" id="recommend">
     <div class="container">
-      <!-- เมนูแนะนำที่ 1 -->
-      <div class="recommend-box" style="--box-bg: linear-gradient(120deg, #ffd6e3, #fff0f5 50%, #ffd6e3);">
-        <span class="bubble" style="left:8%;  width:26px; height:26px; animation-duration:9s;"></span>
-        <span class="bubble" style="left:30%; width:14px; height:14px; animation-duration:7s;  animation-delay:-3s;"></span>
-        <span class="bubble" style="left:52%; width:34px; height:34px; animation-duration:11s; animation-delay:-6s;"></span>
-        <span class="bubble" style="left:74%; width:18px; height:18px; animation-duration:8s;  animation-delay:-2s;"></span>
-        <span class="bubble" style="left:90%; width:24px; height:24px; animation-duration:10s; animation-delay:-5s;"></span>
-        <div>
-          <span class="tag rv">เมนูแนะนำ</span>
-          <h2 class="rv">สตรอเบอร์รี่ปั่น</h2>
-          <p class="rv">หวานเปรี้ยว สดชื่น</p>
-          <div class="price-badge rv">45.-</div>
-        </div>
-        <div class="pic rv rv-right" data-emoji="🍓">
-          <img src="images/rec1.png" alt="สตรอเบอร์รี่ปั่น" onerror="this.remove()">
-        </div>
-      </div>
+      <div class="recommend-box">
+        <!-- ฟองลอยในพื้นหลัง -->
+        <span class="bubble" style="left:6%;  width:26px; height:26px; animation-duration:9s;"></span>
+        <span class="bubble" style="left:28%; width:14px; height:14px; animation-duration:7s;  animation-delay:-3s;"></span>
+        <span class="bubble" style="left:48%; width:34px; height:34px; animation-duration:11s; animation-delay:-6s;"></span>
+        <span class="bubble" style="left:72%; width:18px; height:18px; animation-duration:8s;  animation-delay:-2s;"></span>
+        <span class="bubble" style="left:92%; width:24px; height:24px; animation-duration:10s; animation-delay:-5s;"></span>
 
-      <!-- เมนูแนะนำที่ 2 -->
-      <div class="recommend-box reverse" style="--box-bg: linear-gradient(120deg, #f3dcc8, #fff8f3 50%, #f3dcc8);">
-        <span class="bubble" style="left:8%;  width:26px; height:26px; animation-duration:9s;"></span>
-        <span class="bubble" style="left:30%; width:14px; height:14px; animation-duration:7s;  animation-delay:-3s;"></span>
-        <span class="bubble" style="left:52%; width:34px; height:34px; animation-duration:11s; animation-delay:-6s;"></span>
-        <span class="bubble" style="left:74%; width:18px; height:18px; animation-duration:8s;  animation-delay:-2s;"></span>
-        <span class="bubble" style="left:90%; width:24px; height:24px; animation-duration:10s; animation-delay:-5s;"></span>
-        <div>
-          <span class="tag rv">เมนูแนะนำ</span>
-          <h2 class="rv">กาแฟเย็นสูตรพิเศษ</h2>
-          <p class="rv">กาแฟหอม เข้มข้น กลมกล่อม</p>
-          <div class="price-badge rv">45.-</div>
+        <!-- น้ำที่ไหลขึ้นตอนเปลี่ยนเมนู -->
+        <div class="liquid">
+          <svg viewBox="0 0 200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q12.5 0 25 14 T50 14 T75 14 T100 14 T125 14 T150 14 T175 14 T200 14 V28 H0Z"/></svg>
         </div>
-        <div class="pic rv rv-right" data-emoji="☕">
-          <img src="images/rec2.png" alt="กาแฟเย็นสูตรพิเศษ" onerror="this.remove()">
-        </div>
-      </div>
 
-      <!-- เมนูแนะนำที่ 3 -->
-      <div class="recommend-box" style="--box-bg: linear-gradient(120deg, #cdeed6, #eef4ff 50%, #cdeed6);">
-        <span class="bubble" style="left:8%;  width:26px; height:26px; animation-duration:9s;"></span>
-        <span class="bubble" style="left:30%; width:14px; height:14px; animation-duration:7s;  animation-delay:-3s;"></span>
-        <span class="bubble" style="left:52%; width:34px; height:34px; animation-duration:11s; animation-delay:-6s;"></span>
-        <span class="bubble" style="left:74%; width:18px; height:18px; animation-duration:8s;  animation-delay:-2s;"></span>
-        <span class="bubble" style="left:90%; width:24px; height:24px; animation-duration:10s; animation-delay:-5s;"></span>
-        <div>
-          <span class="tag rv">เมนูแนะนำ</span>
-          <h2 class="rv">อิตาเลี่ยนโซดา</h2>
-          <p class="rv">ซ่า สดชื่น สีสันสวยงาม</p>
-          <div class="price-badge rv">45.-</div>
+        <!-- เมนูแนะนำที่ 1 (data-color = สีน้ำ/พื้นหลังของเมนูนี้) -->
+        <div class="rec-item active" data-color="#ffcfdf">
+          <div>
+            <div class="rec-count rv"><b>01</b>/ 03</div>
+            <div class="rec-script rv">Strawberry Smoothie</div>
+            <h2 class="rv">สตรอเบอร์รี่ปั่น</h2>
+            <p class="rv">หวานเปรี้ยว สดชื่น ปั่นเนียนจากสตรอเบอร์รี่</p>
+            <div class="rec-price-row rv">
+              <div class="price-badge">45.-</div>
+              <div class="rec-note"><strong>เมนูแนะนำ</strong>ขายดีประจำร้าน</div>
+            </div>
+          </div>
+          <div class="rec-visual">
+            <span class="rec-word">BERRY</span>
+            <span class="rec-plate"></span>
+            <div class="pic" data-emoji="🍓">
+              <img src="images/rec1.png" alt="สตรอเบอร์รี่ปั่น" onerror="this.remove()">
+            </div>
+          </div>
         </div>
-        <div class="pic rv rv-right" data-emoji="🍹">
-          <img src="images/rec3.png" alt="อิตาเลี่ยนโซดา" onerror="this.remove()">
+
+        <!-- เมนูแนะนำที่ 2 (data-color = สีน้ำ/พื้นหลังของเมนูนี้) -->
+        <div class="rec-item" data-color="#f5d9bd">
+          <div>
+            <div class="rec-count rv"><b>02</b>/ 03</div>
+            <div class="rec-script rv">Signature Coffee</div>
+            <h2 class="rv">กาแฟเย็นสูตรพิเศษ</h2>
+            <p class="rv">กาแฟหอม เข้มข้น กลมกล่อม ลงตัวทุกแก้ว</p>
+            <div class="rec-price-row rv">
+              <div class="price-badge">45.-</div>
+              <div class="rec-note"><strong>เมนูแนะนำ</strong>สูตรเฉพาะของร้าน</div>
+            </div>
+          </div>
+          <div class="rec-visual">
+            <span class="rec-word">COFFEE</span>
+            <span class="rec-plate"></span>
+            <div class="pic" data-emoji="☕">
+              <img src="images/rec2.png" alt="กาแฟเย็นสูตรพิเศษ" onerror="this.remove()">
+            </div>
+          </div>
         </div>
+
+        <!-- เมนูแนะนำที่ 3 (data-color = สีน้ำ/พื้นหลังของเมนูนี้) -->
+        <div class="rec-item" data-color="#c4ecd2">
+          <div>
+            <div class="rec-count rv"><b>03</b>/ 03</div>
+            <div class="rec-script rv">Italian Soda</div>
+            <h2 class="rv">อิตาเลี่ยนโซดา</h2>
+            <p class="rv">ซ่า สดชื่น สีสันสวยงาม ถ่ายรูปปัง</p>
+            <div class="rec-price-row rv">
+              <div class="price-badge">45.-</div>
+              <div class="rec-note"><strong>เมนูแนะนำ</strong>สดชื่นรับหน้าร้อน</div>
+            </div>
+          </div>
+          <div class="rec-visual">
+            <span class="rec-word">SODA</span>
+            <span class="rec-plate"></span>
+            <div class="pic" data-emoji="🍹">
+              <img src="images/rec3.png" alt="อิตาเลี่ยนโซดา" onerror="this.remove()">
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-dots"></div>
       </div>
     </div>
   </section>
@@ -405,11 +472,66 @@
 
     restart();
 
-    // ===== เมนูแนะนำ: เริ่มเคลื่อนไหวเมื่อเลื่อนหน้าจอมาถึง =====
-    const recObs = new IntersectionObserver((entries, obs) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); obs.unobserve(e.target); } });
-    }, { threshold: 0.25 });
-    document.querySelectorAll('.recommend-box').forEach(box => recObs.observe(box));
+    // ===== เมนูแนะนำ: กล่องเดียว เปลี่ยนเมนูด้วยเอฟเฟกต์เทน้ำ =====
+    const recBox = document.querySelector('.recommend-box');
+    const recItems = recBox.querySelectorAll('.rec-item');
+    const liquid = recBox.querySelector('.liquid');
+    const recDotsBox = recBox.querySelector('.rec-dots');
+    const REC_DELAY = 5000;        // เปลี่ยนเมนูทุก 5 วินาที
+    const POUR_TIME = 1150;        // เวลาที่น้ำไหลจนเต็มกล่อง (มิลลิวินาที)
+    let recCurrent = 0, recTimer, pouring = false;
+
+    recItems.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'rec-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'เมนูแนะนำที่ ' + (i + 1));
+      d.onclick = () => { showRec(i); recRestart(); };
+      recDotsBox.appendChild(d);
+    });
+    const recDots = recDotsBox.querySelectorAll('.rec-dot');
+
+    function showRec(n) {
+      n = (n + recItems.length) % recItems.length;
+      if (pouring || n === recCurrent) return;
+      pouring = true;
+      const color = recItems[n].dataset.color;
+      recDots.forEach((d, i) => d.classList.toggle('active', i === n));
+
+      // เทน้ำสีใหม่ขึ้นมาจากด้านล่าง พร้อมฟองอากาศ
+      recBox.style.setProperty('--pour-color', color);
+      for (let i = 0; i < 12; i++) {
+        const b = document.createElement('span');
+        const size = 6 + Math.random() * 14;
+        b.className = 'pour-bubble';
+        b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 96}%`;
+        liquid.appendChild(b);
+        b.animate(
+          [{ transform: 'translateY(0)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: `translateY(-${200 + Math.random() * 200}px)`, opacity: 0 }],
+          { duration: 1100 + Math.random() * 500, delay: Math.random() * 400, easing: 'ease-out', fill: 'forwards' }
+        ).onfinish = () => b.remove();
+      }
+      liquid.classList.remove('pour'); void liquid.offsetWidth; liquid.classList.add('pour');
+
+      // เมื่อน้ำเต็มกล่อง: สลับเมนู แล้วเก็บน้ำ
+      setTimeout(() => {
+        recItems[recCurrent].classList.remove('active');
+        recCurrent = n;
+        recItems[recCurrent].classList.add('active');
+        recBox.style.setProperty('--box-color', color);
+        liquid.classList.remove('pour');
+        pouring = false;
+      }, POUR_TIME);
+    }
+    function recRestart() { clearInterval(recTimer); recTimer = setInterval(() => showRec(recCurrent + 1), REC_DELAY); }
+
+    recBox.addEventListener('mouseenter', () => clearInterval(recTimer));   // หยุดเมื่อเอาเมาส์ชี้
+    recBox.addEventListener('mouseleave', recRestart);
+    recBox.style.setProperty('--box-color', recItems[0].dataset.color);
+
+    // เริ่มเล่นเมื่อเลื่อนหน้าจอมาถึงกล่อง
+    new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => { if (e.isIntersecting) { recBox.classList.add('show'); recRestart(); obs.disconnect(); } });
+    }, { threshold: 0.25 }).observe(recBox);
   </script>
 
 </body>
