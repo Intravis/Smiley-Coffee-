@@ -107,6 +107,31 @@
     .menu-item:hover .pic { transform: translateY(-6px); }
     .menu-item h3 { font-size: 1.05rem; font-weight: 500; }
     .price { color: var(--pink); font-weight: 600; font-size: 1.1rem; }
+    /* ราคาเมนูยอดนิยม: กด "ดูราคา" หรือชี้ที่รูป -> รูปเบลอ แล้วราคาขึ้นบนรูป */
+    .menu-item .pic { cursor: pointer; }
+    .menu-item .pic img { transition: filter .35s ease, transform .35s ease; }
+    .pop-overlay {
+      position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px;
+      background: rgba(42,20,14,.35); opacity: 0; transition: opacity .35s ease;
+    }
+    .pop-overlay .pp { transform: translateY(10px) scale(.9); transition: transform .35s ease; }
+    .menu-item.show-price .pic img { filter: blur(5px) brightness(.85); transform: scale(1.08); }
+    .menu-item.show-price .pop-overlay { opacity: 1; }
+    .menu-item.show-price .pop-overlay .pp { transform: none; }
+    @media (hover: hover) {
+      .menu-item .pic:hover img { filter: blur(5px) brightness(.85); transform: scale(1.08); }
+      .menu-item .pic:hover .pop-overlay { opacity: 1; }
+      .menu-item .pic:hover .pop-overlay .pp { transform: none; }
+    }
+    .pp { display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 14px; border-radius: 999px; color: #fff; font-weight: 700; font-size: 1.05rem; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+    .pp small { font-size: .78rem; font-weight: 400; }
+    .pp.cold { background: #3a8fd6; }
+    .pp.frappe { background: var(--pink); }
+    .see-price {
+      margin-top: 6px; font-family: inherit; font-size: .9rem; cursor: pointer; border: 2px solid var(--pink);
+      background: #fff; color: var(--pink); padding: 3px 16px; border-radius: 999px; transition: background .25s, color .25s;
+    }
+    .see-price:hover, .menu-item.show-price .see-price { background: var(--pink); color: #fff; }
 
     /* ===== เมนูแนะนำ (กล่องเดียว เปลี่ยนเมนูด้วยเอฟเฟกต์เทน้ำ) ===== */
     .recommend { padding: 0 0 70px; }
@@ -222,9 +247,25 @@
     .menu-card .pic { aspect-ratio: 3 / 4; background: var(--pink-soft); }
     .menu-card .pic img { transition: transform .5s; }
     .menu-card:hover .pic img { transform: scale(1.07); }
-    .menu-card .info { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px 14px; }
-    .menu-card h3 { font-size: 1rem; font-weight: 500; color: var(--brown); line-height: 1.35; }
-    .menu-card .price-tag { flex-shrink: 0; background: var(--pink); color: #fff; font-weight: 600; padding: 2px 12px; border-radius: 999px; }
+    .menu-card .info { padding: 12px 14px 14px; }
+    .menu-card h3 { font-size: 1.02rem; font-weight: 500; color: var(--brown); line-height: 1.35; margin-bottom: 8px; min-height: 2.7em; }
+    /* ปุ่มเลือกแบบ เย็น / ปั่น */
+    .variant { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: #f6eeea; margin-bottom: 8px; }
+    .variant.single { background: none; padding: 0; }
+    .v-btn {
+      flex: 1; font-family: inherit; font-size: .88rem; border: none; cursor: pointer; border-radius: 999px;
+      padding: 5px 0; background: transparent; color: #8a7069; transition: background .25s, color .25s, transform .15s;
+    }
+    .v-btn:active { transform: scale(.95); }
+    .variant.single .v-btn { flex: none; padding: 3px 14px; cursor: default; }
+    .v-btn.cold.active { background: #3a8fd6; color: #fff; }      /* เย็น = สีฟ้า */
+    .v-btn.frappe.active { background: var(--pink); color: #fff; } /* ปั่น = สีชมพู */
+    .v-btn.cold:not(.active):hover { color: #3a8fd6; }
+    .v-btn.frappe:not(.active):hover { color: var(--pink); }
+    .price-big { font-size: 1.45rem; font-weight: 700; color: var(--brown); line-height: 1; }
+    .price-big.bump { animation: bump .35s ease; }
+    @keyframes bump { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
+    .price-note { text-align: center; color: #8a7069; font-size: .95rem; margin: -18px 0 26px; }
     @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
 
     /* ท็อปปิ้ง */
@@ -343,8 +384,11 @@
       .slide.banner::before { font-size: 3.5rem; }
       .menu-grid { grid-template-columns: repeat(2, 1fr); }
       .menu-item .pic { width: 120px; height: 120px; }
+      .pp { font-size: .9rem; padding: 3px 10px; }
       .menu-list { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-      .menu-card .info { flex-direction: column; align-items: flex-start; padding: 10px 12px 12px; }
+      .menu-card .info { padding: 10px 12px 12px; }
+      .v-btn { font-size: .8rem; }
+      .price-big { font-size: 1.25rem; }
       .highlights { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
       .order-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -414,29 +458,44 @@
       <h2 class="section-title" id="popular-title">เมนูยอดนิยม</h2>
       <div class="menu-grid">
         <div class="menu-item">
-          <div class="pic" data-emoji="☕"><img src="images/pop1.jpg" alt="เนสกาแฟ" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="☕">
+            <img src="images/menu/m08.jpg" alt="เนสกาแฟ" loading="lazy" onerror="this.remove()">
+            <div class="pop-overlay"><span class="pp cold"><small>เย็น</small>25.-</span><span class="pp frappe"><small>ปั่น</small>45.-</span></div>
+          </div>
           <h3>เนสกาแฟ</h3>
-          <div class="price">25.-</div>
+          <button type="button" class="see-price">ดูราคา</button>
         </div>
         <div class="menu-item">
-          <div class="pic" data-emoji="☕"><img src="images/pop2.jpg" alt="ชาไทย" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🧋">
+            <img src="images/menu/m02.jpg" alt="ชาไทย" loading="lazy" onerror="this.remove()">
+            <div class="pop-overlay"><span class="pp cold"><small>เย็น</small>25.-</span><span class="pp frappe"><small>ปั่น</small>45.-</span></div>
+          </div>
           <h3>ชาไทย</h3>
-          <div class="price">25.-</div>
+          <button type="button" class="see-price">ดูราคา</button>
         </div>
         <div class="menu-item">
-          <div class="pic" data-emoji="🍓"><img src="images/pop3.png" alt="ำแดงโซดา" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🍹">
+            <img src="images/menu/m40.jpg" alt="น้ำแดงโซดา" loading="lazy" onerror="this.remove()">
+            <div class="pop-overlay"><span class="pp cold"><small>เย็น</small>25.-</span><span class="pp frappe"><small>ปั่น</small>45.-</span></div>
+          </div>
           <h3>น้ำแดงโซดา</h3>
-          <div class="price">25.-</div>
+          <button type="button" class="see-price">ดูราคา</button>
         </div>
         <div class="menu-item">
-          <div class="pic" data-emoji="🍵"><img src="images/pop4.jpg" alt="ชานมไต้หวัน" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🧋">
+            <img src="images/menu/m07.jpg" alt="ชานมไต้หวัน" loading="lazy" onerror="this.remove()">
+            <div class="pop-overlay"><span class="pp cold"><small>เย็น</small>25.-</span></div>
+          </div>
           <h3>ชานมไต้หวัน</h3>
-          <div class="price">25.-</div>
+          <button type="button" class="see-price">ดูราคา</button>
         </div>
         <div class="menu-item">
-          <div class="pic" data-emoji="🥤"><img src="images/pop5.jpg" alt="มะพร้าวนมสด" loading="lazy" onerror="this.remove()"></div>
+          <div class="pic" data-emoji="🥥">
+            <img src="images/menu/m21.jpg" alt="มะพร้าวนมสด" loading="lazy" onerror="this.remove()">
+            <div class="pop-overlay"><span class="pp frappe"><small>ปั่น</small>45.-</span></div>
+          </div>
           <h3>มะพร้าวนมสด</h3>
-          <div class="price">45.-</div>
+          <button type="button" class="see-price">ดูราคา</button>
         </div>
       </div>
     </div>
@@ -487,7 +546,7 @@
             <h2 class="rv">โกโก้กล้วยปั่น</h2>
             <p class="rv">โกโก้เข้มข้นปั่นกับกล้วยหอมทอง เนียนนุ่ม ท็อปวิปครีมเต็มแก้ว</p>
             <div class="rec-price-row rv">
-              <div class="price-badge">75.-</div>
+              <div class="price-badge">55.-</div>
               <div class="rec-note"><strong>เมนูแนะนำ</strong>หวานหอม อิ่มอร่อย</div>
             </div>
           </div>
@@ -527,200 +586,464 @@
   </section>
 
   <!-- ===== เมนูทั้งหมด ===== -->
-  <!-- เพิ่มเมนู: คัดลอก <div class="menu-card"> ... </div> 1 ชุด แล้วแก้ data-cat (tea / frappe / iced / soda), รูป, ชื่อ และราคา -->
+  <!-- เพิ่มเมนู: คัดลอก <div class="menu-card"> ... </div> 1 ชุด แล้วแก้ data-cat (coffee / tea / soda / special / fruit), รูป, ชื่อ และราคา
+       มี 2 แบบ: ใส่ราคาที่ data-price ของปุ่ม เย็น และ ปั่น / มีแบบเดียว: ใช้ <div class="variant single"> แบบเมนูอื่นที่มีแบบเดียว
+       ถ้ามีรูปแบบปั่นแยก ใส่ data-img-frappe="images/menu/ชื่อรูป.jpg" ที่ <div class="menu-card"> รูปจะเปลี่ยนตอนกด "ปั่น" -->
   <section class="menu-all fade-in" id="menu" aria-labelledby="menu-title">
     <div class="container">
       <h2 class="section-title" id="menu-title">เมนูทั้งหมด</h2>
       <div class="cat-tabs">
-        <button class="cat-tab active" data-cat="tea">☕ ชา - กาแฟ <span>(15)</span></button>
-        <button class="cat-tab" data-cat="frappe">🥤 เมนูปั่น <span>(22)</span></button>
-        <button class="cat-tab" data-cat="iced">🧋 เมนูเย็น <span>(5)</span></button>
-        <button class="cat-tab" data-cat="soda">🍹 อิตาเลียนโซดา <span>(4)</span></button>
+        <button class="cat-tab active" data-cat="coffee">☕ กาแฟอาราบิก้า <span>(8)</span></button>
+        <button class="cat-tab" data-cat="tea">🧋 ชา - กาแฟ - นม <span>(10)</span></button>
+        <button class="cat-tab" data-cat="soda">🍹 โซดา <span>(10)</span></button>
+        <button class="cat-tab" data-cat="special">🥤 เมนูปั่นพิเศษ <span>(11)</span></button>
+        <button class="cat-tab" data-cat="fruit">🍓 ผลไม้สดปั่น <span>(9)</span></button>
       </div>
+      <p class="price-note">💡 ราคาหน้าร้าน · สั่งผ่านแอปเดลิเวอรี่ราคาจะแตกต่างจากนี้</p>
       <div class="menu-list">
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m01.jpg" alt="อเมริกาโน่ มะพร้าว (สด)" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>อเมริกาโน่ มะพร้าว (สด)</h3><span class="price-tag">65.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m02.jpg" alt="ชาไทย" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>ชาไทย</h3><span class="price-tag">25.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m03.jpg" alt="ชาเขียวดำ" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>ชาเขียวดำ</h3><span class="price-tag">25.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m04.jpg" alt="ชามะนาว" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>ชามะนาว</h3><span class="price-tag">30.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m05.jpg" alt="ชาดำเย็น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>ชาดำเย็น</h3><span class="price-tag">25.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m06.jpg" alt="ชาไทยแก้วโอ่ง (32 oz)" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>ชาไทยแก้วโอ่ง (32 oz)</h3><span class="price-tag">50.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m07.jpg" alt="ชานมไต้หวัน" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>ชานมไต้หวัน</h3><span class="price-tag">25.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m08.jpg" alt="เนสกาแฟ" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>เนสกาแฟ</h3><span class="price-tag">25.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m09.jpg" alt="อเมริกาโน่" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>อเมริกาโน่</h3><span class="price-tag">45.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m10.jpg" alt="ชาเขียว" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>ชาเขียว</h3><span class="price-tag">25.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m11.jpg" alt="ลาเต้" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>ลาเต้</h3><span class="price-tag">45.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m12.jpg" alt="คาปูชิโน่" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>คาปูชิโน่</h3><span class="price-tag">45.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m13.jpg" alt="เนสกาแฟแก้วโอ่ง (32 oz)" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>เนสกาแฟแก้วโอ่ง (32 oz)</h3><span class="price-tag">50.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
-          <div class="pic" data-emoji="☕"><img src="images/menu/m14.jpg" alt="อเมริกาโน่ส้ม" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>อเมริกาโน่ส้ม</h3><span class="price-tag">65.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="tea">
+        <div class="menu-card" data-cat="coffee">
           <div class="pic" data-emoji="☕"><img src="images/menu/m15.jpg" alt="เอสเพรสโซ่" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>เอสเพรสโซ่</h3><span class="price-tag">45.-</span></div>
+          <div class="info">
+            <h3>เอสเพรสโซ่</h3>
+            <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
+            <div class="price-big">45.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m16.jpg" alt="M150ปั่น+ปีโป้" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>M150ปั่น+ปีโป้</h3><span class="price-tag">45.-</span></div>
+        <div class="menu-card" data-cat="coffee">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m12.jpg" alt="คาปูชิโน่" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>คาปูชิโน่</h3>
+            <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
+            <div class="price-big">45.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m17.jpg" alt="สตรอเบอรี่โยเกิร์ต" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>สตรอเบอรี่โยเกิร์ต</h3><span class="price-tag">50.-</span></div>
+        <div class="menu-card" data-cat="coffee">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m11.jpg" alt="ลาเต้" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>ลาเต้</h3>
+            <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
+            <div class="price-big">45.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m18.jpg" alt="เสาวรสโยเกิร์ต" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>เสาวรสโยเกิร์ต</h3><span class="price-tag">50.-</span></div>
+        <div class="menu-card" data-cat="coffee">
+          <div class="pic" data-emoji="☕"></div>
+          <div class="info">
+            <h3>มอคค่า</h3>
+            <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
+            <div class="price-big">45.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m19.jpg" alt="บลูเบอรรี่โยเกิร์ต" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>บลูเบอรรี่โยเกิร์ต</h3><span class="price-tag">50.-</span></div>
+        <div class="menu-card" data-cat="coffee">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m09.jpg" alt="อเมริกาโน่" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>อเมริกาโน่</h3>
+            <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
+            <div class="price-big">45.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m20.jpg" alt="ชาเขียวโอริโอ้" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>ชาเขียวโอริโอ้</h3><span class="price-tag">50.-</span></div>
+        <div class="menu-card" data-cat="coffee">
+          <div class="pic" data-emoji="☕"></div>
+          <div class="info">
+            <h3>อเมริกาโน่น้ำผึ้ง</h3>
+            <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m21.jpg" alt="มะพร้าวนมสด" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>มะพร้าวนมสด</h3><span class="price-tag">45.-</span></div>
+        <div class="menu-card" data-cat="coffee">
+          <div class="pic" data-emoji="☕"></div>
+          <div class="info">
+            <h3>อเมริกาโน่ น้ำผึ้ง มะนาวสด</h3>
+            <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
+            <div class="price-big">65.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m22.jpg" alt="นมสดโอริโอ้" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>นมสดโอริโอ้</h3><span class="price-tag">50.-</span></div>
+        <div class="menu-card" data-cat="coffee">
+          <div class="pic" data-emoji="☕"><img src="images/menu/m14.jpg" alt="อเมริกาโน่ส้ม" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>อเมริกาโน่ส้ม</h3>
+            <div class="variant single"><span class="v-btn cold active">🧊 เย็น</span></div>
+            <div class="price-big">65.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m23.jpg" alt="กล้วยปั่น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>กล้วยปั่น</h3><span class="price-tag">50.-</span></div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="🧋"></div>
+          <div class="info">
+            <h3>กาแฟโบราณ</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="25">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">25.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m24.jpg" alt="โกโก้กล้วย" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>โกโก้กล้วย</h3><span class="price-tag">55.-</span></div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/m02.jpg" alt="ชานมเย็น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>ชานมเย็น</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="25">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">25.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m25.jpg" alt="ชาเขียวปั่น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>ชาเขียวปั่น</h3><span class="price-tag">45.-</span></div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/m10.jpg" alt="ชาเขียวนมสด" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>ชาเขียวนมสด</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="25">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">25.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m26.jpg" alt="กีวี่ปั่น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>กีวี่ปั่น</h3><span class="price-tag">50.-</span></div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="🧋"></div>
+          <div class="info">
+            <h3>โกโก้นมสด</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="25">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">25.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m27.jpg" alt="แตงโมปั่น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>แตงโมปั่น</h3><span class="price-tag">50.-</span></div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/m08.jpg" alt="เนสกาแฟ" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>เนสกาแฟ</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="25">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">25.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m28.jpg" alt="นมชมพูปั่น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>นมชมพูปั่น</h3><span class="price-tag">45.-</span></div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/m05.jpg" alt="ชาดำเย็น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>ชาดำเย็น</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="25">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">25.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m29.jpg" alt="นมชมพูปั่น+โอริโอ้" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>นมชมพูปั่น+โอริโอ้</h3><span class="price-tag">50.-</span></div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="🧋"></div>
+          <div class="info">
+            <h3>โอวัลตินนมสด</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="25">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">25.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m30.jpg" alt="มิกซ์เบอรรี่โยเกิร์ต" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>มิกซ์เบอรรี่โยเกิร์ต</h3><span class="price-tag">60.-</span></div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="🧋"></div>
+          <div class="info">
+            <h3>ไมโลนมสด</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="25">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">25.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m31.jpg" alt="เอสเพรสโซ่ปั่นคาราเมล" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>เอสเพรสโซ่ปั่นคาราเมล</h3><span class="price-tag">50.-</span></div>
+        <div class="menu-card" data-cat="tea">
+          <div class="pic" data-emoji="🧋"><img src="images/menu/m41.jpg" alt="นมชมพู" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>นมชมพู</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="25">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">25.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m32.jpg" alt="สตรอเบอรรี่นมสดปั่น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>สตรอเบอรรี่นมสดปั่น</h3><span class="price-tag">50.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m33.jpg" alt="เผือกปั่นคาราเมล" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>เผือกปั่นคาราเมล</h3><span class="price-tag">70.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m34.jpg" alt="นมสดคาราเมลปั่น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>นมสดคาราเมลปั่น</h3><span class="price-tag">50.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m35.jpg" alt="โยเกิร์ตปีโป้ปั่น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>โยเกิร์ตปีโป้ปั่น</h3><span class="price-tag">50.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m36.jpg" alt="ยาคูลย์ปีโป้ปั่น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>ยาคูลย์ปีโป้ปั่น</h3><span class="price-tag">50.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="frappe">
-          <div class="pic" data-emoji="🥤"><img src="images/menu/m37.jpg" alt="บ๊วยมะนาวโซดาปั่น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>บ๊วยมะนาวโซดาปั่น</h3><span class="price-tag">45.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="iced">
-          <div class="pic" data-emoji="🧋"><img src="images/menu/m38.jpg" alt="นมสดบราวน์ชูการ์" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>นมสดบราวน์ชูการ์</h3><span class="price-tag">50.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="iced">
-          <div class="pic" data-emoji="🧋"><img src="images/menu/m39.jpg" alt="น้ำผึ้งมะนาว" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>น้ำผึ้งมะนาว</h3><span class="price-tag">45.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="iced">
-          <div class="pic" data-emoji="🧋"><img src="images/menu/m40.jpg" alt="แดงโซดา" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>แดงโซดา</h3><span class="price-tag">25.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="iced">
-          <div class="pic" data-emoji="🧋"><img src="images/menu/m41.jpg" alt="นมชมพูเย็น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>นมชมพูเย็น</h3><span class="price-tag">45.-</span></div>
-        </div>
-        <div class="menu-card" data-cat="iced">
+        <div class="menu-card" data-cat="tea">
           <div class="pic" data-emoji="🧋"><img src="images/menu/m42.jpg" alt="นมสดเย็น" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>นมสดเย็น</h3><span class="price-tag">45.-</span></div>
+          <div class="info">
+            <h3>นมสดเย็น</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="25">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">25.-</div>
+          </div>
         </div>
         <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"><img src="images/menu/m43.jpg" alt="แอปเปิ้ลเขียวโซดา" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>แอปเปิ้ลเขียวโซดา</h3><span class="price-tag">50.-</span></div>
+          <div class="pic" data-emoji="🍹"><img src="images/menu/m40.jpg" alt="แดงโซดา" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>แดงโซดา</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="25">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">25.-</div>
+          </div>
         </div>
         <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"><img src="images/menu/m44.jpg" alt="บลูเบอรี่โซดา" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>บลูเบอรี่โซดา</h3><span class="price-tag">50.-</span></div>
+          <div class="pic" data-emoji="🍹"><img src="images/menu/m43.jpg" alt="เขียวโซดา" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>เขียวโซดา</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="25">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">25.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="soda">
+          <div class="pic" data-emoji="🍹"></div>
+          <div class="info">
+            <h3>บ๊วยโซดา</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="30">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">30.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="soda">
+          <div class="pic" data-emoji="🍹"></div>
+          <div class="info">
+            <h3>แดงมะนาวโซดา</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="30">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">30.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="soda">
+          <div class="pic" data-emoji="🍹"></div>
+          <div class="info">
+            <h3>บ๊วยมะนาวโซดา</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="30">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">30.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="soda">
+          <div class="pic" data-emoji="🍹"></div>
+          <div class="info">
+            <h3>มะนาวสดโซดา</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="30">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">30.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="soda">
+          <div class="pic" data-emoji="🍹"><img src="images/menu/m46.jpg" alt="สตรอเบอร์รี่โซดา" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>สตรอเบอร์รี่โซดา</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="30">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">30.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="soda">
+          <div class="pic" data-emoji="🍹"></div>
+          <div class="info">
+            <h3>ลิ้นจี่โซดา</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="30">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">30.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="soda">
+          <div class="pic" data-emoji="🍹"></div>
+          <div class="info">
+            <h3>กีวี่โซดา</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="30">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">30.-</div>
+          </div>
         </div>
         <div class="menu-card" data-cat="soda">
           <div class="pic" data-emoji="🍹"><img src="images/menu/m45.jpg" alt="บลูฮาวาย" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>บลูฮาวาย</h3><span class="price-tag">50.-</span></div>
+          <div class="info">
+            <h3>บลูฮาวาย</h3>
+            <div class="variant" role="group" aria-label="เลือกแบบ">
+              <button type="button" class="v-btn cold active" data-price="30">🧊 เย็น</button>
+              <button type="button" class="v-btn frappe" data-price="45">🥤 ปั่น</button>
+            </div>
+            <div class="price-big">30.-</div>
+          </div>
         </div>
-        <div class="menu-card" data-cat="soda">
-          <div class="pic" data-emoji="🍹"><img src="images/menu/m46.jpg" alt="สตรอเบอรรี่โซดา" loading="lazy" onerror="this.remove()"></div>
-          <div class="info"><h3>สตรอเบอรรี่โซดา</h3><span class="price-tag">50.-</span></div>
+        <div class="menu-card" data-cat="special">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m16.jpg" alt="M150 ปีโป้ปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>M150 ปีโป้ปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">45.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="special">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m36.jpg" alt="ยาคูลท์ปีโป้ปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>ยาคูลท์ปีโป้ปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="special">
+          <div class="pic" data-emoji="🥤"></div>
+          <div class="info">
+            <h3>เนสวีต้านมสดปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="special">
+          <div class="pic" data-emoji="🥤"></div>
+          <div class="info">
+            <h3>นมหมีสีเหลืองปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="special">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m22.jpg" alt="โอรีโอนมสดปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>โอรีโอนมสดปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="special">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m35.jpg" alt="โยเกิร์ตปีโป้ปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>โยเกิร์ตปีโป้ปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="special">
+          <div class="pic" data-emoji="🥤"></div>
+          <div class="info">
+            <h3>โกโก้โอรีโอปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="special">
+          <div class="pic" data-emoji="🥤"></div>
+          <div class="info">
+            <h3>กาแฟโอรีโอปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="special">
+          <div class="pic" data-emoji="🥤"></div>
+          <div class="info">
+            <h3>โอวัลตินปั่นภูเขาไฟ</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="special">
+          <div class="pic" data-emoji="🥤"></div>
+          <div class="info">
+            <h3>น้ำผึ้งมะนาวโซดาปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="special">
+          <div class="pic" data-emoji="🥤"><img src="images/menu/m24.jpg" alt="โกโก้ กล้วยหอมทองปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>โกโก้ กล้วยหอมทองปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">55.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="fruit">
+          <div class="pic" data-emoji="🍓"></div>
+          <div class="info">
+            <h3>ส้มปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="fruit">
+          <div class="pic" data-emoji="🍓"><img src="images/menu/m27.jpg" alt="แตงโมปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>แตงโมปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="fruit">
+          <div class="pic" data-emoji="🍓"><img src="images/menu/m23.jpg" alt="กล้วยหอมปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>กล้วยหอมปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="fruit">
+          <div class="pic" data-emoji="🍓"></div>
+          <div class="info">
+            <h3>มะนาวปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="fruit">
+          <div class="pic" data-emoji="🍓"></div>
+          <div class="info">
+            <h3>เสาวรสปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="fruit">
+          <div class="pic" data-emoji="🍓"></div>
+          <div class="info">
+            <h3>สตรอเบอร์รี่ปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="fruit">
+          <div class="pic" data-emoji="🍓"><img src="images/menu/m26.jpg" alt="กีวี่ปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>กีวี่ปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="fruit">
+          <div class="pic" data-emoji="🍓"></div>
+          <div class="info">
+            <h3>มิกซ์เบอร์รี่ปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">50.-</div>
+          </div>
+        </div>
+        <div class="menu-card" data-cat="fruit">
+          <div class="pic" data-emoji="🍓"><img src="images/menu/m21.jpg" alt="มะพร้าวนมสดปั่น" loading="lazy" onerror="this.remove()"></div>
+          <div class="info">
+            <h3>มะพร้าวนมสดปั่น</h3>
+            <div class="variant single"><span class="v-btn frappe active">🥤 ปั่น</span></div>
+            <div class="price-big">45.-</div>
+          </div>
         </div>
       </div>
 
@@ -1003,7 +1326,35 @@
       });
     }
     catTabs.forEach(t => t.addEventListener('click', () => showCat(t.dataset.cat)));
-    showCat('tea');
+
+    // ===== เมนูยอดนิยม: กด "ดูราคา" หรือแตะรูป เพื่อแสดง/ซ่อนราคา =====
+    document.querySelectorAll('.menu-item').forEach(item => {
+      const btn = item.querySelector('.see-price');
+      const toggle = () => {
+        const on = item.classList.toggle('show-price');
+        btn.textContent = on ? 'ซ่อนราคา' : 'ดูราคา';
+      };
+      btn.addEventListener('click', toggle);
+      item.querySelector('.pic').addEventListener('click', toggle);
+    });
+
+    // ===== ปุ่มเลือก เย็น / ปั่น ในการ์ดเมนู =====
+    document.querySelector('.menu-list').addEventListener('click', e => {
+      const btn = e.target.closest('button.v-btn');
+      if (!btn || btn.classList.contains('active')) return;
+      const card = btn.closest('.menu-card');
+      card.querySelectorAll('.v-btn').forEach(b => b.classList.toggle('active', b === btn));
+      const price = card.querySelector('.price-big');
+      price.textContent = btn.dataset.price + '.-';
+      price.classList.remove('bump'); void price.offsetWidth; price.classList.add('bump');
+      // เปลี่ยนรูป (ถ้ามีรูปแบบปั่นแยก)
+      const img = card.querySelector('.pic img');
+      if (img && card.dataset.imgFrappe) {
+        img.dataset.cold = img.dataset.cold || img.getAttribute('src');
+        img.src = btn.classList.contains('frappe') ? card.dataset.imgFrappe : img.dataset.cold;
+      }
+    });
+    showCat('coffee');
 
     // ===== แกลเลอรี: กดรูปเพื่อดูภาพใหญ่ =====
     const lightbox = document.querySelector('.lightbox');
