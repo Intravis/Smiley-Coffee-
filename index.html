@@ -54,7 +54,14 @@
     .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
 
     /* ===== Hero (สไลด์แบนเนอร์) ===== */
-    .hero { position: relative; height: 600px; overflow: hidden; color: #fff; background: var(--brown-dark); }
+    /* ความสูงแบนเนอร์ตามสัดส่วนรูป 1942 x 809 จะได้ไม่โดนตัดขอบ */
+    .hero { position: relative; aspect-ratio: 1942 / 809; width: 100%; overflow: hidden; color: #fff; background: var(--brown-dark); }
+
+    /* สไลด์แบบรูปแบนเนอร์สำเร็จรูป */
+    .slide.banner { background: radial-gradient(circle at 70% 50%, #6b3a28, #2a140e 75%); }
+    .slide.banner::before { font-size: 7rem; }
+    .slide.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .slide.banner.active img { animation: zoomBg 7s ease-out forwards; }
     .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s; }
     .slide.active { opacity: 1; visibility: visible; z-index: 1; }
 
@@ -179,7 +186,6 @@
       }
       .menu.open { display: flex; }
       .slide .container, .recommend-box, .about .container { grid-template-columns: 1fr; text-align: center; }
-      .hero { height: 680px; }
       .slide .container { align-content: center; gap: 10px; }
       .hero h1 { font-size: 3.2rem; }
       .hero-script { font-size: 2.6rem; }
@@ -187,6 +193,10 @@
       .hero-cup { height: 240px; order: -1; }
       .hero-cup::before { font-size: 6rem; }
       .slider-arrow { display: none; }
+      .dots { bottom: 10px; }
+      .dot { width: 8px; height: 8px; }
+      .dot.active { width: 22px; }
+      .slide.banner::before { font-size: 3.5rem; }
       .menu-grid { grid-template-columns: repeat(2, 1fr); }
       .menu-item .pic { width: 120px; height: 120px; }
       .recommend-box { padding: 30px 24px; }
@@ -219,52 +229,19 @@
   <!-- ===== Hero ===== -->
   <section class="hero" id="home">
 
-    <!-- สไลด์ที่ 1 -->
-    <div class="slide active">
-      <div class="slide-bg" style="--bg: url('images/slide1.jpg'); --fallback: radial-gradient(circle at 75% 50%, #6b3a28, #2a140e 70%);"></div>
-      <div class="container">
-        <div>
-          <div class="hero-script anim" style="--d: .1s">Drink it.</div>
-          <h1 class="anim" style="--d: .3s">Smile :)</h1>
-          <p class="anim" style="--d: .5s">กาแฟหอมๆ น้ำปั่นเข้มๆ<br>อร่อยเข้มข้น ยิ้มได้ทุกแก้ว</p>
-          <a href="#popular" class="btn anim" style="--d: .7s">ดูเมนูทั้งหมด →</a>
-        </div>
-        <div class="pic hero-cup" data-emoji="🧋">
-          <img src="images/slide1-cup.png" alt="กาแฟเย็น Smiley Coffee" onerror="this.remove()">
-        </div>
-      </div>
+    <!-- สไลด์ที่ 1: รูปแบนเนอร์เต็มภาพ -->
+    <div class="slide banner pic active" data-emoji="☕">
+      <img src="images/slide1.jpg" alt="Signature Coffee กาแฟหอม เข้มข้น กลมกล่อม ลงตัว" onerror="this.remove()">
     </div>
 
     <!-- สไลด์ที่ 2 -->
-    <div class="slide">
-      <div class="slide-bg" style="--bg: url('images/slide2.jpg'); --fallback: radial-gradient(circle at 75% 50%, #4f6b2e, #1d2a12 70%);"></div>
-      <div class="container">
-        <div>
-          <div class="hero-script anim" style="--d: .1s">Fresh &amp; Green</div>
-          <h1 class="anim" style="--d: .3s">มัทฉะแท้</h1>
-          <p class="anim" style="--d: .5s">ชาเขียวมัทฉะเข้มข้น หอมละมุน<br>แก้วละ 40.- เท่านั้น</p>
-          <a href="#popular" class="btn anim" style="--d: .7s">ดูเมนูทั้งหมด →</a>
-        </div>
-        <div class="pic hero-cup" data-emoji="🍵">
-          <img src="images/slide2-cup.png" alt="ชาเขียวมัทฉะ" onerror="this.remove()">
-        </div>
-      </div>
+    <div class="slide banner pic" data-emoji="🍵">
+      <img src="images/slide2.jpg" alt="ชาเขียวมัทฉะ Smiley Coffee" onerror="this.remove()">
     </div>
 
     <!-- สไลด์ที่ 3 -->
-    <div class="slide">
-      <div class="slide-bg" style="--bg: url('images/slide3.jpg'); --fallback: radial-gradient(circle at 75% 50%, #a8334f, #3a0f1c 70%);"></div>
-      <div class="container">
-        <div>
-          <div class="hero-script anim" style="--d: .1s">Sweet Pink</div>
-          <h1 class="anim" style="--d: .3s">สตรอเบอร์รี่ปั่น</h1>
-          <p class="anim" style="--d: .5s">หวานเปรี้ยว สดชื่น<br>เมนูแนะนำของร้าน 45.-</p>
-          <a href="#recommend" class="btn anim" style="--d: .7s">ดูเมนูแนะนำ →</a>
-        </div>
-        <div class="pic hero-cup" data-emoji="🍓">
-          <img src="images/slide3-cup.png" alt="สตรอเบอร์รี่ปั่น" onerror="this.remove()">
-        </div>
-      </div>
+    <div class="slide banner pic" data-emoji="🍓">
+      <img src="images/slide3.jpg" alt="สตรอเบอร์รี่ปั่น Smiley Coffee" onerror="this.remove()">
     </div>
 
     <button class="slider-arrow prev" aria-label="สไลด์ก่อนหน้า">‹</button>
