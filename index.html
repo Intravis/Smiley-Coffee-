@@ -54,20 +54,13 @@
     .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
 
     /* ===== Hero (สไลด์แบนเนอร์) ===== */
-    /* ความสูงแบนเนอร์: ตามสัดส่วนแบนเนอร์ แต่ไม่สูงเกินหน้าจอ */
-    .hero { position: relative; aspect-ratio: 1942 / 809; max-height: calc(100vh - 72px); width: 100%; overflow: hidden; color: #fff; background: var(--brown-dark); }
+    /* ความสูงแบนเนอร์ปรับตามสัดส่วนของรูปที่กำลังแสดง (สคริปต์ด้านล่างเป็นตัวคำนวณ) */
+    .hero { position: relative; width: 100%; height: 50vw; overflow: hidden; color: #fff; background: var(--brown-dark); transition: height .6s ease; }
 
-    /* สไลด์แบบรูปแบนเนอร์: แสดงรูปครบทุกส่วนเสมอ (ไม่ตัดขอบ) */
+    /* สไลด์แบบรูปแบนเนอร์: รูปเต็มกรอบพอดี ไม่ตัด ไม่มีขอบ */
     .slide.banner { background: radial-gradient(circle at 70% 50%, #6b3a28, #2a140e 75%); }
-    .slide.banner::before { font-size: 7rem; z-index: 0; }
-    /* พื้นหลังเบลอจากรูปเดียวกัน ไว้เติมช่องว่างข้างรูป */
-    .slide.banner::after {
-      content: ""; position: absolute; inset: -30px; z-index: 0;
-      background: var(--img) center/cover no-repeat;
-      filter: blur(25px) brightness(.6);
-    }
-    .slide.banner.active::after { animation: zoomBg 7s ease-out forwards; }
-    .slide.banner img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
+    .slide.banner::before { font-size: 7rem; }
+    .slide.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .slide.banner.active img { animation: fadeIn 1s ease forwards; }
     @keyframes fadeIn { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: scale(1); } }
     .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s; }
@@ -238,18 +231,18 @@
   <section class="hero" id="home">
 
     <!-- สไลด์ที่ 1: รูปแบนเนอร์เต็มภาพ -->
-    <div class="slide banner pic active" style="--img: url('images/slide1.png')" data-emoji="☕">
-      <img src="images/slide1.png" alt="Signature Coffee กาแฟหอม เข้มข้น กลมกล่อม ลงตัว" onerror="this.remove()">
+    <div class="slide banner pic active" style="--img: url('images/slide1.jpg')" data-emoji="☕">
+      <img src="images/slide1.jpg" alt="Signature Coffee กาแฟหอม เข้มข้น กลมกล่อม ลงตัว" onerror="this.remove()">
     </div>
 
     <!-- สไลด์ที่ 2 -->
-    <div class="slide banner pic" style="--img: url('images/slide2.png')" data-emoji="🍵">
-      <img src="images/slide2.png" alt="Yogurt Smiley Coffee" onerror="this.remove()">
+    <div class="slide banner pic" style="--img: url('images/slide2.jpg')" data-emoji="🍵">
+      <img src="images/slide2.jpg" alt="Yogurt Smiley Coffee" onerror="this.remove()">
     </div>
 
     <!-- สไลด์ที่ 3 -->
-    <div class="slide banner pic" style="--img: url('images/slide3.png')" data-emoji="🍓">
-      <img src="images/slide3.png" alt="Italian Soda Smiley Coffee" onerror="this.remove()">
+    <div class="slide banner pic" style="--img: url('images/slide3.jpg')" data-emoji="🍓">
+      <img src="images/slide3.jpg" alt="Italian Soda Smiley Coffee" onerror="this.remove()">
     </div>
 
     <button class="slider-arrow prev" aria-label="สไลด์ก่อนหน้า">‹</button>
@@ -355,13 +348,26 @@
     });
     const dots = dotsBox.querySelectorAll('.dot');
 
+    // ปรับความสูงแบนเนอร์ให้พอดีกับสัดส่วนของรูปในสไลด์ที่แสดงอยู่
+    function fitHeight() {
+      const img = slides[current].querySelector('img');
+      const ratio = (img && img.naturalWidth) ? img.naturalHeight / img.naturalWidth : 0.5;
+      hero.style.height = (hero.clientWidth * ratio) + 'px';
+    }
+
     function goTo(n) {
       slides[current].classList.remove('active');
       dots[current].classList.remove('active');
       current = (n + slides.length) % slides.length;
       slides[current].classList.add('active');
       dots[current].classList.add('active');
+      fitHeight();
     }
+
+    // คำนวณใหม่เมื่อรูปโหลดเสร็จ และเมื่อขนาดหน้าจอเปลี่ยน
+    hero.querySelectorAll('.slide img').forEach(img => img.addEventListener('load', fitHeight));
+    window.addEventListener('resize', fitHeight);
+    fitHeight();
     function restart() { clearInterval(timer); timer = setInterval(() => goTo(current + 1), DELAY); }
 
     hero.querySelector('.next').onclick = () => { goTo(current + 1); restart(); };
