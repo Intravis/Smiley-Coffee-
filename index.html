@@ -51,6 +51,7 @@
       width: 46px; height: 46px; border-radius: 50%; background: var(--pink);
       display: grid; place-items: center; font-size: 1.6rem; border: 3px solid #fff;
     }
+    .logo-icon img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
     .logo span { color: var(--pink); }
     .menu { display: flex; align-items: center; gap: 28px; list-style: none; }
     .menu a { color: #f3e6e0; font-size: .95rem; transition: color .2s; }
@@ -465,7 +466,7 @@
   <header>
     <nav class="container nav" aria-label="เมนูหลัก">
       <a href="#home" class="logo">
-        <div class="logo-icon">😊</div>
+        <div class="logo-icon"><img src="images/logo.png" alt="Smiley Coffee"></div>
         <div>Smiley<br><span>Coffee</span></div>
       </a>
       <button class="menu-toggle" aria-label="เปิดเมนู" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
@@ -1110,27 +1111,27 @@
         <h3><span class="sparkle">✨</span> เพิ่มท็อปปิ้ง</h3>
         <div class="topping-list">
           <div class="topping-item">
-            <div class="pic" data-emoji="🍋"><img src="images/t1.png" alt="มะนาว" loading="lazy" onerror="this.remove()"></div>
+            <div class="pic" data-emoji="🍋"><img src="images/topping/lemon.png" alt="มะนาว" loading="lazy" onerror="this.remove()"></div>
             <span class="name">มะนาว</span><b>+5.-</b>
           </div>
           <div class="topping-item">
-            <div class="pic" data-emoji="🍪"><img src="images/t2.png" alt="โอริโอ้" loading="lazy" onerror="this.remove()"></div>
+            <div class="pic" data-emoji="🍪"><img src="images/topping/oreo.png" alt="โอริโอ้" loading="lazy" onerror="this.remove()"></div>
             <span class="name">โอริโอ้</span><b>+5.-</b>
           </div>
           <div class="topping-item">
-            <div class="pic" data-emoji="🧋"><img src="images/t3.png" alt="ไข่มุก" loading="lazy" onerror="this.remove()"></div>
+            <div class="pic" data-emoji="🧋"><img src="images/topping/pearl.png" alt="ไข่มุก" loading="lazy" onerror="this.remove()"></div>
             <span class="name">ไข่มุก</span><b>+5.-</b>
           </div>
           <div class="topping-item">
-            <div class="pic" data-emoji="🍮"><img src="images/t4.png" alt="เยลลี่" loading="lazy" onerror="this.remove()"></div>
+            <div class="pic" data-emoji="🍮"><img src="images/topping/jelly.png" alt="เยลลี่" loading="lazy" onerror="this.remove()"></div>
             <span class="name">เยลลี่</span><b>+5.- / +10.-</b>
           </div>
           <div class="topping-item">
-            <div class="pic" data-emoji="🥛"><img src="images/t5.png" alt="โยเกิร์ต" loading="lazy" onerror="this.remove()"></div>
+            <div class="pic" data-emoji="🥛"><img src="images/topping/yogurt.png" alt="โยเกิร์ต" loading="lazy" onerror="this.remove()"></div>
             <span class="name">โยเกิร์ต</span><b>+10.-</b>
           </div>
           <div class="topping-item">
-            <div class="pic" data-emoji="🍦"><img src="images/t6.png" alt="วิปครีม" loading="lazy" onerror="this.remove()"></div>
+            <div class="pic" data-emoji="🍦"><img src="images/topping/whipcream.png" alt="วิปครีม" loading="lazy" onerror="this.remove()"></div>
             <span class="name">วิปครีม</span><b>+10.- / +20.-</b>
           </div>
         </div>
@@ -1250,7 +1251,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#home" class="logo"><div class="logo-icon">😊</div><div>Smiley<br><span>Coffee</span></div></a>
+          <a href="#home" class="logo"><div class="logo-icon"><img src="images/logo.png" alt="Smiley Coffee"></div><div>Smiley<br><span>Coffee</span></div></a>
           <p>กาแฟหอม ๆ น้ำปั่นเข้ม ๆ อร่อยเข้มข้น ยิ้มได้ทุกแก้ว :)</p>
           <div class="socials">
             <a href="https://www.facebook.com/search/top?q=SmileyCoffee" target="_blank" rel="noopener" aria-label="Facebook">f</a>
