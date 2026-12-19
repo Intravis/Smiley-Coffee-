@@ -34,7 +34,7 @@ var PROMOS = [
     end: '2027-01-05',
     emoji: '🎆',
     color: '#d4a017',
-    img: 'images/ps1.jpg',         // รูปโปร สี่เหลี่ยมจัตุรัส 800 x 800 px · ยังไม่มีรูป = แสดงอีโมจิ
+    img: 'images/ps2.jpg',         // รูปโปร สี่เหลี่ยมจัตุรัส 800 x 800 px · ยังไม่มีรูป = แสดงอีโมจิ
     tag: 'ปีใหม่'
   },
   {
@@ -45,7 +45,7 @@ var PROMOS = [
     end: '2027-01-31',
     emoji: '🎁',
     color: '#e94b7a',
-    img: 'images/ps2.jpg',
+    img: 'images/ps3.jpg',
     tag: 'คุ้มสุด'
   },
   {
@@ -56,7 +56,7 @@ var PROMOS = [
     end: '2027-12-31',
     emoji: '🛵',
     color: '#00b14f',
-    img: 'images/ps3.jpg',
+    img: 'images/ps1.jpg',
     tag: ''
   }
 ];
