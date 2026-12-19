@@ -39,15 +39,16 @@
 .scm { position: fixed; inset: 0; z-index: 500; background: rgba(30,14,9,.55); display: flex; align-items: center; justify-content: center; padding: 20px;
   opacity: 0; pointer-events: none; transition: opacity .25s; }
 .scm.open { opacity: 1; pointer-events: auto; }
-.scm-box { position: relative; width: min(860px, 100%); max-height: min(640px, 92vh); background: #fff; border-radius: 24px; overflow: hidden;
-  display: grid; grid-template-columns: 40% 60%; box-shadow: 0 30px 60px rgba(0,0,0,.3); transform: translateY(20px) scale(.97); transition: transform .3s; }
+.scm-box { position: relative; width: min(860px, 100%); height: min(680px, 90vh); background: #fff; border-radius: 24px; overflow: hidden;
+  display: grid; grid-template-columns: 40% 60%; grid-template-rows: minmax(0, 1fr);   /* สูงคงที่: ส่วนตัวเลือกเลื่อนได้ ปุ่มใส่ตะกร้าอยู่ล่างเสมอ */ box-shadow: 0 30px 60px rgba(0,0,0,.3); transform: translateY(20px) scale(.97); transition: transform .3s; }
 .scm.open .scm-box { transform: none; }
 .scm-x { position: absolute; top: 10px; right: 12px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9);
   font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--brown, #3b1f17); box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 .scm-pic { position: relative; background: linear-gradient(160deg, var(--pink-soft, #fde4ec), #fff3ec); display: grid; place-items: center; min-height: 240px; }
 .scm-pic::before { content: attr(data-emoji); font-size: 5rem; }
 .scm-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.scm-right { display: flex; flex-direction: column; min-height: 0; }
+.scm-right { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+.scm-foot { flex-shrink: 0; }
 .scm-body { padding: 22px 24px 10px; overflow-y: auto; flex: 1; }
 .scm-name { font-size: 1.35rem; color: var(--brown, #3b1f17); padding-right: 40px; line-height: 1.3; }
 .scm-base { font-size: .9rem; color: #8a7069; margin-top: 2px; }
@@ -86,8 +87,9 @@
 
 @media (max-width: 700px) {
   .scm { padding: 0; align-items: flex-end; }
-  .scm-box { grid-template-columns: 1fr; grid-template-rows: auto 1fr; border-radius: 24px 24px 0 0; max-height: 92vh; transform: translateY(100%); }
+  .scm-box { grid-template-columns: 1fr; grid-template-rows: 170px minmax(0, 1fr); border-radius: 24px 24px 0 0; height: 90vh; height: 90dvh; transform: translateY(100%); }
   .scm-pic { min-height: 0; height: 170px; }
+  .scm-pic + .scm-right { height: auto; min-height: 0; }
   .scm-pic::before { font-size: 3.4rem; }
   .scm-pic img { object-position: center 35%; }
   .scm-body { padding: 16px 16px 8px; }
