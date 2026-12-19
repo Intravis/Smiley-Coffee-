@@ -356,6 +356,9 @@
     .order-card h3 { color: var(--brown); font-size: 1.2rem; }
     .order-card p { color: #8a7069; font-size: .95rem; margin: 4px 0 16px; }
     .order-card .btn { padding: 8px 20px; font-size: .95rem; }
+    .btn-lineman { background: #00b14f; }            /* ปุ่มสีเขียว LINE MAN */
+    .btn-lineman:hover { background: #009443; }
+    .order-card .btn-lineman { white-space: nowrap; }
 
     /* ===== ติดต่อ & แผนที่ ===== */
     .contact-sec { padding: 0 0 80px; }
@@ -376,18 +379,57 @@
     .map-box iframe { width: 100%; height: 100%; min-height: 340px; border: 0; }
 
     /* ===== Footer ===== */
-    footer { background: var(--brown-dark); color: #f3e6e0; padding: 50px 0 20px; }
-    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; margin-bottom: 30px; }
-    footer h4 { color: #fff; font-size: 1.1rem; margin-bottom: 12px; }
-    footer p, footer li { font-size: .95rem; opacity: .85; }
-    footer ul { list-style: none; display: grid; gap: 6px; }
-    address { font-style: normal; }
+    footer { position: relative; background: var(--brown-dark); color: #f3e6e0; padding: 0 0 20px; margin-top: 40px; }
+    footer a { transition: color .2s; }
     footer a:hover { color: var(--pink); }
-    .footer-brand .logo { margin-bottom: 12px; }
-    .socials { display: flex; gap: 10px; margin-top: 14px; }
-    .socials a { width: 38px; height: 38px; border-radius: 50%; background: var(--pink); display: grid; place-items: center; font-weight: 700; transition: transform .2s; }
-    .socials a:hover { color: #fff; transform: translateY(-3px); }
-    .copy { text-align: center; font-size: .85rem; opacity: .7; border-top: 1px solid rgba(255,255,255,.1); padding-top: 16px; }
+    address { font-style: normal; }
+    .footer-wave { position: absolute; top: -39px; left: 0; width: 100%; height: 40px; display: block; color: var(--brown-dark); }
+    /* แถบชวนสั่ง */
+    .footer-cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      background: linear-gradient(120deg, var(--pink), var(--pink-dark)); color: #fff; border-radius: 24px;
+      padding: 26px 32px; transform: translateY(-30px); box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+    .footer-cta h3 { font-size: 1.45rem; line-height: 1.3; }
+    .footer-cta p { opacity: .92; font-size: .95rem; }
+    .footer-cta .cta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 999px; font-weight: 500; transition: transform .2s, box-shadow .2s; }
+    .cta-btn svg { width: 18px; height: 18px; }
+    .cta-btn.light { background: #fff; color: var(--pink-dark); }
+    .cta-btn.line { background: #06c755; color: #fff; }
+    .cta-btn.lineman { background: #00b14f; color: #fff; }
+    footer .cta-btn.lineman:hover { color: #fff; }
+    footer .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.2); color: inherit; }
+    footer .cta-btn.light:hover { color: var(--pink-dark); }
+    footer .cta-btn.line:hover { color: #fff; }
+    /* ข้อมูล 4 คอลัมน์ */
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr 1.2fr; gap: 34px; padding: 10px 0 34px; }
+    footer h4 { color: #fff; font-size: 1.08rem; margin-bottom: 14px; position: relative; padding-bottom: 8px; }
+    footer h4::after { content: ""; position: absolute; left: 0; bottom: 0; width: 28px; height: 3px; border-radius: 3px; background: var(--pink); }
+    footer p, footer li { font-size: .93rem; color: rgba(243,230,224,.85); }
+    footer ul { list-style: none; display: grid; gap: 9px; }
+    .footer-brand .logo { margin-bottom: 14px; }
+    .footer-brand p { max-width: 300px; }
+    .footer-links a { display: inline-flex; align-items: center; gap: 10px; }
+    .fl-ico { width: 30px; height: 30px; border-radius: 50%; background: rgba(233,75,122,.18); display: grid; place-items: center; font-size: .95rem; transition: transform .3s, background .3s; }
+    .footer-links a:hover .fl-ico { background: var(--pink); transform: rotate(-12deg) scale(1.15); }
+    .f-row { display: flex; gap: 10px; align-items: flex-start; }
+    .f-row svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; color: var(--pink); }
+    .f-row small { display: block; font-size: .8rem; opacity: .7; }
+    .f-status { display: inline-flex; align-items: center; gap: 7px; font-size: .85rem; padding: 3px 12px; border-radius: 999px; background: rgba(255,255,255,.08); margin-bottom: 12px; }
+    .f-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #aaa; }
+    .f-status.is-open::before { background: #2ecc71; box-shadow: 0 0 0 3px rgba(46,204,113,.25); }
+    .f-status.is-closed::before { background: #e74c3c; }
+    .socials { display: flex; gap: 10px; margin-top: 16px; }
+    .socials a { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.08); color: #fff; display: grid; place-items: center; transition: transform .2s, background .2s; }
+    .socials a svg { width: 19px; height: 19px; }
+    .socials a:hover { background: var(--pink); color: #fff; transform: translateY(-3px); }
+    .socials a.s-text { font-weight: 700; font-size: 1.05rem; }
+    .f-row span small { margin-top: 2px; }
+    .f-map { display: inline-block; margin-top: 12px; font-size: .9rem; color: var(--pink); font-weight: 500; }
+    footer .f-map:hover { color: #fff; }
+    .f-facts { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 0 26px; }
+    .f-facts li { font-size: .85rem; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); color: rgba(243,230,224,.85); }
+    .copy { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .85rem; color: rgba(243,230,224,.65); border-top: 1px solid rgba(255,255,255,.1); padding-top: 18px; }
+    .copy a:hover { color: var(--pink); }
 
     /* ===== ปุ่มลอย ===== */
     .float-line {
@@ -452,10 +494,18 @@
       .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
       .order-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .order-card { padding: 20px 12px; }
+      .order-card .btn-lineman { padding: 8px 12px; font-size: .85rem; }
       .contact-box { grid-template-columns: 1fr; padding: 20px; }
       .map-btn { grid-column: 1; justify-self: center; margin-top: 0; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
       .footer-brand { grid-column: span 2; }
+      .footer-cta { padding: 22px 20px; text-align: center; justify-content: center; }
+      .footer-cta h3 { font-size: 1.2rem; }
+      .footer-cta .cta-btns { justify-content: center; width: 100%; }
+      .footer-grid > div:last-child { grid-column: span 2; }
+      footer { padding-bottom: 90px; }   /* เว้นที่ให้ปุ่ม LINE ลอย */
+      .copy { justify-content: center; text-align: center; }
+      .copy a { display: none; }   /* มือถือมีปุ่ม ↑ ลอยอยู่แล้ว */
     }
   </style>
 </head>
@@ -1214,7 +1264,7 @@
           <div class="ico">🛵</div>
           <h3>เดลิเวอรี่</h3>
           <p>อังคาร - อาทิตย์<br>08:00 - 16:00 น.</p>
-          <a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener" class="btn">สั่งเดลิเวอรี่</a>
+          <a href="https://www.wongnai.com/delivery/businesses/2894984Nn/order" target="_blank" rel="noopener" class="btn btn-lineman">🛵 สั่ง LINE MAN</a>
         </div>
       </div>
     </div>
@@ -1249,44 +1299,83 @@
 
   <!-- ===== Footer ===== -->
   <footer>
+    <svg class="footer-wave" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40V22C180 4 360 0 540 10s360 30 540 22 270-22 360-26V40z"/></svg>
     <div class="container">
+
+      <!-- แถบชวนสั่ง -->
+      <div class="footer-cta">
+        <div>
+          <h3>อยากดื่มอะไรวันนี้? สั่งได้เลย ☕</h3>
+          <p>ทัก LINE สั่งล่วงหน้ามารับที่ร้าน หรือสั่งเดลิเวอรี่ผ่าน LINE MAN ส่งถึงบ้าน</p>
+        </div>
+        <div class="cta-btns">
+          <a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener" class="cta-btn line"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8zm-3.6 10.6H6.4c-.3 0-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.5c.3 0 .5.2.5.5s-.2.5-.5.5zm2-.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.7 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.2c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.4c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5c.3 0 .5.2.5.5s-.2.5-.5.5h-2c-.3 0-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5h2c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5z"/></svg> สั่งผ่าน LINE</a>
+          <a href="https://www.wongnai.com/delivery/businesses/2894984Nn/order" target="_blank" rel="noopener" class="cta-btn lineman">🛵 สั่ง LINE MAN</a>
+        </div>
+      </div>
+
       <div class="footer-grid">
+        <!-- แบรนด์ -->
         <div class="footer-brand">
           <a href="#home" class="logo"><div class="logo-icon"><img src="images/logo.png" alt="Smiley Coffee"></div><div>Smiley<br><span>Coffee</span></div></a>
-          <p>กาแฟหอม ๆ น้ำปั่นเข้ม ๆ อร่อยเข้มข้น ยิ้มได้ทุกแก้ว :)</p>
+          <p>ร้านกาแฟเล็ก ๆ ย่านสุขสวัสดิ์ กาแฟหอม ๆ น้ำปั่นเข้ม ๆ ทำสดทุกแก้ว ดื่มแล้วยิ้มได้ :)</p>
           <div class="socials">
-            <a href="https://www.facebook.com/search/top?q=SmileyCoffee" target="_blank" rel="noopener" aria-label="Facebook">f</a>
-            <a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener" aria-label="LINE">L</a>
-            <a href="tel:0863376712" aria-label="โทร">📞</a>
+            <a href="https://www.facebook.com/search/top?q=SmileyCoffee" target="_blank" rel="noopener" aria-label="Facebook SmileyCoffee"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.2H8v3.6h2.6V22H14v-9.9h2.7l.4-3.6H14z"/></svg></a>
+            <a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener" aria-label="LINE SmileyCoffee"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8zm-3.6 10.6H6.4c-.3 0-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.4h1.5c.3 0 .5.2.5.5s-.2.5-.5.5zm2-.5c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm4.7 0c0 .2-.1.4-.3.5h-.2c-.2 0-.3-.1-.4-.2l-2-2.7v2.4c0 .3-.2.5-.5.5s-.5-.2-.5-.5V9.2c0-.2.1-.4.3-.5h.2c.2 0 .3.1.4.2l2 2.7V9.2c0-.3.2-.5.5-.5s.5.2.5.5v3.9zm3.2-2.4c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5c.3 0 .5.2.5.5s-.2.5-.5.5h-2c-.3 0-.5-.2-.5-.5V9.2c0-.3.2-.5.5-.5h2c.3 0 .5.2.5.5s-.2.5-.5.5h-1.5v.9h1.5z"/></svg></a>
+            <a href="https://www.wongnai.com/restaurants/2894984Nn-smiley-coffee-shop" target="_blank" rel="noopener" aria-label="Smiley Coffee บน Wongnai" class="s-text">W</a>
           </div>
         </div>
-        <div>
-          <h4>เมนู</h4>
-          <ul>
-            <li><a href="#recommend">เมนูแนะนำ</a></li>
-            <li><a href="#menu">เมนูทั้งหมด</a></li>
-            <li><a href="#gallery">บรรยากาศร้าน</a></li>
-            <li><a href="#about">เกี่ยวกับร้าน</a></li>
+
+        <!-- ลิงก์ด่วน -->
+        <nav aria-label="ลิงก์ท้ายเว็บ">
+          <h4>เมนูลัด</h4>
+          <ul class="footer-links">
+            <li><a href="#popular"><span class="fl-ico" aria-hidden="true">⭐</span>เมนูยอดนิยม</a></li>
+            <li><a href="#recommend"><span class="fl-ico" aria-hidden="true">💖</span>เมนูแนะนำ</a></li>
+            <li><a href="#menu"><span class="fl-ico" aria-hidden="true">🧋</span>เมนูทั้งหมด</a></li>
+            <li><a href="#about"><span class="fl-ico" aria-hidden="true">😊</span>เกี่ยวกับร้าน</a></li>
+            <li><a href="#gallery"><span class="fl-ico" aria-hidden="true">📸</span>บรรยากาศร้าน</a></li>
+            <li><a href="#order"><span class="fl-ico" aria-hidden="true">🛵</span>วิธีสั่ง</a></li>
           </ul>
-        </div>
+        </nav>
+
+        <!-- ติดต่อ -->
         <div>
-          <h4>ติดต่อ</h4>
-          <ul>
-            <li><a href="tel:0863376712">📞 086-337-6712</a></li>
-            <li><a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener">💬 SmileyCoffee</a></li>
-            <li><a href="https://www.facebook.com/search/top?q=SmileyCoffee" target="_blank" rel="noopener">f SmileyCoffee</a></li>
-          </ul>
+          <h4>ติดต่อเรา</h4>
+          <address>
+            <ul>
+              <li class="f-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>373 ซอยสุขสวัสดิ์ 30 แขวงบางปะกอก เขตราษฎร์บูรณะ กรุงเทพฯ<small>จุดสังเกต: อยู่ข้างเต็นท์รถมือสอง</small></span></li>
+              <li class="f-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:0863376712">086-337-6712</a></li>
+            </ul>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Smiley%20Coffee%20373%20%E0%B8%8B%E0%B8%AD%E0%B8%A2%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B4%E0%B9%8C%2030" target="_blank" rel="noopener" class="f-map">นำทางด้วย Google Maps →</a>
+          </address>
         </div>
+
+        <!-- เวลาเปิด -->
         <div>
-          <h4>เวลาเปิด</h4>
+          <h4>เวลาเปิด - ปิด</h4>
+          <span class="f-status" id="footerStatus">กำลังตรวจสอบ...</span>
           <ul>
-            <li>หน้าร้าน: ทุกวัน 07:00 - 17:30 น.</li>
-            <li>เดลิเวอรี่: อังคาร - อาทิตย์ 08:00 - 16:00 น.</li>
-            <li>📍 ซอยสุขสวัสดิ์ 30 ราษฎร์บูรณะ กทม.</li>
+            <li class="f-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span><small>หน้าร้าน</small>เปิดทุกวัน 07:00 - 17:30 น.</span></li>
+            <li class="f-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h2l3 11.5M5.5 17.5 9 10h6l-3 7.5"/></svg><span><small>เดลิเวอรี่</small>อังคาร - อาทิตย์ 08:00 - 16:00 น.</span></li>
           </ul>
         </div>
       </div>
-      <div class="copy">© <span id="year">2026</span> Smiley Coffee. All Rights Reserved.</div>
+
+      <!-- ข้อมูลร้าน (อ้างอิงจากหน้าร้านบน Wongnai) -->
+      <ul class="f-facts" aria-label="ข้อมูลร้าน">
+        <li>💰 ราคาต่ำกว่า 100 บาท</li>
+        <li>🪑 ที่นั่งไม่เกิน 10 ที่</li>
+        <li>🚗 จอดรถข้างทางได้</li>
+        <li>🛵 เดลิเวอรี่ผ่าน LINE MAN</li>
+        <li>💳 ยังไม่รับบัตรเครดิต</li>
+        <li>📶 ไม่มี Wi-Fi</li>
+      </ul>
+
+      <div class="copy">
+        <span>© <span id="year">2026</span> Smiley Coffee · Drink it. Smile :)</span>
+        <a href="#home">กลับขึ้นด้านบน ↑</a>
+      </div>
     </div>
   </footer>
 
@@ -1514,6 +1603,8 @@
       const open = now >= OPEN && now < CLOSE;
       el.className = 'open-status ' + (open ? 'is-open' : 'is-closed');
       el.textContent = open ? 'เปิดอยู่ตอนนี้ · ปิด 17:30 น.' : 'ปิดแล้ว · เปิดอีกครั้ง 07:00 น.';
+      const fs = document.getElementById('footerStatus');   // สถานะร้านใน Footer
+      if (fs) { fs.className = 'f-status ' + (open ? 'is-open' : 'is-closed'); fs.textContent = open ? 'เปิดอยู่ตอนนี้' : 'ปิดแล้ว · เปิด 07:00 น.'; }
     }
     updateOpen(); setInterval(updateOpen, 60000);
     document.getElementById('year').textContent = new Date().getFullYear();
