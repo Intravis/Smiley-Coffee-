@@ -594,10 +594,37 @@
     .pm-card:hover { transform: translateY(-6px) rotate(-.3deg); box-shadow: 0 18px 36px rgba(59,31,23,.15); }
     @keyframes pmIn { from { opacity: 0; transform: translateY(18px); } }
     .pm-pic { position: relative; min-height: 220px; display: grid; place-items: center; overflow: hidden; }
+    .pm-card { align-items: stretch; }
     .pm-pic .em { font-size: 4.6rem; filter: drop-shadow(0 8px 14px rgba(0,0,0,.25)); animation: pmBob 3s ease-in-out infinite; }
     @keyframes pmBob { 50% { transform: translateY(-8px) rotate(-6deg); } }
     .pm-pic::after { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,.15); right: -50px; bottom: -60px; }
     .pm-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* รูปโปร: แสดงเต็มรูปไม่ตัดขอบ + พื้นหลังเบลอจากรูปเดียวกัน */
+    .pm-pic.has-img { cursor: zoom-in; }
+    .pm-pic .blur { filter: blur(18px) brightness(.85); transform: scale(1.2); }
+    .pm-pic .full { object-fit: contain; z-index: 1; transition: transform .5s; }
+    .pm-card:hover .pm-pic .full { transform: scale(1.04); }
+    .pm-pic.has-img::after { display: none; }
+    .pm-zoom { position: absolute; right: 12px; bottom: 12px; z-index: 3; background: rgba(255,255,255,.92); color: var(--brown); font-size: .75rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; opacity: 0; transition: opacity .3s; }
+    .pm-card:hover .pm-zoom { opacity: 1; }
+    /* แสงวิ้งวิ่งผ่านการ์ดตอนชี้ */
+    .pm-pic::before { content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%; z-index: 2; pointer-events: none;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-18deg); }
+    .pm-card:hover .pm-pic::before { animation: pmShine .9s ease; }
+    @keyframes pmShine { to { left: 130%; } }
+    /* ประกายดาวลอยในช่องสี */
+    .pm-spark { position: absolute; z-index: 1; color: #fff; font-size: 1rem; opacity: 0; animation: pmSpark 2.6s ease-in-out infinite; pointer-events: none; }
+    @keyframes pmSpark { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: .95; transform: scale(1) rotate(90deg); } }
+    /* ริบบิ้นสถานะ */
+    .pm-ribbon { position: absolute; top: 22px; right: -42px; z-index: 3; width: 160px; text-align: center; transform: rotate(40deg); font-size: .72rem; font-weight: 700; padding: 3px 0; color: #fff;
+      background: linear-gradient(90deg, #ff4d6d, #ff8a3d); box-shadow: 0 3px 8px rgba(0,0,0,.2); }
+    .pm-ribbon.soon { background: linear-gradient(90deg, #3b82c4, #5fa8e8); }
+    .pm-card.is-soon .pm-pic { filter: saturate(.7); }
+    /* แถบเวลาที่เหลือ */
+    .pm-bar { height: 6px; border-radius: 6px; background: #f3e6e1; overflow: hidden; }
+    .pm-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #ffb347, var(--pink)); transition: width .6s; }
+    .pm-act .b3 { background: #fff; color: #06c755; border: 2px solid #06c755; }
+    .pm-act .b3.ok { background: #06c755; color: #fff; }
     .pm-tag { position: absolute; top: 14px; left: 14px; z-index: 2; background: #fff; color: var(--pink-dark); font-weight: 700; font-size: .8rem; padding: 3px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
     .pm-sample { position: absolute; top: 14px; right: 14px; z-index: 3; background: #fff3cd; color: #8a6d00; font-size: .72rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1px dashed #d4ac0d; }
     .pm-body { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; }
@@ -644,10 +671,10 @@
     @media (max-width: 560px) {
       .pm-hero { padding: 100px 0 40px; }
       .pm-card { grid-template-columns: 1fr; }
-      .pm-pic { min-height: 160px; }
+      .pm-pic { min-height: 0; aspect-ratio: 1; }
       .pm-body { padding: 18px; }
     }
-    @media (prefers-reduced-motion: reduce) { .pm-confetti, .pm-pic .em { animation: none; display: none; } }
+
   </style>
   <link rel="stylesheet" href="cart.css?v=2">
 </head>
@@ -805,7 +832,7 @@
 
   <a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener" class="float-line" aria-label="แชท LINE">LINE</a>
   <button class="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
-  <script src="promo-data.js?v=5"></script>
+  <script src="promo-data.js?v=7"></script>
   <script src="menu-data.js?v=3"></script>
   <script src="cart.js?v=2"></script>
 
@@ -834,14 +861,16 @@
         const days = Math.floor(p.left / 864e5);
         const w = p.where === 'both' ? ['shop', 'app'] : [p.where];
         const card = document.createElement('article');
-        card.className = 'pm-card';
+        card.className = 'pm-card' + (p.soon ? ' is-soon' : '');
         card.style.animationDelay = i * 80 + 'ms';
         card.innerHTML = `
-          <div class="pm-pic" style="background:linear-gradient(150deg, ${esc(p.color || '#e94b7a')}, ${esc(p.color || '#e94b7a')}cc)">
+          <div class="pm-pic${p.img ? ' has-img' : ''}" ${p.img ? `data-full="${esc(p.img)}"` : ''} style="background:linear-gradient(150deg, ${esc(p.color || '#e94b7a')}, ${esc(p.color || '#e94b7a')}cc)">
             ${p.tag ? `<span class="pm-tag">${esc(p.tag)}</span>` : ''}
             ${p.sample ? '<span class="pm-sample">ตัวอย่าง</span>' : ''}
+            <span class="pm-ribbon ${p.soon ? 'soon' : ''}">${p.soon ? 'เร็ว ๆ นี้' : '🔥 กำลังจัด'}</span>
             <span class="em">${esc(p.emoji || '🎉')}</span>
-            ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" onerror="this.remove()">` : ''}
+            ${p.img ? '' : [[18, 22, 0], [70, 18, .8], [28, 74, 1.5], [78, 66, 2.1]].map(([x, y, d]) => `<span class="pm-spark" style="left:${x}%;top:${y}%;animation-delay:${d}s">✦</span>`).join('')}
+            ${p.img ? `<img class="blur" src="${esc(p.img)}" alt="" aria-hidden="true" loading="lazy"><img class="full" src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" onerror="const c=this.parentNode;c.classList.remove('has-img');c.querySelectorAll('img,.pm-zoom').forEach(x=>x.remove())"><span class="pm-zoom">🔍 ดูรูปใหญ่</span>` : ''}
           </div>
           <div class="pm-body">
             <div class="pm-where">
@@ -850,18 +879,39 @@
             </div>
             <h3>${esc(p.title)}</h3>
             <p>${esc(p.detail)}</p>
-            <div class="pm-time">${p.soon ? `ถึง ${thDate(p.end)}` : `<span>เหลือเวลา</span><div class="pm-count" data-end="${p.e.getTime()}"></div><span>ถึง ${thDate(p.end)}</span>`}</div>
+            <div class="pm-time">${p.soon
+              ? `<span>เริ่มใน</span><div class="pm-count" data-end="${p.s.getTime()}"></div><span>${thDate(p.start)} – ${thDate(p.end)}</span>`
+              : `<span>เหลือเวลา</span><div class="pm-count" data-end="${p.e.getTime()}"></div><span>ถึง ${thDate(p.end)}</span>`}</div>
+            ${p.soon ? '' : `<div class="pm-bar" title="ระยะเวลาโปรที่ผ่านไป"><i style="width:${Math.min(100, Math.max(3, (thNow() - p.s) / (p.e - p.s) * 100)).toFixed(1)}%"></i></div>`}
             <div class="pm-act">
               ${w.includes('shop') ? '<a href="menu.html" class="b1">🛒 ดูเมนู &amp; สั่ง</a>' : ''}
               ${w.includes('app') ? `<a href="${LM}" target="_blank" rel="noopener" class="b2">🛵 สั่ง LINE MAN</a>` : ''}
+              <a href="#" class="b3" data-share="${i}">💬 แชร์ให้เพื่อน</a>
             </div>
           </div>`;
         grid.appendChild(card);
       });
+      window.__pmItems = items;
       const live = all.filter(p => p.live).length;
       document.getElementById('pmSale').innerHTML = live ? `🔥 ตอนนี้มีโปร <b>${live}</b> รายการ` : '✨ โปรใหม่กำลังมา ติดตามได้เลย';
       tick();
     }
+
+    // กดรูปการ์ด = ดูรูปใหญ่ · ปุ่มแชร์ = ส่งโปรให้เพื่อนทาง LINE
+    document.addEventListener('click', e => {
+      const pic = e.target.closest('.pm-pic.has-img');
+      if (pic && window.pmZoom) { window.pmZoom(pic.dataset.full); return; }
+      const sh = e.target.closest('[data-share]');
+      if (!sh) return;
+      e.preventDefault();
+      const p = (window.__pmItems || [])[+sh.dataset.share]; if (!p) return;
+      const url = location.href.split('#')[0];
+      const txt = `${p.emoji || '🎉'} ${p.title}\n${p.detail}\n📅 ${thDate(p.start)} – ${thDate(p.end)}\n☕ Smiley Coffee\n${url}`;
+      if (navigator.share) { navigator.share({ title: p.title, text: txt }).catch(() => {}); return; }
+      window.open('https://line.me/R/msg/text/?' + encodeURIComponent(txt), '_blank', 'noopener');
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      sh.classList.add('ok'); sh.textContent = '✅ คัดลอกแล้ว'; setTimeout(() => { sh.classList.remove('ok'); sh.textContent = '💬 แชร์ให้เพื่อน'; }, 2000);
+    });
 
     // นับถอยหลัง
     function tick() {
@@ -955,6 +1005,7 @@
       document.body.appendChild(lb);
       const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
       lb.addEventListener('click', close); addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      window.pmZoom = src => { lb.querySelector('img').src = src; lb.hidden = false; document.body.style.overflow = 'hidden'; };
       document.querySelectorAll('.pm-band .poster').forEach(b => b.addEventListener('click', () => {
         lb.querySelector('img').src = b.dataset.full; lb.hidden = false; document.body.style.overflow = 'hidden';
       }));
