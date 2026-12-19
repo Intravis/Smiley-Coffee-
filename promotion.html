@@ -521,6 +521,19 @@
     .pm-hero h1 span { color: var(--pink); font-family: 'Dancing Script', cursive; font-size: 1.15em; }
     .pm-hero p { opacity: .85; margin-top: 8px; }
     .pm-confetti { position: absolute; inset: 0; pointer-events: none; }
+    /* แบนเนอร์รูป bp1-bp3: พลุระเบิดแล้วเปิดรูปใหม่เป็นวงกลมจากจุดพลุ */
+    .pb-stage { position: absolute; inset: 0; overflow: hidden; }
+    .pb-bg { position: absolute; inset: 0; background: center / cover no-repeat; animation: pbZoom 7s ease-out both; }
+    .pb-bg.in { animation: pbIris 1.5s cubic-bezier(.65,0,.35,1) both, pbZoom 7s ease-out both; }
+    @keyframes pbIris { from { clip-path: circle(0% at var(--x) var(--y)); } to { clip-path: circle(150% at var(--x) var(--y)); } }
+    @keyframes pbZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+    .pb-ring { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 3px solid rgba(255,214,102,.9); box-shadow: 0 0 20px #ffd166, inset 0 0 12px #ff6f9c;
+      pointer-events: none; animation: pbRing 1.5s cubic-bezier(.65,0,.35,1) forwards; }
+    @keyframes pbRing { to { transform: scale(90); opacity: 0; border-width: .3px; } }
+    .pb-shade { position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 55% 75% at center, rgba(30,14,10,.72) 0%, rgba(30,14,10,.45) 60%, rgba(30,14,10,.2) 100%), linear-gradient(180deg, rgba(30,14,10,.6), transparent 30%, transparent 75%, rgba(30,14,10,.45)); }
+    .pm-hero p { text-shadow: 0 2px 8px rgba(0,0,0,.7); opacity: .95; }
+    .pm-sale { backdrop-filter: blur(6px); background: rgba(30,14,10,.45) !important; }
     .pm-hero .container { position: relative; z-index: 1; }   /* ข้อความอยู่เหนือกระดาษสี */
     .pm-confetti i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; opacity: .8; animation: pmFall linear infinite; }
     @keyframes pmFall { to { transform: translateY(420px) rotate(540deg); } }
@@ -705,6 +718,8 @@
 
   <main id="main-content">
     <section class="pm-hero">
+      <div class="pb-stage" id="pbStage" aria-hidden="true"></div>
+      <div class="pb-shade" id="pbShade" aria-hidden="true" hidden></div>
       <canvas class="pm-fw" id="pmFw" aria-hidden="true"></canvas>
       <div class="pm-confetti" id="pmConfetti" aria-hidden="true"></div>
       <div class="container">
@@ -935,6 +950,36 @@
     const TH_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
     (function () { const t = thNow(); document.getElementById('pmMonth').textContent = `${TH_FULL[t.getMonth()]} ${t.getFullYear() + 543}`; })();
 
+    // ---------- แบนเนอร์ bp1-bp3.jpg (1920 x 500 px) ----------
+    (function () {
+      const stage = document.getElementById('pbStage'), shade = document.getElementById('pbShade');
+      const files = [1, 2, 3].map(n => `images/bp${n}.jpg`), ok = [];
+      let left = files.length;
+      files.forEach(f => { const im = new Image(); im.onload = () => { ok.push(f); done(); }; im.onerror = done; im.src = f; });
+      function done() { if (--left === 0) start(); }
+      function start() {
+        if (!ok.length) return;                       // ยังไม่มีรูป = ใช้พื้นหลังสีเดิม
+        ok.sort((a, b) => files.indexOf(a) - files.indexOf(b));
+        shade.hidden = false;
+        let i = 0;
+        const add = (src, reveal) => {
+          const d = document.createElement('div'); d.className = 'pb-bg'; d.style.backgroundImage = `url("${src}")`;
+          if (reveal) {
+            // สุ่มจุดพลุ (หลบกลางที่มีตัวหนังสือ)
+            const fx = Math.random() < .5 ? .1 + Math.random() * .22 : .68 + Math.random() * .22, fy = .25 + Math.random() * .45;
+            d.style.setProperty('--x', fx * 100 + '%'); d.style.setProperty('--y', fy * 100 + '%'); d.classList.add('in');
+            const r = document.createElement('span'); r.className = 'pb-ring'; r.style.left = fx * 100 + '%'; r.style.top = fy * 100 + '%';
+            stage.appendChild(d); stage.appendChild(r);
+            if (window.pmFwBurst) window.pmFwBurst(fx, fy);
+            setTimeout(() => { r.remove(); [...stage.querySelectorAll('.pb-bg')].slice(0, -1).forEach(x => x.remove()); }, 1700);
+          } else stage.appendChild(d);
+        };
+        add(ok[0], false);
+        if (ok.length < 2) return;
+        setInterval(() => { if (document.hidden) return; i = (i + 1) % ok.length; add(ok[i], true); }, 6000);
+      }
+    })();
+
     // ---------- โปรประจำวัน ----------
     (function () {
       const D = window.DAILY, box = document.getElementById('pmDaily');
@@ -980,10 +1025,11 @@
       const size = () => { const r = devicePixelRatio > 1 ? 2 : 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
       size(); addEventListener('resize', size);
       new IntersectionObserver(e => { run = e[0].isIntersecting; if (run) requestAnimationFrame(loop); }).observe(cv);
-      function burst() {
-        const x = W * (.1 + Math.random() * .8), y = H * (.15 + Math.random() * .45), c = cols[Math.floor(Math.random() * cols.length)], n = 34;
-        for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = 1.6 + Math.random() * 2.2; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c }); }
+      function burst(fx, fy, big) {
+        const x = W * (fx != null ? fx : .1 + Math.random() * .8), y = H * (fy != null ? fy : .15 + Math.random() * .45), n = big ? 70 : 34;
+        for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = (big ? 2.5 : 1.6) + Math.random() * (big ? 3.5 : 2.2), c = cols[Math.floor(Math.random() * cols.length)]; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c }); }
       }
+      window.pmFwBurst = (fx, fy) => burst(fx, fy, true);
       function loop(t) {
         if (!run) return;
         if (t - t0 > 900) { burst(); t0 = t; }
