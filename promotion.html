@@ -527,6 +527,45 @@
     .pm-sale { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); padding: 6px 16px; border-radius: 999px; font-size: .9rem; }
     .pm-sale b { background: var(--pink); padding: 1px 10px; border-radius: 999px; }
 
+    /* หัวโปสเตอร์ประจำเดือน + พลุ */
+    .pm-fw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .pm-hero .container { position: relative; z-index: 1; }
+    .pm-month { display: block; font-size: clamp(2.4rem, 7vw, 4.4rem); font-weight: 700; line-height: 1.05; margin-top: 4px;
+      background: linear-gradient(180deg, #fff 30%, #ffd6e2 60%, #ffb347); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 4px 14px rgba(0,0,0,.45)); }
+    .pm-kicker { display: inline-block; background: var(--pink); padding: 3px 16px; border-radius: 999px; font-weight: 600; font-size: .95rem; letter-spacing: .5px; }
+
+    /* โปรประจำวัน */
+    .pm-daily { margin-bottom: 46px; }
+    .pm-daily-head { text-align: center; margin-bottom: 16px; }
+    .pm-daily-head h2 { font-size: 1.6rem; color: var(--brown); }
+    .pm-daily-head p { color: #8a7069; font-size: .9rem; }
+    .pm-week { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 12px 0 20px; }
+    .pm-week span { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: .82rem; font-weight: 600; color: #fff; opacity: .5; transition: all .3s; }
+    .pm-week span.today { opacity: 1; transform: scale(1.15); box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--brown); }
+    .pm-bands { display: grid; gap: 16px; }
+    .pm-band { position: relative; display: grid; grid-template-columns: 220px 1fr auto; align-items: center; gap: 20px; padding: 18px 26px; border-radius: 24px; color: #fff; overflow: hidden;
+      box-shadow: 0 10px 26px rgba(59,31,23,.14); transition: transform .3s; animation: pmIn .5s both; }
+    .pm-band::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 90% 20%, rgba(255,255,255,.22), transparent 40%), repeating-linear-gradient(-45deg, rgba(255,255,255,.05) 0 12px, transparent 12px 24px); pointer-events: none; }
+    .pm-band .days { position: relative; background: rgba(255,255,255,.95); color: var(--brown); font-weight: 700; padding: 8px 16px; border-radius: 14px; text-align: center; font-size: 1rem; line-height: 1.3; }
+    .pm-band .mid { position: relative; }
+    .pm-band .big { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; line-height: 1.1; text-shadow: 0 3px 10px rgba(0,0,0,.2); }
+    .pm-band .t { font-weight: 600; font-size: 1.05rem; opacity: .95; }
+    .pm-band .d { font-size: .88rem; opacity: .9; margin-top: 2px; }
+    .pm-band .em { position: relative; font-size: 3.6rem; filter: drop-shadow(0 8px 12px rgba(0,0,0,.25)); animation: pmBob 3s ease-in-out infinite; }
+    .pm-band.dim { filter: saturate(.75); opacity: .85; }
+    .pm-band.today { transform: scale(1.02); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--pink), 0 18px 40px rgba(233,75,122,.35); }
+    .pm-band .now { position: absolute; top: 10px; right: 14px; z-index: 2; background: #fff; color: var(--pink-dark); font-weight: 700; font-size: .82rem; padding: 3px 12px; border-radius: 999px; animation: pmBlink 1.4s infinite; }
+    .pm-band a { position: relative; display: inline-block; margin-top: 8px; background: #fff; color: var(--brown); font-weight: 600; font-size: .85rem; padding: 6px 14px; border-radius: 999px; }
+    .pm-daily-note { text-align: center; font-size: .8rem; color: #a08a83; margin-top: 12px; }
+    .pm-sec-title { text-align: center; font-size: 1.6rem; color: var(--brown); margin-bottom: 18px; }
+    @media (max-width: 760px) {
+      .pm-band { grid-template-columns: 1fr auto; padding: 16px 18px; gap: 10px; }
+      .pm-band .days { grid-column: 1 / -1; justify-self: start; font-size: .9rem; }
+      .pm-band .em { font-size: 2.6rem; }
+      .pm-week span { width: 40px; height: 40px; }
+    }
+
     .pm-wrap { padding: 40px 0 70px; }
     .pm-filter { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
     .pm-filter button { font: inherit; font-size: .92rem; border: 2px solid #f1d6cc; background: #fff; color: var(--brown); padding: 7px 16px; border-radius: 999px; cursor: pointer; transition: all .2s; }
@@ -610,6 +649,7 @@
         <li><a href="index.html#home">หน้าแรก</a></li>
         <li><a href="index.html#recommend">เมนูแนะนำ</a></li>
         <li><a href="menu.html">เมนูทั้งหมด</a></li>
+        <li><a href="promotion.html">โปรโมชั่น</a></li>
         <li><a href="index.html#about">เกี่ยวกับร้าน</a></li>
         <li><a href="index.html#order">วิธีสั่ง</a></li>
         <li><a href="index.html#contact">ติดต่อเรา</a></li>
@@ -620,15 +660,26 @@
 
   <main id="main-content">
     <section class="pm-hero">
+      <canvas class="pm-fw" id="pmFw" aria-hidden="true"></canvas>
       <div class="pm-confetti" id="pmConfetti" aria-hidden="true"></div>
       <div class="container">
-        <h1>โปรโมชั่น <span>Smiley</span></h1>
-        <p>ดีลอร่อย ๆ และข่าวล่าสุดจากร้าน อัปเดตตลอด</p>
+        <span class="pm-kicker">โปรโมชั่น Smiley Coffee</span>
+        <h1 class="pm-month" id="pmMonth">ประจำเดือน</h1>
+        <p>ดีลอร่อย ๆ ทุกวัน และข่าวล่าสุดจากร้าน</p>
         <div class="pm-sale" id="pmSale"></div>
       </div>
     </section>
 
     <div class="container pm-wrap">
+      <!-- ===== โปรประจำวัน ===== -->
+      <section class="pm-daily" id="pmDaily" aria-labelledby="pmDailyTitle">
+        <div class="pm-daily-head"><h2 id="pmDailyTitle">🗓️ โปรประจำวัน</h2><p id="pmDailyPeriod"></p></div>
+        <div class="pm-week" id="pmWeek" aria-hidden="true"></div>
+        <div class="pm-bands" id="pmBands"></div>
+        <p class="pm-daily-note" id="pmDailyNote"></p>
+      </section>
+
+      <h2 class="pm-sec-title">✨ โปรพิเศษ</h2>
       <div class="pm-filter" role="group" aria-label="กรองโปรโมชั่น">
         <button type="button" class="on" data-f="all">🌈 ทั้งหมด</button>
         <button type="button" data-f="shop">🏪 หน้าร้าน</button>
@@ -687,6 +738,7 @@
             <li><a href="index.html#popular"><span class="fl-ico" aria-hidden="true">⭐</span>เมนูยอดนิยม</a></li>
             <li><a href="index.html#recommend"><span class="fl-ico" aria-hidden="true">💖</span>เมนูแนะนำ</a></li>
             <li><a href="menu.html"><span class="fl-ico" aria-hidden="true">🧋</span>เมนูทั้งหมด</a></li>
+            <li><a href="promotion.html"><span class="fl-ico" aria-hidden="true">🎁</span>โปรโมชั่น</a></li>
             <li><a href="index.html#about"><span class="fl-ico" aria-hidden="true">😊</span>เกี่ยวกับร้าน</a></li>
             <li><a href="index.html#gallery"><span class="fl-ico" aria-hidden="true">📸</span>บรรยากาศร้าน</a></li>
             <li><a href="index.html#order"><span class="fl-ico" aria-hidden="true">🛵</span>วิธีสั่ง</a></li>
@@ -735,8 +787,8 @@
 
   <a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener" class="float-line" aria-label="แชท LINE">LINE</a>
   <button class="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
-  <script src="promo-data.js?v=1"></script>
-  <script src="menu-data.js?v=2"></script>
+  <script src="promo-data.js?v=2"></script>
+  <script src="menu-data.js?v=3"></script>
   <script src="cart.js?v=2"></script>
 
   <script>
@@ -805,11 +857,66 @@
     setInterval(tick, 1000);
 
     // ข่าวร้าน
-    document.getElementById('pmNews').innerHTML = (window.NEWS || []).slice().sort((a, b) => b.date.localeCompare(a.date)).map((n, i) => `
+    document.getElementById('pmNews').innerHTML = (window.NEWS || []).filter(n => day(n.date) <= thNow()).sort((a, b) => b.date.localeCompare(a.date)).map((n, i) => `
       <div class="pm-item" data-icon="${esc(n.icon || '📢')}" style="animation-delay:${i * 80}ms">
         <time datetime="${esc(n.date)}">${thDate(n.date)}${n.sample ? ' · <span class="pm-sample" style="position:static">ตัวอย่าง</span>' : ''}</time>
         <h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>
       </div>`).join('');
+
+    // ---------- หัวโปสเตอร์: ชื่อเดือนปัจจุบัน ----------
+    const TH_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+    (function () { const t = thNow(); document.getElementById('pmMonth').textContent = `${TH_FULL[t.getMonth()]} ${t.getFullYear() + 543}`; })();
+
+    // ---------- โปรประจำวัน ----------
+    (function () {
+      const D = window.DAILY, box = document.getElementById('pmDaily');
+      if (!D || !D.items || !D.items.length) { box.hidden = true; return; }
+      const now = thNow(), s = day(D.start), e = day(D.end); e.setHours(23, 59, 59);
+      if (now > e) { box.hidden = true; return; }
+      const live = now >= s, wd = now.getDay();
+      document.getElementById('pmDailyPeriod').textContent = (live ? '' : '🔜 เริ่ม ') + `${thDate(D.start)} – ${thDate(D.end)}`;
+      document.getElementById('pmDailyNote').textContent = D.note || '';
+      const NAMES = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+      const colorOf = d => (D.items.find(i => i.days.includes(d)) || {}).color || '#ccc';
+      document.getElementById('pmWeek').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<span class="${d === wd ? 'today' : ''}" style="background:${esc(colorOf(d))}">${NAMES[d]}</span>`).join('');
+      document.getElementById('pmBands').innerHTML = D.items.map((it, i) => {
+        const today = it.days.includes(wd);
+        return `<div class="pm-band ${today ? 'today' : 'dim'}" style="background:linear-gradient(120deg, ${esc(it.color)}, ${esc(it.color)}cc);animation-delay:${i * 90}ms">
+          ${today ? `<span class="now">${live ? '🔥 วันนี้!' : '⏳ เริ่มเร็ว ๆ นี้'}</span>` : ''}
+          <div class="days">${esc(it.label)}</div>
+          <div class="mid"><div class="big">${esc(it.big)}</div><div class="t">${esc(it.title)}</div><div class="d">${esc(it.detail)}</div>
+            <a href="menu.html">🛒 ดูเมนู &amp; สั่ง</a></div>
+          <div class="em">${esc(it.emoji)}</div>
+        </div>`;
+      }).join('');
+    })();
+
+    // ---------- พลุในหัวโปสเตอร์ ----------
+    (function () {
+      const cv = document.getElementById('pmFw');
+      if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const ctx = cv.getContext('2d'), parts = [], cols = ['#ff6f9c', '#ffd166', '#ffffff', '#ffb347', '#7ee2a8'];
+      let W, H, run = true, t0 = 0;
+      const size = () => { const r = devicePixelRatio > 1 ? 2 : 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
+      size(); addEventListener('resize', size);
+      new IntersectionObserver(e => { run = e[0].isIntersecting; if (run) requestAnimationFrame(loop); }).observe(cv);
+      function burst() {
+        const x = W * (.1 + Math.random() * .8), y = H * (.15 + Math.random() * .45), c = cols[Math.floor(Math.random() * cols.length)], n = 34;
+        for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = 1.6 + Math.random() * 2.2; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c }); }
+      }
+      function loop(t) {
+        if (!run) return;
+        if (t - t0 > 900) { burst(); t0 = t; }
+        ctx.clearRect(0, 0, W, H);
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const p = parts[i]; p.x += p.vx; p.y += p.vy; p.vy += .035; p.vx *= .985; p.life -= .014;
+          if (p.life <= 0) { parts.splice(i, 1); continue; }
+          ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, 6.283); ctx.fill();
+        }
+        ctx.globalAlpha = 1; requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
 
     // ตัวกรอง
     document.querySelectorAll('.pm-filter button').forEach(b => b.onclick = () => {
