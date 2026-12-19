@@ -553,6 +553,21 @@
     .pm-band .t { font-weight: 600; font-size: 1.05rem; opacity: .95; }
     .pm-band .d { font-size: .88rem; opacity: .9; margin-top: 2px; }
     .pm-band .em { position: relative; font-size: 3.6rem; filter: drop-shadow(0 8px 12px rgba(0,0,0,.25)); animation: pmBob 3s ease-in-out infinite; }
+    .pm-band-fw { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .pm-band .em-img { position: relative; width: 130px; height: 130px; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(0,0,0,.28)); animation: pmBob 3s ease-in-out infinite; }
+    .pm-band.has-poster { grid-template-columns: 260px 1fr; padding: 18px; }
+    .pm-band.has-poster .days { display: inline-block; margin-bottom: 8px; }
+    .pm-band .poster { position: relative; z-index: 1; width: 100%; aspect-ratio: 1; padding: 0; border: 4px solid #fff; border-radius: 18px; overflow: hidden; cursor: zoom-in; background: #fff;
+      box-shadow: 0 12px 26px rgba(0,0,0,.22); transform: rotate(-2deg); transition: transform .3s; }
+    .pm-band .poster:hover { transform: rotate(0) scale(1.03); }
+    .pm-band .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pm-band.no-poster { grid-template-columns: 1fr auto; }
+    .pm-band.no-poster .days { display: inline-block; margin-bottom: 8px; }
+    .pm-band.no-poster .em { order: 2; }
+    .pm-lb { position: fixed; inset: 0; z-index: 9999; background: rgba(20,10,8,.85); display: grid; place-items: center; padding: 20px; cursor: zoom-out; }
+    .pm-lb[hidden] { display: none; }
+    .pm-lb img { max-width: min(92vw, 720px); max-height: 88vh; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+    .pm-lb button { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; font-size: 1.2rem; cursor: pointer; }
     .pm-band.dim { filter: saturate(.75); opacity: .85; }
     .pm-band.today { transform: scale(1.02); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--pink), 0 18px 40px rgba(233,75,122,.35); }
     .pm-band .now { position: absolute; top: 10px; right: 14px; z-index: 2; background: #fff; color: var(--pink-dark); font-weight: 700; font-size: .82rem; padding: 3px 12px; border-radius: 999px; animation: pmBlink 1.4s infinite; }
@@ -563,6 +578,9 @@
       .pm-band { grid-template-columns: 1fr auto; padding: 16px 18px; gap: 10px; }
       .pm-band .days { grid-column: 1 / -1; justify-self: start; font-size: .9rem; }
       .pm-band .em { font-size: 2.6rem; }
+      .pm-band .em-img { width: 86px; height: 86px; }
+      .pm-band.has-poster { grid-template-columns: 1fr; }
+      .pm-band.has-poster .poster { width: min(100%, 320px); justify-self: center; margin-top: 18px; }
       .pm-week span { width: 40px; height: 40px; }
     }
 
@@ -787,7 +805,7 @@
 
   <a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener" class="float-line" aria-label="แชท LINE">LINE</a>
   <button class="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
-  <script src="promo-data.js?v=2"></script>
+  <script src="promo-data.js?v=5"></script>
   <script src="menu-data.js?v=3"></script>
   <script src="cart.js?v=2"></script>
 
@@ -881,12 +899,24 @@
       document.getElementById('pmWeek').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<span class="${d === wd ? 'today' : ''}" style="background:${esc(colorOf(d))}">${NAMES[d]}</span>`).join('');
       document.getElementById('pmBands').innerHTML = D.items.map((it, i) => {
         const today = it.days.includes(wd);
-        return `<div class="pm-band ${today ? 'today' : 'dim'}" style="background:linear-gradient(120deg, ${esc(it.color)}, ${esc(it.color)}cc);animation-delay:${i * 90}ms">
-          ${today ? `<span class="now">${live ? '🔥 วันนี้!' : '⏳ เริ่มเร็ว ๆ นี้'}</span>` : ''}
-          <div class="days">${esc(it.label)}</div>
-          <div class="mid"><div class="big">${esc(it.big)}</div><div class="t">${esc(it.title)}</div><div class="d">${esc(it.detail)}</div>
-            <a href="menu.html">🛒 ดูเมนู &amp; สั่ง</a></div>
-          <div class="em">${esc(it.emoji)}</div>
+        const days = `<div class="days">${esc(it.label)}</div>`;
+        const mid = `<div class="big">${esc(it.big)}</div><div class="t">${esc(it.title)}</div><div class="d">${esc(it.detail)}</div>
+            <a href="menu.html">🛒 ดูเมนู &amp; สั่ง</a>`;
+        const now = today ? `<span class="now">${live ? '🔥 วันนี้!' : '⏳ เริ่มเร็ว ๆ นี้'}</span>` : '';
+        const bg = `background:linear-gradient(120deg, ${esc(it.color)}, ${esc(it.color)}cc);animation-delay:${i * 90}ms`;
+        if (it.poster) {
+          // รูปโปสเตอร์ (มีข้อความในรูปอยู่แล้ว) วางแยกช่อง ไม่ให้ตัวหนังสือทับรูป
+          return `<div class="pm-band has-poster ${today ? 'today' : 'dim'}" style="${bg}">
+          <canvas class="pm-band-fw" aria-hidden="true"></canvas>${now}
+          <button class="poster" type="button" data-full="${esc(it.poster)}" aria-label="ดูรูปโปรขนาดใหญ่"><img src="${esc(it.poster)}" alt="${esc(it.title)}" loading="lazy" onerror="const b=this.closest('.pm-band');b.classList.remove('has-poster');b.classList.add('no-poster');this.parentNode.outerHTML='<div class=&quot;em&quot;>${esc(it.emoji)}</div>'"></button>
+          <div class="mid">${days}${mid}</div>
+        </div>`;
+        }
+        return `<div class="pm-band ${today ? 'today' : 'dim'}" style="${bg}">
+          <canvas class="pm-band-fw" aria-hidden="true"></canvas>${now}
+          ${days}
+          <div class="mid">${mid}</div>
+          ${it.img ? `<img class="em-img" src="${esc(it.img)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;em&quot;>${esc(it.emoji)}</div>'">` : `<div class="em">${esc(it.emoji)}</div>`}
         </div>`;
       }).join('');
     })();
@@ -894,7 +924,7 @@
     // ---------- พลุในหัวโปสเตอร์ ----------
     (function () {
       const cv = document.getElementById('pmFw');
-      if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!cv) return;
       const ctx = cv.getContext('2d'), parts = [], cols = ['#ff6f9c', '#ffd166', '#ffffff', '#ffb347', '#7ee2a8'];
       let W, H, run = true, t0 = 0;
       const size = () => { const r = devicePixelRatio > 1 ? 2 : 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
@@ -914,6 +944,52 @@
           ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, 6.283); ctx.fill();
         }
         ctx.globalAlpha = 1; requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    // ---------- กดรูปโปสเตอร์เพื่อดูใหญ่ ----------
+    (function () {
+      const lb = document.createElement('div'); lb.className = 'pm-lb'; lb.hidden = true;
+      lb.innerHTML = '<img alt=""><button type="button" aria-label="ปิด">✕</button>';
+      document.body.appendChild(lb);
+      const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
+      lb.addEventListener('click', close); addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      document.querySelectorAll('.pm-band .poster').forEach(b => b.addEventListener('click', () => {
+        lb.querySelector('img').src = b.dataset.full; lb.hidden = false; document.body.style.overflow = 'hidden';
+      }));
+    })();
+
+    // ---------- พลุในแถบโปรประจำวัน ----------
+    (function () {
+      const list = [...document.querySelectorAll('.pm-band-fw')].map(cv => ({ cv, ctx: cv.getContext('2d'), parts: [], next: Math.random() * 900, on: true, W: 0, H: 0 }));
+      if (!list.length) return;
+      const cols = ['#ffffff', '#fff3b0', '#ffd166', '#ffe0ea'];
+      const size = () => list.forEach(o => { const r = devicePixelRatio > 1 ? 2 : 1; o.W = o.cv.clientWidth; o.H = o.cv.clientHeight; o.cv.width = o.W * r; o.cv.height = o.H * r; o.ctx.setTransform(r, 0, 0, r, 0, 0); });
+      size(); addEventListener('resize', size);
+      const io = new IntersectionObserver(es => es.forEach(e => { const o = list.find(x => x.cv === e.target); if (o) o.on = e.isIntersecting; }));
+      list.forEach(o => io.observe(o.cv));
+      function burst(o) {
+        // ยิงพลุฝั่งขวาและบนของแถบ ไม่ทับตัวหนังสือมาก
+        const x = o.W * (.45 + Math.random() * .5), y = o.H * (.15 + Math.random() * .55), c = cols[Math.floor(Math.random() * cols.length)], n = 26;
+        for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = 1 + Math.random() * 1.6; o.parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c, r: 1.6 + Math.random() * 1.4 }); }
+      }
+      let last = 0;
+      function loop(t) {
+        const dt = Math.min(t - last, 50); last = t;
+        list.forEach(o => {
+          if (!o.on) return;
+          o.next -= dt; if (o.next <= 0) { burst(o); o.next = 900 + Math.random() * 900; }
+          const { ctx, parts } = o; ctx.clearRect(0, 0, o.W, o.H);
+          for (let i = parts.length - 1; i >= 0; i--) {
+            const p = parts[i]; p.x += p.vx; p.y += p.vy; p.vy += .025; p.vx *= .98; p.life -= .016;
+            if (p.life <= 0) { parts.splice(i, 1); continue; }
+            ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.shadowColor = p.c; ctx.shadowBlur = 6;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+          }
+          ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+        });
+        requestAnimationFrame(loop);
       }
       requestAnimationFrame(loop);
     })();
