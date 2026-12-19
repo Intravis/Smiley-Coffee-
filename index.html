@@ -270,6 +270,8 @@
     .price-big.bump { animation: bump .35s ease; }
     @keyframes bump { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
     .price-note { text-align: center; color: #8a7069; font-size: .95rem; margin: -18px 0 26px; }
+    .price-note-link { color: var(--pink); font-weight: 500; white-space: nowrap; }
+    .price-note-link:hover { text-decoration: underline; }
     @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
 
     /* ท็อปปิ้ง */
@@ -524,7 +526,7 @@
       <ul class="menu">
         <li><a href="#home" class="active">หน้าแรก</a></li>
         <li><a href="#recommend">เมนูแนะนำ</a></li>
-        <li><a href="#menu">เมนูทั้งหมด</a></li>
+        <li><a href="menu.html">เมนูทั้งหมด</a></li>
         <li><a href="#about">เกี่ยวกับร้าน</a></li>
         <li><a href="#order">วิธีสั่ง</a></li>
         <li><a href="#contact">ติดต่อเรา</a></li>
@@ -708,7 +710,7 @@
         <button class="cat-tab" data-cat="special">🥤 เมนูปั่นพิเศษ <span>(11)</span></button>
         <button class="cat-tab" data-cat="fruit">🍓 ผลไม้สดปั่น <span>(9)</span></button>
       </div>
-      <p class="price-note">💡 ราคาหน้าร้าน · สั่งผ่านแอปเดลิเวอรี่ราคาจะแตกต่างจากนี้</p>
+      <p class="price-note">💡 ราคาหน้าร้าน · สั่งผ่านแอปเดลิเวอรี่ราคาจะแตกต่างจากนี้ <a href="menu.html" class="price-note-link">ดูเมนูเต็ม + ราคาในแอป LINE MAN →</a></p>
       <div class="menu-list">
         <div class="menu-card" data-cat="coffee">
           <div class="pic" data-emoji="☕"><img src="images/m1.png" alt="เอสเพรสโซ่" loading="lazy" onerror="this.classList.add('missing')"></div>
@@ -1332,7 +1334,7 @@
           <ul class="footer-links">
             <li><a href="#popular"><span class="fl-ico" aria-hidden="true">⭐</span>เมนูยอดนิยม</a></li>
             <li><a href="#recommend"><span class="fl-ico" aria-hidden="true">💖</span>เมนูแนะนำ</a></li>
-            <li><a href="#menu"><span class="fl-ico" aria-hidden="true">🧋</span>เมนูทั้งหมด</a></li>
+            <li><a href="menu.html"><span class="fl-ico" aria-hidden="true">🧋</span>เมนูทั้งหมด</a></li>
             <li><a href="#about"><span class="fl-ico" aria-hidden="true">😊</span>เกี่ยวกับร้าน</a></li>
             <li><a href="#gallery"><span class="fl-ico" aria-hidden="true">📸</span>บรรยากาศร้าน</a></li>
             <li><a href="#order"><span class="fl-ico" aria-hidden="true">🛵</span>วิธีสั่ง</a></li>
