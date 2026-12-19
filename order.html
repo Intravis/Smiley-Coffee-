@@ -605,6 +605,12 @@
     .oc-side { position: sticky; top: 90px; display: grid; gap: 18px; }
     .oc-rows { display: grid; gap: 8px; margin: 10px 0 14px; font-size: .92rem; color: #6d5650; }
     .oc-rows div { display: flex; justify-content: space-between; }
+    .oc-disc { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -4px 0 12px; padding: 8px 12px; border-radius: 12px; background: #e8f8ee; color: #137a3c; font-size: .9rem; font-weight: 500; animation: ocPop .4s both; }
+    .oc-disc[hidden], .oc-hint[hidden] { display: none; }
+    .oc-disc b { font-size: 1.05rem; white-space: nowrap; }
+    .oc-hint { margin: -4px 0 12px; padding: 8px 12px; border-radius: 12px; background: #fff6e0; border: 1px dashed #f0b429; color: #8a5a00; font-size: .84rem; line-height: 1.5; }
+    .oc-was { font-size: .95rem; color: #a08a83; text-decoration: line-through; margin-right: 6px; font-weight: 400; }
+    @keyframes ocPop { from { opacity: 0; transform: scale(.94); } }
     .oc-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--brown); padding-top: 12px; }
     .oc-total span { font-weight: 600; color: var(--brown); }
     .oc-total b { font-size: 2rem; color: var(--pink-dark); line-height: 1; }
@@ -741,7 +747,9 @@
             <div><span>ค่าเครื่องดื่ม</span><span id="ocDrinks">0.-</span></div>
             <div><span>ท็อปปิ้ง</span><span id="ocTops">0.-</span></div>
           </div>
-          <div class="oc-total"><span>ยอดชำระ (ราคาหน้าร้าน)</span><b id="ocTotal">0.-</b></div>
+          <div class="oc-disc" id="ocDisc" hidden><span id="ocDiscName"></span><b id="ocDiscAmt"></b></div>
+          <div class="oc-hint" id="ocHint" hidden></div>
+          <div class="oc-total"><span>ยอดชำระ (ราคาหน้าร้าน)</span><b><span class="oc-was" id="ocWas" hidden></span><span id="ocTotal">0.-</span></b></div>
           <div class="oc-app" id="ocApp"></div>
 
           <div class="oc-field" id="fName"><label for="ocName">ชื่อผู้สั่ง <span class="req">*</span></label>
@@ -880,6 +888,8 @@
   <button class="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
   <script src="menu-data.js?v=3"></script>
   <script src="cart.js?v=2"></script>
+  <script src="promo-data.js?v=9"></script>
+  <script src="promo.js?v=1"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <script>
@@ -926,11 +936,18 @@
       // ยอดรวม
       const n = cart.reduce((s, l) => s + l.qty, 0);
       const drinks = cart.reduce((s, l) => s + l.shop * l.qty, 0);
-      const total = cart.reduce((s, l) => s + C.lineUnit(l, 'shop') * l.qty, 0);
+      const sub = cart.reduce((s, l) => s + C.lineUnit(l, 'shop') * l.qty, 0);
+      const pr = promoOf(cart), total = sub - pr.off;
       $('ocCount').textContent = n ? `(${n} แก้ว)` : '';
       $('ocDrinks').textContent = drinks + '.-';
-      $('ocTops').textContent = (total - drinks) + '.-';
+      $('ocTops').textContent = (sub - drinks) + '.-';
       $('ocTotal').textContent = total + '.-';
+      // ส่วนลดโปร (หักให้อัตโนมัติ เลือกโปรที่คุ้มที่สุด 1 โปร)
+      $('ocDisc').hidden = !pr.off;
+      $('ocWas').hidden = !pr.off;
+      if (pr.off) { $('ocDiscName').textContent = '🎁 ' + pr.best.title; $('ocDiscAmt').textContent = '-' + pr.off + '.-'; $('ocWas').textContent = sub + '.-'; }
+      $('ocHint').hidden = !pr.hints.length;
+      $('ocHint').innerHTML = pr.hints.map(h => '💡 ' + C.esc(h)).join('<br>');
       const appOk = cart.length && cart.every(l => l.app !== null && l.app !== undefined);
       const appTotal = cart.reduce((s, l) => s + (C.lineUnit(l, 'app') || 0) * l.qty, 0);
       const app = $('ocApp');
@@ -938,6 +955,12 @@
       app.innerHTML = appOk
         ? `<span>🛵 ถ้าสั่งผ่าน LINE MAN ประมาณ <b>${appTotal}.-</b>${appTotal > total ? `<br>มารับที่ร้านประหยัดกว่า ${appTotal - total}.- 😊` : ''}</span><a href="${C.SHOP.lineman}" target="_blank" rel="noopener">สั่ง LINE MAN</a>`
         : `<span>🛵 อยากให้ไปส่ง? สั่งเดลิเวอรี่ผ่าน LINE MAN<br><small>บางเมนูในตะกร้าไม่มีในแอป</small></span><a href="${C.SHOP.lineman}" target="_blank" rel="noopener">สั่ง LINE MAN</a>`;
+    }
+
+    // ---------- โปรโมชั่น (promo.js) ----------
+    function promoOf(cart) {
+      const none = { sub: 0, off: 0, best: null, hints: [] };
+      try { return window.SmileyPromo ? window.SmileyPromo.calc(cart) : none; } catch (e) { return none; }
     }
 
     // ---------- ล้างช่องกรอกข้อมูล ----------
@@ -975,7 +998,9 @@
         if (l.note) L.push('   📝 ' + l.note);
         L.push(`   = ${C.lineUnit(l, 'shop') * l.qty}.-`);
       });
-      L.push('────────────', `💰 ยอดรวม ${o.total}.- (${o.n} แก้ว)`, '💳 ชำระ: ' + (o.pay === 'pp' ? 'โอนพร้อมเพย์ (แนบสลิปในแชทนี้)' : 'เงินสดตอนมารับ'));
+      L.push('────────────');
+      if (o.disc) L.push(`รวม ${o.sub}.-`, `🎁 ${o.discName} -${o.disc}.-`);
+      L.push(`💰 ยอดชำระ ${o.total}.- (${o.n} แก้ว)`, '💳 ชำระ: ' + (o.pay === 'pp' ? 'โอนพร้อมเพย์ (แนบสลิปในแชทนี้)' : 'เงินสดตอนมารับ'));
       if (o.memo) L.push('📝 หมายเหตุ: ' + o.memo);
       return L.join('\n');
     }
@@ -1017,8 +1042,10 @@
         time: $('ocTime').value, memo: $('ocMemo').value.trim(),
         pay: document.querySelector('input[name="pay"]:checked').value,
         cart, n: cart.reduce((s, l) => s + l.qty, 0),
-        total: cart.reduce((s, l) => s + C.lineUnit(l, 'shop') * l.qty, 0)
+        sub: cart.reduce((s, l) => s + C.lineUnit(l, 'shop') * l.qty, 0)
       };
+      const pr = promoOf(cart);
+      Object.assign(o, { disc: pr.off, discName: pr.best ? pr.best.title : '', total: o.sub - pr.off });
       lastOrder = o;
       const text = orderText(o);
       $('ocNo').textContent = 'เลขออเดอร์ #' + o.no;
@@ -1049,6 +1076,10 @@
           qty: l.qty, amount: C.lineUnit(l, 'shop') * l.qty, note: l.note
         }))
       };
+      // หักส่วนลดออกจากยอดของรายการ (จากรายการท้ายสุด) ให้ยอดรวมใน Sheet ตรงกับที่ลูกค้าจ่าย
+      let left = o.disc || 0;
+      for (let i = body.lines.length - 1; i >= 0 && left > 0; i--) { const cut = Math.min(left, body.lines[i].amount); body.lines[i].amount -= cut; left -= cut; }
+      if (o.disc) body.memo = `[ส่วนลด ${o.disc}.- ${o.discName}] ` + (o.memo || '');
       fetch(C.SHOP.api, { method: 'POST', mode: 'no-cors', body: JSON.stringify(body) }).catch(() => {});
     }
 
