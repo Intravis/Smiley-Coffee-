@@ -270,6 +270,8 @@
     .price-big.bump { animation: bump .35s ease; }
     @keyframes bump { 0% { transform: scale(1); } 50% { transform: scale(1.18); } 100% { transform: scale(1); } }
     .price-note { text-align: center; color: #8a7069; font-size: .95rem; margin: -18px 0 26px; }
+    .price-note-link { color: var(--pink); font-weight: 500; white-space: nowrap; }
+    .price-note-link:hover { text-decoration: underline; }
     @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
 
     /* ท็อปปิ้ง */
@@ -524,6 +526,27 @@
     .mp-hero .floaty.a { left: 8%; top: 38%; } .mp-hero .floaty.b { right: 10%; top: 30%; animation-delay: -2s; }
     .mp-hero .floaty.c { left: 22%; bottom: 12%; animation-delay: -4s; } .mp-hero .floaty.d { right: 24%; bottom: 10%; animation-delay: -1s; }
     @keyframes mpFloat { 50% { transform: translateY(-14px) rotate(8deg); } }
+    /* ===== แบนเนอร์รูปภาพ (ซูมช้า ๆ + จางเปลี่ยนรูป) =====
+       ใส่รูป images/menu-banner1.jpg ถึง menu-banner4.jpg ขนาด 1920 x 500 px (มีกี่รูปก็ได้ 1-4 รูป)
+       ถ้ายังไม่มีรูป แบนเนอร์จะเป็นสีน้ำตาลแบบเดิม */
+    .mp-hero { isolation: isolate; }
+    .mp-hero.has-img { min-height: 340px; display: flex; align-items: center; justify-content: center; background: var(--brown-dark); }
+    .mp-hero .container { position: relative; z-index: 3; }
+    .mp-bg { position: absolute; inset: 0; z-index: 0; background: center / cover no-repeat; opacity: 0; transition: opacity 1.6s ease; }
+    .mp-bg.on { opacity: 1; animation: mpZoom 7s linear forwards; }
+    @keyframes mpZoom { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+    /* ชั้นกันรูปกลบตัวหนังสือ: เข้มตรงกลาง + เข้มด้านล่าง */
+    .mp-hero.has-img::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(ellipse 60% 75% at 50% 55%, rgba(30,14,9,.78) 0%, rgba(30,14,9,.5) 60%, rgba(30,14,9,.25) 100%),
+                  linear-gradient(180deg, rgba(30,14,9,.15) 0%, rgba(30,14,9,.55) 100%); }
+    .mp-hero.has-img .floaty { display: none; }
+    .mp-hero.has-img h1 { text-shadow: 0 2px 4px rgba(0,0,0,.5), 0 4px 22px rgba(0,0,0,.65); }   /* เงาตัวหนังสือแทนกรอบ */
+    .mp-hero.has-img h1 span { color: #ff6f9c; }
+    .mp-hero.has-img p, .mp-hero.has-img .crumb { opacity: 1; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+    @media (max-width: 640px) {
+      .mp-hero.has-img { min-height: 260px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .mp-bg.on { animation: none; } }
 
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     /* แถบเครื่องมือ (ติดด้านบนตอนเลื่อน) */
@@ -668,9 +691,11 @@
     <section class="mp-hero">
       <span class="floaty a">☕</span><span class="floaty b">🧋</span><span class="floaty c">🍓</span><span class="floaty d">🥤</span>
       <div class="container">
-        <div class="crumb"><a href="index.html">หน้าแรก</a> › เมนูทั้งหมด</div>
-        <h1>เมนู <span>Smiley</span> Coffee</h1>
-        <p>เทียบราคาหน้าร้าน และราคาสั่งผ่านแอป LINE MAN ได้ในที่เดียว</p>
+        <div class="mp-title-box">
+          <div class="crumb"><a href="index.html">หน้าแรก</a> › เมนูทั้งหมด</div>
+          <h1>เมนู <span>Smiley</span> Coffee</h1>
+          <p>เทียบราคาหน้าร้าน และราคาสั่งผ่านแอป LINE MAN ได้ในที่เดียว</p>
+        </div>
       </div>
     </section>
 
@@ -1002,6 +1027,41 @@
     }));
 
     render();
+
+    // ---------- แบนเนอร์: รูป menu-banner1-4.jpg ซูมช้า ๆ แล้วจางเปลี่ยนรูปทุก 6 วินาที ----------
+    (function () {
+      const hero = document.querySelector('.mp-hero');
+      const files = [1, 2, 3, 4].map(n => `images/menu-banner${n}.jpg`);
+      const found = [];
+      let left = files.length;
+      files.forEach((src, i) => {
+        const im = new Image();
+        im.onload = () => { found[i] = src; done(); };
+        im.onerror = done;
+        im.src = src;
+      });
+      function done() {
+        if (--left) return;
+        const list = found.filter(Boolean);
+        if (!list.length) return;                       // ยังไม่มีรูป ใช้พื้นสีน้ำตาลเดิม
+        const layers = list.map(src => {
+          const d = document.createElement('div');
+          d.className = 'mp-bg';
+          d.style.backgroundImage = `url("${src}")`;
+          hero.prepend(d);
+          return d;
+        });
+        hero.classList.add('has-img');
+        let k = 0;
+        layers[0].classList.add('on');
+        if (layers.length > 1) setInterval(() => {
+          layers[k].classList.remove('on');
+          k = (k + 1) % layers.length;
+          void layers[k].offsetWidth;                   // เริ่มซูมใหม่ทุกครั้ง
+          layers[k].classList.add('on');
+        }, 6000);
+      }
+    })();
 
     // ---------- ปุ่มกลับขึ้นด้านบน ----------
     const toTop = document.querySelector('.to-top');
