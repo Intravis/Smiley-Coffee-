@@ -271,11 +271,58 @@
     @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
 
     /* ท็อปปิ้ง */
-    .topping { margin-top: 44px; background: #fff; border-radius: 24px; padding: 26px 30px; box-shadow: 0 8px 24px rgba(59,31,23,.06); text-align: center; }
-    .topping h3 { font-size: 1.4rem; color: var(--brown); margin-bottom: 14px; }
-    .topping-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-    .topping-list span { background: var(--pink-soft); color: var(--brown); padding: 6px 16px; border-radius: 999px; }
-    .topping-list b { color: var(--pink); margin-left: 4px; }
+    .topping { position: relative; margin-top: 44px; background: #fff; border-radius: 24px; padding: 28px 30px 32px; box-shadow: 0 8px 24px rgba(59,31,23,.06); text-align: center; overflow: hidden; }
+    .topping h3 { font-size: 1.4rem; color: var(--brown); margin-bottom: 20px; }
+    .topping h3 .sparkle { display: inline-block; animation: twinkle 1.8s ease-in-out infinite; }
+    @keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(1.3) rotate(20deg); opacity: .7; } }
+    .topping-list { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .topping-item {
+      background: var(--pink-soft); border-radius: 20px; padding: 16px 10px 14px; color: var(--brown);
+      opacity: 0; transform: translateY(30px) scale(.85);
+      transition: opacity .5s ease, transform .5s cubic-bezier(.3,1.5,.5,1), box-shadow .3s;
+    }
+    .topping.show .topping-item { opacity: 1; transform: none; }
+    .topping.show .topping-item:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(233,75,122,.2); }
+    .topping-item .pic {
+      width: 86px; height: 86px; margin: 0 auto 10px; border-radius: 50%; background: #fff;
+      box-shadow: 0 6px 14px rgba(233,75,122,.15); animation: toppingFloat 3s ease-in-out infinite;
+    }
+    .topping-item:nth-child(2) .pic { animation-delay: -.5s; }
+    .topping-item:nth-child(3) .pic { animation-delay: -1s; }
+    .topping-item:nth-child(4) .pic { animation-delay: -1.5s; }
+    .topping-item:nth-child(5) .pic { animation-delay: -2s; }
+    .topping-item:nth-child(6) .pic { animation-delay: -2.5s; }
+    .topping-item .pic::before { font-size: 2.4rem; }
+    .topping-item .pic img { transition: transform .4s ease; }
+    .topping-item:hover .pic img { transform: scale(1.12) rotate(-8deg); }
+    @keyframes toppingFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+    .topping-item .name { display: block; font-weight: 500; }
+    .topping-item b { display: inline-block; margin-top: 4px; color: #fff; background: var(--pink); font-size: .9rem; padding: 1px 12px; border-radius: 999px; }
+    .topping-item { cursor: pointer; }
+    .topping-item:active { transform: scale(.95); }
+    /* แก้วรองรับท็อปปิ้ง (แบบที่ 6: ร่วงลงแก้ว) */
+    .topping-cup-zone { margin-top: 26px; display: flex; flex-direction: column; align-items: center; }
+    .topping-hint { font-size: .95rem; color: #8a7069; margin-bottom: 8px; animation: hintBob 2s ease-in-out infinite; }
+    @keyframes hintBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .topping-cup { position: relative; width: 170px; height: 200px; }
+    .topping-cup .pic { width: 100%; height: 100%; background: none; }
+    .topping-cup .pic::before { font-size: 6.5rem; }
+    .topping-cup .pic img { object-fit: contain; filter: drop-shadow(0 12px 14px rgba(59,31,23,.2)); }
+    .topping-cup.bounce { animation: cupBounce .45s ease; }
+    @keyframes cupBounce { 0% { transform: scale(1); } 35% { transform: scale(1.12, .9); } 65% { transform: scale(.95, 1.06); } 100% { transform: scale(1); } }
+    .topping-added {
+      position: absolute; left: 50%; top: 10px; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+      background: var(--brown); color: #fff; font-size: .9rem; padding: 3px 14px; border-radius: 999px; opacity: 0;
+    }
+    .topping-added.show { animation: addedPop 1.3s ease forwards; }
+    @keyframes addedPop { 0% { opacity: 0; transform: translate(-50%, 10px); } 20%, 70% { opacity: 1; transform: translate(-50%, -18px); } 100% { opacity: 0; transform: translate(-50%, -30px); } }
+    .topping-fly { position: absolute; z-index: 5; pointer-events: none; display: grid; place-items: center; font-size: 2.4rem; }
+    .topping-fly img { width: 100%; height: 100%; object-fit: contain; }
+    @media (prefers-reduced-motion: reduce) {
+      .topping-hint { animation: none; }
+      .topping-item { opacity: 1; transform: none; transition: none; }
+      .topping-item .pic, .topping h3 .sparkle { animation: none; }
+    }
 
     /* ===== จุดเด่นของร้าน ===== */
     .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
@@ -392,6 +439,14 @@
       .v-btn { font-size: .8rem; }
       .price-big { font-size: 1.25rem; }
       .highlights { grid-template-columns: 1fr; }
+      .topping { padding: 22px 16px 24px; }
+      .topping-list { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .topping-item { padding: 12px 6px; }
+      .topping-item .pic { width: 64px; height: 64px; }
+      .topping-item .pic::before { font-size: 1.8rem; }
+      .topping-item b { font-size: .78rem; padding: 1px 8px; }
+      .topping-cup { width: 130px; height: 155px; }
+      .topping-cup .pic::before { font-size: 5rem; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
       .order-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
       .order-card { padding: 20px 12px; }
@@ -1050,15 +1105,43 @@
       </div>
 
       <!-- ท็อปปิ้ง -->
+      <!-- รูปท็อปปิ้ง: images/topping/ชื่อไฟล์.png ขนาด 300 x 300 px (ถ้ายังไม่มีรูป จะแสดงอีโมจิแทน) -->
       <div class="topping">
-        <h3>✨ เพิ่มท็อปปิ้ง</h3>
+        <h3><span class="sparkle">✨</span> เพิ่มท็อปปิ้ง</h3>
         <div class="topping-list">
-          <span>มะนาว<b>+5.-</b></span>
-          <span>โอริโอ้<b>+5.-</b></span>
-          <span>ไข่มุก<b>+5.-</b></span>
-          <span>เยลลี่<b>+5.- / +10.-</b></span>
-          <span>โยเกิร์ต<b>+10.-</b></span>
-          <span>วิปครีม<b>+10.- / +20.-</b></span>
+          <div class="topping-item">
+            <div class="pic" data-emoji="🍋"><img src="images/topping/lemon.png" alt="มะนาว" loading="lazy" onerror="this.remove()"></div>
+            <span class="name">มะนาว</span><b>+5.-</b>
+          </div>
+          <div class="topping-item">
+            <div class="pic" data-emoji="🍪"><img src="images/topping/oreo.png" alt="โอริโอ้" loading="lazy" onerror="this.remove()"></div>
+            <span class="name">โอริโอ้</span><b>+5.-</b>
+          </div>
+          <div class="topping-item">
+            <div class="pic" data-emoji="🧋"><img src="images/topping/pearl.png" alt="ไข่มุก" loading="lazy" onerror="this.remove()"></div>
+            <span class="name">ไข่มุก</span><b>+5.-</b>
+          </div>
+          <div class="topping-item">
+            <div class="pic" data-emoji="🍮"><img src="images/topping/jelly.png" alt="เยลลี่" loading="lazy" onerror="this.remove()"></div>
+            <span class="name">เยลลี่</span><b>+5.- / +10.-</b>
+          </div>
+          <div class="topping-item">
+            <div class="pic" data-emoji="🥛"><img src="images/topping/yogurt.png" alt="โยเกิร์ต" loading="lazy" onerror="this.remove()"></div>
+            <span class="name">โยเกิร์ต</span><b>+10.-</b>
+          </div>
+          <div class="topping-item">
+            <div class="pic" data-emoji="🍦"><img src="images/topping/whipcream.png" alt="วิปครีม" loading="lazy" onerror="this.remove()"></div>
+            <span class="name">วิปครีม</span><b>+10.- / +20.-</b>
+          </div>
+        </div>
+
+        <!-- แก้วรองรับท็อปปิ้ง: ใส่รูปแก้วที่ images/topping/cup.png ขนาด 400 x 500 px (ถ้ายังไม่มีรูป จะแสดงอีโมจิแทน) -->
+        <div class="topping-cup-zone">
+          <p class="topping-hint">👆 แตะท็อปปิ้งเพื่อเติมลงแก้ว</p>
+          <div class="topping-cup">
+            <span class="topping-added"></span>
+            <div class="pic" data-emoji="🥤"><img src="images/topping/cup.png" alt="แก้วเครื่องดื่ม Smiley Coffee" loading="lazy" onerror="this.remove()"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1364,6 +1447,53 @@
       }
     });
     showCat('coffee');
+
+    // ===== ท็อปปิ้ง: เด้งเข้ามาทีละอันเมื่อเลื่อนมาถึง =====
+    const toppingBox = document.querySelector('.topping');
+    toppingBox.querySelectorAll('.topping-item').forEach((el, i) => el.style.transitionDelay = (i * 0.08) + 's');
+    new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          toppingBox.classList.add('show'); obs.disconnect();
+          setTimeout(() => toppingBox.querySelectorAll('.topping-item').forEach(el => el.style.transitionDelay = '0s'), 1200);
+        }
+      });
+    }, { threshold: 0.3 }).observe(toppingBox);
+
+    // ===== ท็อปปิ้ง: แตะการ์ดแล้วรูปท็อปปิ้งลอยไปร่วงลงแก้ว =====
+    const toppingCup = toppingBox.querySelector('.topping-cup');
+    const toppingAdded = toppingCup.querySelector('.topping-added');
+    toppingBox.querySelectorAll('.topping-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const src = item.querySelector('.pic');
+        const box = toppingBox.getBoundingClientRect();
+        const from = src.getBoundingClientRect();
+        const cup = toppingCup.getBoundingClientRect();
+
+        // สร้างตัวท็อปปิ้งที่จะลอยไป (ใช้รูปถ้ามี ถ้าไม่มีใช้อีโมจิ)
+        const fly = document.createElement('div');
+        fly.className = 'topping-fly';
+        const img = src.querySelector('img');
+        if (img) { fly.appendChild(img.cloneNode()); } else { fly.textContent = src.dataset.emoji; }
+        fly.style.cssText = `left:${from.left - box.left}px; top:${from.top - box.top}px; width:${from.width}px; height:${from.height}px;`;
+        toppingBox.appendChild(fly);
+
+        // เส้นทาง: ลอยขึ้นนิดหนึ่ง แล้วโค้งร่วงลงปากแก้ว พร้อมเล็กลง
+        const dx = (cup.left + cup.width / 2) - (from.left + from.width / 2);
+        const dy = (cup.top + cup.height * 0.3) - (from.top + from.height / 2);
+        fly.animate([
+          { transform: 'translate(0, 0) scale(1) rotate(0)' },
+          { transform: `translate(${dx * 0.45}px, ${Math.min(dy * 0.2, -40)}px) scale(.9) rotate(-20deg)`, offset: 0.4 },
+          { transform: `translate(${dx}px, ${dy}px) scale(.35) rotate(15deg)`, opacity: 0.3 }
+        ], { duration: 900, easing: 'cubic-bezier(.5,0,.6,1)' }).onfinish = () => {
+          fly.remove();
+          // แก้วเด้งรับ + ป้ายบอกท็อปปิ้งที่เติม
+          toppingCup.classList.remove('bounce'); void toppingCup.offsetWidth; toppingCup.classList.add('bounce');
+          toppingAdded.textContent = '+ ' + item.querySelector('.name').textContent + ' ' + item.querySelector('b').textContent;
+          toppingAdded.classList.remove('show'); void toppingAdded.offsetWidth; toppingAdded.classList.add('show');
+        };
+      });
+    });
 
     // ===== แกลเลอรี: กดรูปเพื่อดูภาพใหญ่ =====
     const lightbox = document.querySelector('.lightbox');
