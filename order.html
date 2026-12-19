@@ -515,9 +515,48 @@
        หน้าสรุปออเดอร์ (order.html)
        ====================================================== */
     [hidden] { display: none !important; }
-    .oc-hero { padding: 110px 0 34px; text-align: center; color: #fff; background: linear-gradient(135deg, var(--brown) 0%, var(--brown-dark) 100%); }
-    .oc-hero h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
-    .oc-hero h1 span { color: var(--pink); }
+    .oc-hero { position: relative; overflow: hidden; isolation: isolate; min-height: 340px; padding: 100px 0 34px; color: #fff; text-align: center;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 75% 60%, rgba(233,75,122,.22), transparent 45%), linear-gradient(135deg, var(--brown) 0%, var(--brown-dark) 100%); }
+    .oc-hero .container { position: relative; z-index: 4; }
+    .oc-hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); text-shadow: 0 2px 4px rgba(0,0,0,.5), 0 4px 22px rgba(0,0,0,.6); }
+    .oc-hero h1 span { color: #ff6f9c; }
+    .oc-hero p { opacity: .92; margin-top: 4px; text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+
+    /* ===== แบนเนอร์รูป: ม่านเฉียงปาดเปิดรูป + รูปเลื่อนช้า ๆ =====
+       ใส่รูปที่ images/bo1.jpg, bo2.jpg, bo3.jpg ขนาด 1920 x 500 px
+       (มีกี่รูปก็ได้ 1-3 รูป · ถ้ายังไม่มีรูป จะเป็นพื้นสีน้ำตาลแบบเดิม) */
+    .ob-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; clip-path: polygon(0 0, 0 0, -20% 100%, 0 100%); }
+    .ob-bg i { position: absolute; inset: 0 -6%; background: center / cover no-repeat; animation: obPan 14s ease-in-out infinite alternate; }
+    @keyframes obPan { from { transform: translateX(-3%) scale(1.04); } to { transform: translateX(3%) scale(1.04); } }
+    .ob-bg.base { clip-path: none; }
+    .ob-bg.in { animation: obWipe 1.6s cubic-bezier(.7,0,.25,1) forwards; z-index: 1; }
+    @keyframes obWipe { from { clip-path: polygon(0 0, 0 0, -20% 100%, 0 100%); } to { clip-path: polygon(0 0, 125% 0, 105% 100%, 0 100%); } }
+    /* เส้นแสงชมพูนำหน้าม่าน */
+    .ob-edge { position: absolute; top: -10%; bottom: -10%; left: 0; width: 6px; z-index: 2; pointer-events: none; opacity: 0;
+      background: linear-gradient(#fff, #ff8fb1, #fff); box-shadow: 0 0 18px 6px rgba(255,111,156,.7); transform: skewX(-11deg); }
+    .ob-edge.go { animation: obEdge 1.6s cubic-bezier(.7,0,.25,1) forwards; }
+    @keyframes obEdge { 0% { left: -5%; opacity: 1; } 90% { opacity: 1; } 100% { left: 112%; opacity: 0; } }
+    /* ชั้นกันรูปกลบตัวหนังสือ */
+    .oc-hero.has-img::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background: radial-gradient(ellipse 60% 80% at 50% 55%, rgba(30,14,9,.72) 0%, rgba(30,14,9,.42) 60%, rgba(30,14,9,.2) 100%),
+                  linear-gradient(180deg, rgba(30,14,9,.15), rgba(30,14,9,.5)); }
+    /* ควันกาแฟลอยกรุ่นจากด้านล่าง */
+    .oc-steam { position: absolute; bottom: 0; width: 120px; height: 200px; z-index: 3; pointer-events: none; transform: translateX(-50%); }
+    .oc-steam.s1 { left: 16%; } .oc-steam.s2 { left: 50%; } .oc-steam.s3 { left: 84%; }
+    .oc-steam i { position: absolute; bottom: -10px; left: 50%; width: 60px; height: 64px; margin-left: -30px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,.7) 0%, rgba(255,255,255,.28) 40%, rgba(255,255,255,0) 70%);
+      filter: blur(8px); opacity: 0; animation: ocSteam 4.5s ease-in infinite; }
+    .oc-steam i:nth-child(2) { animation-delay: 1.5s; --sx: 22px; }
+    .oc-steam i:nth-child(3) { animation-delay: 3s; --sx: -18px; }
+    .oc-steam.s2 i { animation-duration: 5.2s; }
+    .oc-steam.s3 i { animation-delay: .8s; }
+    @keyframes ocSteam {
+      0%   { opacity: 0; transform: translate(0, 0) scale(.6, .7); }
+      20%  { opacity: .85; }
+      55%  { transform: translate(var(--sx, 10px), -90px) scale(1.4, 1.6) rotate(10deg); }
+      100% { opacity: 0; transform: translate(calc(var(--sx, 10px) * -1), -180px) scale(2.2, 2.2) rotate(-12deg); }
+    }
     .oc-steps { display: flex; justify-content: center; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
     .oc-steps li { list-style: none; display: flex; align-items: center; gap: 8px; font-size: .88rem; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.7); }
     .oc-steps li b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.15); font-size: .8rem; }
@@ -526,6 +565,7 @@
     .oc-steps li.done b { background: #2ecc71; }
 
     .oc-wrap { display: grid; grid-template-columns: 1fr 400px; gap: 28px; padding: 34px 0 70px; align-items: start; }
+    .oc-wrap.empty { grid-template-columns: minmax(0, 640px); justify-content: center; }
     .oc-card { background: #fff; border-radius: 22px; box-shadow: 0 8px 24px rgba(59,31,23,.07); padding: 22px; }
     .oc-card h2 { font-size: 1.2rem; color: var(--brown); display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
     .oc-card h2 small { font-size: .85rem; font-weight: 400; color: #a08a83; }
@@ -621,7 +661,13 @@
       .oc-side { position: static; }
     }
     @media (max-width: 640px) {
-      .oc-hero { padding: 96px 0 26px; }
+      .oc-hero { min-height: 260px; }
+      .oc-steam { width: 80px; height: 140px; }
+      .oc-steam i { width: 40px; height: 44px; margin-left: -20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ob-bg i, .oc-steam i { animation: none; } }
+    @media (max-width: 640px) {
+      .oc-hero { padding: 84px 0 22px; }
       .oc-steps li { font-size: .78rem; padding: 5px 10px; }
       .oc-card { padding: 16px; border-radius: 18px; }
       .oc-line { grid-template-columns: 60px 1fr; }
@@ -630,7 +676,7 @@
       .oc-price b { display: inline; }
     }
   </style>
-  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="cart.css?v=2">
 </head>
 <body data-page="order">
 
@@ -648,6 +694,7 @@
         <li><a href="index.html#home">หน้าแรก</a></li>
         <li><a href="index.html#recommend">เมนูแนะนำ</a></li>
         <li><a href="menu.html">เมนูทั้งหมด</a></li>
+        <li><a href="promotion.html">โปรโมชั่น</a></li>
         <li><a href="index.html#about">เกี่ยวกับร้าน</a></li>
         <li><a href="index.html#order">วิธีสั่ง</a></li>
         <li><a href="index.html#contact">ติดต่อเรา</a></li>
@@ -657,9 +704,14 @@
   </header>
 
   <main id="main-content">
-    <section class="oc-hero">
+    <section class="oc-hero" id="ocHero">
+      <div class="ob-edge" id="obEdge" aria-hidden="true"></div>
+      <div class="oc-steam s1" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="oc-steam s2" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="oc-steam s3" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="container">
         <h1>🛒 สรุป<span>ออเดอร์</span></h1>
+        <p>ตรวจสอบรายการ กรอกชื่อ แล้วส่งออเดอร์ทาง LINE ได้เลย</p>
         <ol class="oc-steps" id="ocSteps">
           <li class="done"><b>1</b> เลือกเมนู</li>
           <li class="on"><b>2</b> ตรวจสอบ &amp; กรอกข้อมูล</li>
@@ -777,6 +829,7 @@
             <li><a href="index.html#popular"><span class="fl-ico" aria-hidden="true">⭐</span>เมนูยอดนิยม</a></li>
             <li><a href="index.html#recommend"><span class="fl-ico" aria-hidden="true">💖</span>เมนูแนะนำ</a></li>
             <li><a href="menu.html"><span class="fl-ico" aria-hidden="true">🧋</span>เมนูทั้งหมด</a></li>
+            <li><a href="promotion.html"><span class="fl-ico" aria-hidden="true">🎁</span>โปรโมชั่น</a></li>
             <li><a href="index.html#about"><span class="fl-ico" aria-hidden="true">😊</span>เกี่ยวกับร้าน</a></li>
             <li><a href="index.html#gallery"><span class="fl-ico" aria-hidden="true">📸</span>บรรยากาศร้าน</a></li>
             <li><a href="index.html#order"><span class="fl-ico" aria-hidden="true">🛵</span>วิธีสั่ง</a></li>
@@ -825,8 +878,8 @@
 
   <a href="https://line.me/ti/p/~SmileyCoffee" target="_blank" rel="noopener" class="float-line" aria-label="แชท LINE">LINE</a>
   <button class="to-top" aria-label="กลับขึ้นด้านบน">↑</button>
-  <script src="menu-data.js"></script>
-  <script src="cart.js"></script>
+  <script src="menu-data.js?v=3"></script>
+  <script src="cart.js?v=2"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <script>
@@ -843,6 +896,9 @@
       $('ocMore').hidden = cart.length === 0;
       $('ocClear').hidden = cart.length === 0;
       $('ocSubmit').disabled = cart.length === 0;
+      if (!cart.length) clearForm();
+      document.querySelector('.oc-wrap').classList.toggle('empty', !cart.length);   // ตะกร้าว่าง: กล่องเดียวกลางจอ
+      $('ocForm').hidden = !cart.length || $('ocDone').classList.contains('show');
       cart.forEach((l, i) => {
         const tops = C.topsOf(l.tops);
         const unit = C.lineUnit(l, 'shop');
@@ -882,6 +938,14 @@
       app.innerHTML = appOk
         ? `<span>🛵 ถ้าสั่งผ่าน LINE MAN ประมาณ <b>${appTotal}.-</b>${appTotal > total ? `<br>มารับที่ร้านประหยัดกว่า ${appTotal - total}.- 😊` : ''}</span><a href="${C.SHOP.lineman}" target="_blank" rel="noopener">สั่ง LINE MAN</a>`
         : `<span>🛵 อยากให้ไปส่ง? สั่งเดลิเวอรี่ผ่าน LINE MAN<br><small>บางเมนูในตะกร้าไม่มีในแอป</small></span><a href="${C.SHOP.lineman}" target="_blank" rel="noopener">สั่ง LINE MAN</a>`;
+    }
+
+    // ---------- ล้างช่องกรอกข้อมูล ----------
+    function clearForm() {
+      ['ocName', 'ocTel', 'ocMemo'].forEach(id => $(id).value = '');
+      $('fName').classList.remove('err'); $('fTel').classList.remove('err');
+      document.querySelector('input[name="pay"][value="pp"]').checked = true;
+      $('ocTime').selectedIndex = 0;
     }
 
     // ---------- เวลามารับ ----------
@@ -955,7 +1019,6 @@
         cart, n: cart.reduce((s, l) => s + l.qty, 0),
         total: cart.reduce((s, l) => s + C.lineUnit(l, 'shop') * l.qty, 0)
       };
-      try { localStorage.setItem('smiley-customer', JSON.stringify({ name: o.name, tel: o.tel })); } catch (e) {}
       lastOrder = o;
       const text = orderText(o);
       $('ocNo').textContent = 'เลขออเดอร์ #' + o.no;
@@ -972,7 +1035,22 @@
       document.querySelectorAll('#ocSteps li').forEach((li, i) => { li.className = i < 2 ? 'done' : 'on'; });
       $('ocDone').scrollIntoView({ behavior: 'smooth', block: 'start' });
       copy(text, false);
+      sendToSheet(o);
     };
+
+    // ---------- ส่งออเดอร์เข้า Google Sheets ของร้าน (ถ้าตั้งค่า SHOP.api ไว้) ----------
+    function sendToSheet(o) {
+      if (!C.SHOP.api) return;
+      const body = {
+        action: 'order', no: o.no, name: o.name, tel: o.tel, time: o.time, memo: o.memo,
+        pay: o.pay === 'pp' ? 'พร้อมเพย์' : 'เงินสด',
+        lines: o.cart.map(l => ({
+          name: l.name, v: C.VNAME[l.v], sweet: C.SWEET[l.sweet], tops: C.topsOf(l.tops).map(t => t.name).join(', '),
+          qty: l.qty, amount: C.lineUnit(l, 'shop') * l.qty, note: l.note
+        }))
+      };
+      fetch(C.SHOP.api, { method: 'POST', mode: 'no-cors', body: JSON.stringify(body) }).catch(() => {});
+    }
 
     function copy(text, say = true) {
       const ok = () => { $('ocCopied').textContent = '✓ คัดลอกข้อความออเดอร์แล้ว นำไปวางในแชท LINE ได้เลย'; };
@@ -985,14 +1063,36 @@
       $('ocDone').classList.remove('show'); $('ocForm').hidden = false; $('ocCopied').textContent = '';
       document.querySelectorAll('#ocSteps li').forEach((li, i) => { li.className = i < 1 ? 'done' : i === 1 ? 'on' : ''; });
     };
-    $('ocNew').onclick = () => { if (confirm('ล้างตะกร้าและเริ่มออเดอร์ใหม่?')) { C.save([]); location.href = 'menu.html'; } };
+    $('ocNew').onclick = () => { if (confirm('ล้างตะกร้าและเริ่มออเดอร์ใหม่?')) { clearForm(); C.save([]); location.href = 'menu.html'; } };
     $('ocClear').onclick = () => { if (confirm('ล้างรายการทั้งหมดในตะกร้า?')) C.save([]); };
 
-    // จำชื่อ-เบอร์ของลูกค้าไว้ครั้งหน้า
-    try { const me = JSON.parse(localStorage.getItem('smiley-customer')); if (me) { $('ocName').value = me.name || ''; $('ocTel').value = me.tel || ''; } } catch (e) {}
+    // ล้างข้อมูลลูกค้าเก่าที่เคยจำไว้ (เวอร์ชันก่อน)
+    try { localStorage.removeItem('smiley-customer'); } catch (e) {}
 
     document.addEventListener('cart:change', render);
-    render(); fillTimes();
+    fillTimes(); render();
+
+    // ---------- แบนเนอร์: รูป bo1-3.jpg ม่านเฉียงปาดเปิดรูปทุก 6 วินาที ----------
+    (function () {
+      const hero = $('ocHero'), files = [1, 2, 3].map(n => `images/bo${n}.jpg`), ok = [];
+      let left = files.length;
+      files.forEach((src, i) => { const im = new Image(); im.onload = () => { ok[i] = src; done(); }; im.onerror = done; im.src = src; });
+      function done() {
+        if (--left) return;
+        const list = ok.filter(Boolean);
+        if (!list.length) return;
+        hero.classList.add('has-img');
+        const layers = list.map(src => { const d = document.createElement('div'); d.className = 'ob-bg'; d.innerHTML = `<i style="background-image:url('${src}')"></i>`; hero.prepend(d); return d; });
+        let k = 0; layers[0].className = 'ob-bg base';
+        if (layers.length < 2) return;
+        setInterval(() => {
+          const cur = layers[k]; k = (k + 1) % layers.length; const nx = layers[k];
+          nx.className = 'ob-bg'; void nx.offsetWidth; nx.className = 'ob-bg in';
+          const e = $('obEdge'); e.classList.remove('go'); void e.offsetWidth; e.classList.add('go');
+          setTimeout(() => { cur.className = 'ob-bg'; nx.className = 'ob-bg base'; }, 1650);
+        }, 6000);
+      }
+    })();
 
     // ---------- ปุ่มกลับขึ้นด้านบน + Footer ----------
     const toTop = document.querySelector('.to-top');
