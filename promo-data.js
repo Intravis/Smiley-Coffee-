@@ -34,7 +34,7 @@ var PROMOS = [
     end: '2027-01-05',
     emoji: '🎆',
     color: '#d4a017',
-    img: '',                       // ใส่รูปได้ เช่น 'images/promo1.jpg' (ขนาด 800 x 600 px)
+    img: 'images/ps1.jpg',         // รูปโปร สี่เหลี่ยมจัตุรัส 800 x 800 px · ยังไม่มีรูป = แสดงอีโมจิ
     tag: 'ปีใหม่'
   },
   {
@@ -45,7 +45,7 @@ var PROMOS = [
     end: '2027-01-31',
     emoji: '🎁',
     color: '#e94b7a',
-    img: '',
+    img: 'images/ps2.jpg',
     tag: 'คุ้มสุด'
   },
   {
@@ -56,7 +56,7 @@ var PROMOS = [
     end: '2027-12-31',
     emoji: '🛵',
     color: '#00b14f',
-    img: '',
+    img: 'images/ps3.jpg',
     tag: ''
   }
 ];
