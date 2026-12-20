@@ -11,7 +11,7 @@ var SHOP = {
   promptpay: '0863376712',                              // เลขพร้อมเพย์ (เบอร์มือถือ หรือเลขบัตรประชาชน 13 หลัก)
   phone: '086-337-6712',
   open: '07:00', close: '17:30',
-  api: ''                                              // ลิงก์ระบบหลังบ้าน (Google Apps Script) ใส่ตอนตั้งค่า Dashboard
+  api: 'https://script.google.com/macros/s/AKfycbwhbifGIoCmsNOkgsapApLcn0bYq08cvPlRdHW9XnN-A1eKTUY9rVFUNo7xo3tjDOkWPQ/exec'                                              // ลิงก์ระบบหลังบ้าน (Google Apps Script) ใส่ตอนตั้งค่า Dashboard
 };
 
 // ระดับความหวาน (เหมือนใน LINE MAN)
