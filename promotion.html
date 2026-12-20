@@ -76,6 +76,10 @@
     .nav-admin-sub a:hover { background: #fde4ec; }
     @media (hover: hover) and (min-width: 901px) { .nav-admin:hover .nav-admin-sub { opacity: 1; visibility: visible; transform: none; } }
     .nav-admin-sub .hd { display: none; }
+    /* ไฮไลต์ได้ทีละปุ่ม: เปิดเมนูผู้ดูแลระบบอยู่ → ปุ่มอื่นเลิกไฮไลต์ · ปิดแล้วไฮไลต์กลับมาตามส่วนที่กำลังดู */
+    .menu:has(.nav-admin.open) > li > a.active { color: #f3e6e0; border-bottom-color: transparent; }
+    @media (hover: hover) and (min-width: 901px) { .menu:has(.nav-admin:hover) > li > a.active { color: #f3e6e0; border-bottom-color: transparent; } }
+    .menu a:focus:not(:focus-visible), .nav-admin-btn:focus:not(:focus-visible) { outline: none; }
     /* จอกลาง: ปุ่มเหลือแค่ไอคอน 🔐 กันเมนูล้น (ชื่อเต็มอยู่หัวดรอปดาวน์) */
     @media (max-width: 1240px) and (min-width: 901px) {
       .nav-admin-btn .txt { display: none; }
@@ -884,7 +888,7 @@
   <script src="promo-data.js?v=9"></script>
   <script src="menu-data.js?v=4"></script>
   <script src="cart.js?v=2"></script>
-  <script src="promo.js?v=2"></script>
+  <script src="promo.js?v=4"></script>
 
   <script>
     const LM = 'https://www.wongnai.com/delivery/businesses/2894984Nn/order';
