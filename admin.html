@@ -19,7 +19,43 @@
     button { cursor: pointer; }
     a { color: inherit; text-decoration: none; }
 
+    /* กล่องยืนยันออกจากระบบ */
+    .cf { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(30,14,10,.55); backdrop-filter: blur(3px); animation: cfIn .2s both; }
+    .cf[hidden] { display: none; }
+    @keyframes cfIn { from { opacity: 0; } }
+    .cf-box { width: min(360px, 100%); background: #fff; border-radius: 22px; padding: 26px 22px 20px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.35); animation: cfPop .3s cubic-bezier(.2,1.3,.4,1) both; }
+    @keyframes cfPop { from { transform: scale(.85); opacity: 0; } }
+    .cf-ico { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; background: #fde4ec; display: grid; place-items: center; font-size: 1.9rem; }
+    .cf-box h3 { margin: 0 0 6px; color: #3b1f17; font-size: 1.2rem; }
+    .cf-box p { margin: 0; color: #8a7069; font-size: .9rem; }
+    .cf-warn { margin-top: 10px !important; background: #fff4e0; color: #9a6200 !important; border-radius: 10px; padding: 6px 10px; }
+    .cf-act { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .cf-act button { font: inherit; font-weight: 600; font-size: 1rem; padding: 11px; border-radius: 999px; cursor: pointer; border: 2px solid transparent; }
+    .cf-no { background: #fff; color: #3b1f17; border-color: #f1d6cc !important; }
+    .cf-yes { background: #e94b7a; color: #fff; }
+    .cf-yes:hover { background: #d63a69; }
+    .back-home { display: inline-block; margin-top: 16px; color: #8a7069; font-size: .9rem; text-decoration: none; }
+    .back-home:hover { color: var(--pink); text-decoration: underline; }
+    .top a.home { background: rgba(255,255,255,.12); color: #fff; padding: 6px 14px; border-radius: 999px; font-size: .9rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+    .top a.home:hover { background: rgba(255,255,255,.22); }
     .login { position: fixed; inset: 0; display: grid; place-items: center; background: linear-gradient(135deg, var(--brown), var(--brown-dark)); z-index: 50; padding: 20px; }
+    /* ===== รูปพื้นหลังหน้าเข้าสู่ระบบ: images/back.png + เอฟเฟกต์เคลื่อนไหว ===== */
+    .login { overflow: hidden; }
+    .login::before { content: ""; position: absolute; inset: -4%; background: url("images/back.png") center / cover no-repeat; animation: lgZoom 24s ease-in-out infinite alternate; }
+    .login::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 45% 60% at center, rgba(40,18,12,.55), rgba(40,18,12,.25) 70%), linear-gradient(180deg, rgba(40,18,12,.35), rgba(40,18,12,.15) 40%, rgba(40,18,12,.45)); }
+    @keyframes lgZoom { 0% { transform: scale(1) translate(0, 0); } 50% { transform: scale(1.08) translate(-1.5%, -1%); } 100% { transform: scale(1.04) translate(1.5%, .8%); } }
+    .login form { position: relative; z-index: 2; animation: lgIn .8s cubic-bezier(.2,1.2,.4,1) both, lgFloat 6s ease-in-out .8s infinite; box-shadow: 0 30px 70px rgba(0,0,0,.35); }
+    @keyframes lgIn { from { opacity: 0; transform: translateY(40px) scale(.92); } }
+    @keyframes lgFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .login form > img { animation: lgBob 3s ease-in-out infinite; }
+    @keyframes lgBob { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) scale(1.05); } }
+    .login form button[type="submit"] { position: relative; overflow: hidden; }
+    .login form button[type="submit"]::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(105deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); animation: lgShine 3.5s ease-in-out 1.2s infinite; }
+    @keyframes lgShine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
+    /* ฟองแสงลอยขึ้น */
+    .lg-fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+    .lg-fx i { position: absolute; bottom: -40px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.9), rgba(255,182,200,.45) 45%, transparent 70%); opacity: 0; animation: lgUp linear infinite; }
+    @keyframes lgUp { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 12% { opacity: .85; } 85% { opacity: .6; } 100% { transform: translate(var(--dx), -110vh) scale(1.1); opacity: 0; } }
     .login form { background: #fff; border-radius: 24px; padding: 30px 26px; width: min(360px, 100%); text-align: center; }
     .login img { width: 70px; height: 70px; border-radius: 50%; background: var(--pink-soft); }
     .login h1 { font-size: 1.3rem; color: var(--brown); margin: 8px 0 2px; }
@@ -105,7 +141,21 @@
   </style>
 </head>
 <body>
+  <!-- ===== ยืนยันออกจากระบบ ===== -->
+  <div class="cf" id="cf" hidden role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+    <div class="cf-box">
+      <div class="cf-ico" aria-hidden="true">🚪</div>
+      <h3 id="cfTitle">ต้องการออกจากระบบใช่หรือไม่?</h3>
+      <p>ถ้าออก ต้องใส่รหัสใหม่เมื่อกลับเข้ามา</p>
+      <p class="cf-warn" id="cfWarn" hidden></p>
+      <div class="cf-act">
+        <button type="button" class="cf-no" id="cfNo">ไม่ใช่</button>
+        <button type="button" class="cf-yes" id="cfYes">ใช่</button>
+      </div>
+    </div>
+  </div>
   <div class="login" id="login">
+    <div class="lg-fx" id="lgFx" aria-hidden="true"></div>
     <form id="loginForm">
       <img src="images/logo.png" alt="">
       <h1>Dashboard หลังบ้าน</h1>
@@ -113,6 +163,7 @@
       <input type="password" id="pw" placeholder="รหัสผ่านหลังบ้าน" autocomplete="current-password" required>
       <button type="submit">เข้าสู่ระบบ</button>
       <div class="err" id="loginErr"></div>
+      <a href="index.html" class="back-home">← กลับหน้าแรก</a>
     </form>
   </div>
 
@@ -122,8 +173,8 @@
       <div class="acts">
         <a href="pos.html" class="pos">🏪 ขายหน้าร้าน</a>
         <button type="button" id="csv">⬇ ดาวน์โหลด CSV</button>
-        <a href="index.html" target="_blank">🌐 ดูหน้าเว็บ</a>
-        <button type="button" id="logout">ออกจากระบบ</button>
+        <a href="index.html" class="home" data-logout title="ออกจากระบบแล้วกลับหน้าแรก">🏠 กลับหน้าแรก</a>
+        <button type="button" id="logout" data-logout>ออกจากระบบ</button>
       </div>
     </div></header>
     <div class="loading" id="loading" hidden>กำลังโหลดข้อมูล...</div>
@@ -204,7 +255,6 @@
         key = $('pw').value; sessionStorage.setItem('smiley-admin', key); start();
       } catch (err) { $('loginErr').textContent = 'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'; }
     };
-    $('logout').onclick = () => { sessionStorage.removeItem('smiley-admin'); location.reload(); };
 
     // ---------- ช่วงวันที่ ----------
     function setRange(r) {
@@ -339,6 +389,34 @@
       setInterval(() => load(true), 60000);
     }
     if (key && API) start();
+
+    // ---------- ยืนยันออกจากระบบ: ใช่ = ออกแล้วกลับหน้าแรก · ไม่ใช่ = อยู่หน้าเดิม ----------
+    (function () {
+      const cf = document.getElementById('cf');
+      const open = e => {
+        if (e) e.preventDefault();
+        let n = 0; try { n = JSON.parse(localStorage.getItem('smiley-pos-queue') || '[]').length; } catch (x) {}
+        const w = document.getElementById('cfWarn');
+        w.hidden = !n; w.textContent = n ? `⚠️ ยังมี ${n} บิลรอส่งเข้าระบบ (จะส่งให้เองเมื่อกลับเข้ามาใหม่)` : '';
+        cf.hidden = false; document.getElementById('cfNo').focus();
+      };
+      const close = () => { cf.hidden = true; };
+      document.getElementById('cfNo').onclick = close;
+      document.getElementById('cfYes').onclick = () => { sessionStorage.removeItem('smiley-admin'); location.href = 'index.html'; };
+      cf.addEventListener('click', e => { if (e.target === cf) close(); });
+      addEventListener('keydown', e => { if (e.key === 'Escape' && !cf.hidden) close(); });
+      document.querySelectorAll('[data-logout]').forEach(b => b.addEventListener('click', open));
+    })();
+
+    // ---------- ฟองแสงลอยในหน้าเข้าสู่ระบบ ----------
+    (function () {
+      const fx = document.getElementById('lgFx'); if (!fx) return;
+      for (let k = 0; k < 18; k++) {
+        const b = document.createElement('i'), sz = 8 + Math.random() * 26;
+        b.style.cssText = `left:${Math.random() * 100}%;width:${sz}px;height:${sz}px;--dx:${(Math.random() * 120 - 60).toFixed(0)}px;animation-duration:${(9 + Math.random() * 10).toFixed(1)}s;animation-delay:${(-Math.random() * 18).toFixed(1)}s`;
+        fx.appendChild(b);
+      }
+    })();
   </script>
 </body>
 </html>
