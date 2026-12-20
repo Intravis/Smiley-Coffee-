@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard | Smiley Coffee (หลังบ้าน)</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --pink: #e94b7a; --pink-dark: #c9325f; --pink-soft: #fde4ec; --brown: #3b1f17; --brown-dark: #2a140e; --cream: #fff8f3; --line: #f1d6cc;
+      --c-shop: #e94b7a; --c-web: #06c755; --c-lm: #f39c12; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Kanit', sans-serif; background: var(--cream); color: #3a2a25; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .login { position: fixed; inset: 0; display: grid; place-items: center; background: linear-gradient(135deg, var(--brown), var(--brown-dark)); z-index: 50; padding: 20px; }
+    .login form { background: #fff; border-radius: 24px; padding: 30px 26px; width: min(360px, 100%); text-align: center; }
+    .login img { width: 70px; height: 70px; border-radius: 50%; background: var(--pink-soft); }
+    .login h1 { font-size: 1.3rem; color: var(--brown); margin: 8px 0 2px; }
+    .login p { font-size: .88rem; color: #8a7069; margin-bottom: 16px; }
+    .login input { width: 100%; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; outline: none; text-align: center; font-size: 1.05rem; }
+    .login input:focus { border-color: var(--pink); }
+    .login button { width: 100%; margin-top: 12px; border: 0; background: var(--pink); color: #fff; font-weight: 600; padding: 12px; border-radius: 14px; }
+    .login .err { color: #c0392b; font-size: .85rem; min-height: 1.3em; margin-top: 8px; }
+
+    .top { background: var(--brown-dark); color: #fff; padding: 12px 0; position: sticky; top: 0; z-index: 20; }
+    .wrap { width: min(1200px, 94%); margin: 0 auto; }
+    .top .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 1.05rem; }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; background: #fff; }
+    .brand small { font-weight: 400; opacity: .7; font-size: .8rem; display: block; }
+    .top .acts { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .top .acts a, .top .acts button { border: 0; background: rgba(255,255,255,.1); color: #fff; padding: 7px 14px; border-radius: 999px; font-size: .88rem; }
+    .top .acts .pos { background: var(--pink); font-weight: 500; }
+
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 20px 0 16px; }
+    .bar h1 { font-size: 1.4rem; color: var(--brown); margin-right: auto; }
+    .range { display: inline-flex; background: #fff; border: 2px solid var(--line); border-radius: 999px; padding: 3px; flex-wrap: wrap; }
+    .range button { border: 0; background: none; padding: 6px 14px; border-radius: 999px; font-size: .9rem; color: var(--brown); }
+    .range button.on { background: var(--brown); color: #fff; }
+    .bar input[type=date] { border: 2px solid var(--line); border-radius: 12px; padding: 5px 10px; background: #fff; }
+    .upd { font-size: .8rem; color: #a08a83; width: 100%; text-align: right; }
+
+    .kpis { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 14px; }
+    .kpi { background: #fff; border-radius: 20px; padding: 16px 18px; box-shadow: 0 6px 18px rgba(59,31,23,.06); position: relative; overflow: hidden; }
+    .kpi .l { font-size: .88rem; color: #8a7069; display: flex; align-items: center; gap: 6px; }
+    .kpi .v { font-size: 1.9rem; font-weight: 700; color: var(--brown); line-height: 1.2; margin-top: 4px; }
+    .kpi .s { font-size: .85rem; color: #8a7069; }
+    .kpi .s b { color: var(--brown); }
+    .kpi.total { background: linear-gradient(130deg, var(--brown), var(--brown-dark)); color: #fff; }
+    .kpi.total .l, .kpi.total .s { color: rgba(255,255,255,.75); }
+    .kpi.total .v, .kpi.total .s b { color: #fff; }
+    .kpi .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .kpi .meter { height: 6px; background: #f4ece8; border-radius: 6px; margin-top: 10px; overflow: hidden; }
+    .kpi .meter i { display: block; height: 100%; border-radius: 6px; }
+
+    .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-top: 14px; }
+    .card { background: #fff; border-radius: 20px; padding: 16px 18px; box-shadow: 0 6px 18px rgba(59,31,23,.06); min-width: 0; }
+    .card h2 { font-size: 1.05rem; color: var(--brown); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card h2 small { font-size: .8rem; font-weight: 400; color: #a08a83; }
+    .chart { position: relative; height: 280px; }
+    .chart.sm { height: 220px; }
+    .top10 { display: grid; gap: 7px; }
+    .top10 .row { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; font-size: .9rem; }
+    .top10 .rk { font-weight: 700; color: var(--pink); text-align: center; }
+    .top10 .bar2 { position: relative; height: 26px; background: #fbf3ef; border-radius: 8px; overflow: hidden; }
+    .top10 .bar2 i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #f6b7c9, var(--pink)); border-radius: 8px; }
+    .top10 .bar2 span { position: relative; padding-left: 8px; line-height: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; font-size: .85rem; }
+    .top10 .n { font-weight: 600; min-width: 64px; text-align: right; font-size: .85rem; }
+    .none { color: #b2a29c; text-align: center; padding: 30px 0; font-size: .9rem; }
+
+    .lm form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lm label { font-size: .82rem; color: #8a7069; display: grid; gap: 3px; }
+    .lm input { border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; width: 100%; outline: none; }
+    .lm input:focus { border-color: var(--c-lm); }
+    .lm .full { grid-column: 1 / -1; }
+    .lm button { grid-column: 1 / -1; border: 0; background: var(--c-lm); color: #fff; font-weight: 600; padding: 10px; border-radius: 12px; }
+    .lm .hint { font-size: .78rem; color: #a08a83; margin-top: 8px; }
+    .lm .msg { font-size: .85rem; color: #1f8a46; min-height: 1.2em; margin-top: 4px; }
+
+    .orders { display: grid; gap: 10px; max-height: 520px; overflow-y: auto; }
+    .od { border: 2px solid #f3e4de; border-radius: 14px; padding: 10px 12px; font-size: .88rem; }
+    .od.new { border-color: var(--c-web); background: #f1fbf4; }
+    .od .h { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .od .h b { color: var(--brown); }
+    .od .it { color: #6d5650; margin: 4px 0; line-height: 1.5; }
+    .od .f { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .od .st { font-size: .75rem; padding: 2px 10px; border-radius: 999px; background: #eee; }
+    .od .st.ใหม่ { background: var(--c-web); color: #fff; }
+    .od .st.ทำแล้ว { background: #f39c12; color: #fff; }
+    .od .f button { border: 0; background: var(--brown); color: #fff; border-radius: 999px; padding: 4px 12px; font-size: .8rem; }
+    .od .f a { color: var(--pink-dark); font-size: .82rem; margin-left: auto; }
+
+    .loading { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: var(--brown); color: #fff; padding: 6px 16px; border-radius: 999px; font-size: .85rem; z-index: 30; }
+    footer { text-align: center; color: #b2a29c; font-size: .8rem; padding: 30px 0; }
+
+    @media (max-width: 960px) { .kpis { grid-template-columns: 1fr 1fr; } .grid2 { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .kpi .v { font-size: 1.5rem; } .range button { padding: 5px 10px; font-size: .84rem; } }
+  </style>
+</head>
+<body>
+  <div class="login" id="login">
+    <form id="loginForm">
+      <img src="images/logo.png" alt="">
+      <h1>Dashboard หลังบ้าน</h1>
+      <p>Smiley Coffee · เฉพาะเจ้าของร้าน</p>
+      <input type="password" id="pw" placeholder="รหัสผ่านหลังบ้าน" autocomplete="current-password" required>
+      <button type="submit">เข้าสู่ระบบ</button>
+      <div class="err" id="loginErr"></div>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <header class="top"><div class="wrap">
+      <div class="brand"><img src="images/logo.png" alt=""><div>Smiley Coffee<small>Dashboard หลังบ้าน</small></div></div>
+      <div class="acts">
+        <a href="pos.html" class="pos">🏪 ขายหน้าร้าน</a>
+        <button type="button" id="csv">⬇ ดาวน์โหลด CSV</button>
+        <a href="index.html" target="_blank">🌐 ดูหน้าเว็บ</a>
+        <button type="button" id="logout">ออกจากระบบ</button>
+      </div>
+    </div></header>
+    <div class="loading" id="loading" hidden>กำลังโหลดข้อมูล...</div>
+
+    <main class="wrap">
+      <div class="bar">
+        <h1>📊 ยอดขาย</h1>
+        <div class="range" id="range">
+          <button type="button" data-r="today" class="on">วันนี้</button>
+          <button type="button" data-r="yday">เมื่อวาน</button>
+          <button type="button" data-r="7">7 วัน</button>
+          <button type="button" data-r="30">30 วัน</button>
+          <button type="button" data-r="month">เดือนนี้</button>
+        </div>
+        <input type="date" id="dFrom" aria-label="ตั้งแต่วันที่"> – <input type="date" id="dTo" aria-label="ถึงวันที่">
+        <div class="upd" id="upd"></div>
+      </div>
+
+      <section class="kpis" id="kpis"></section>
+
+      <div class="grid2">
+        <div class="card"><h2>ยอดขายรายวัน แยกช่องทาง <small>บาท</small></h2><div class="chart"><canvas id="cDaily"></canvas></div></div>
+        <div class="card"><h2>สัดส่วนช่องทาง <small>ตามยอดเงิน</small></h2><div class="chart sm"><canvas id="cShare"></canvas></div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card"><h2>🏆 เมนูขายดี <small>หน้าร้าน + LINE/เว็บ · จำนวนแก้ว</small></h2><div class="top10" id="top10"></div></div>
+        <div class="card"><h2>⏰ ช่วงเวลาขายดี <small>จำนวนแก้ว</small></h2><div class="chart sm"><canvas id="cHour"></canvas></div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card"><h2>💬 ออเดอร์จากเว็บ/LINE <small id="odCount"></small></h2><div class="orders" id="orders"></div></div>
+        <div class="card lm">
+          <h2>🛵 กรอกยอด LINE MAN</h2>
+          <form id="lmForm">
+            <label class="full">วันที่<input type="date" id="lmDate" required></label>
+            <label>ยอดขาย (บาท)<input type="number" id="lmAmt" min="0" step="1" required placeholder="เช่น 1250"></label>
+            <label>จำนวนแก้ว<input type="number" id="lmCups" min="0" step="1" required placeholder="เช่น 22"></label>
+            <label class="full">หมายเหตุ<input id="lmNote" maxlength="100" placeholder="ไม่บังคับ"></label>
+            <button type="submit">บันทึกยอด LINE MAN</button>
+          </form>
+          <div class="msg" id="lmMsg"></div>
+          <p class="hint">ดูยอดได้จากแอป LINE MAN Merchant (Wongnai Merchant App) → รายงานยอดขาย · กรอกวันเดิมซ้ำ = แก้ยอดของวันนั้น</p>
+        </div>
+      </div>
+    </main>
+    <footer>ข้อมูลเก็บใน Google Sheets ของร้าน · อัปเดตอัตโนมัติทุก 1 นาที</footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="menu-data.js?v=4"></script>
+  <script>
+    const API = (window.SHOP || {}).api;
+    const $ = id => document.getElementById(id);
+    const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const CH = [
+      { k: 'หน้าร้าน', ic: '🏪', c: '#e94b7a' },
+      { k: 'LINE/เว็บ', ic: '💬', c: '#06c755' },
+      { k: 'LINE MAN', ic: '🛵', c: '#f39c12' }
+    ];
+    const fmt = n => Math.round(n).toLocaleString('th-TH');
+    const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const th = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Bangkok' }));
+    const TH_M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const short = s => { const [y, m, d] = s.split('-').map(Number); return `${d} ${TH_M[m - 1]}`; };
+    let key = sessionStorage.getItem('smiley-admin') || '', rows = [], charts = {};
+
+    async function post(body) { const r = await fetch(API, { method: 'POST', body: JSON.stringify(body) }); return r.json(); }
+
+    // ---------- เข้าสู่ระบบ ----------
+    $('loginForm').onsubmit = async e => {
+      e.preventDefault();
+      if (!API) { $('loginErr').textContent = 'ยังไม่ได้ตั้งค่า api ใน menu-data.js'; return; }
+      $('loginErr').textContent = 'กำลังตรวจสอบ...';
+      try {
+        const r = await post({ action: 'login', key: $('pw').value });
+        if (!r.ok) { $('loginErr').textContent = 'รหัสผ่านไม่ถูกต้อง'; return; }
+        key = $('pw').value; sessionStorage.setItem('smiley-admin', key); start();
+      } catch (err) { $('loginErr').textContent = 'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'; }
+    };
+    $('logout').onclick = () => { sessionStorage.removeItem('smiley-admin'); location.reload(); };
+
+    // ---------- ช่วงวันที่ ----------
+    function setRange(r) {
+      const t = th(), a = new Date(t), b = new Date(t);
+      if (r === 'yday') { a.setDate(a.getDate() - 1); b.setDate(b.getDate() - 1); }
+      else if (r === '7') a.setDate(a.getDate() - 6);
+      else if (r === '30') a.setDate(a.getDate() - 29);
+      else if (r === 'month') a.setDate(1);
+      $('dFrom').value = ymd(a); $('dTo').value = ymd(b);
+      document.querySelectorAll('#range button').forEach(x => x.classList.toggle('on', x.dataset.r === r));
+      load();
+    }
+    document.querySelectorAll('#range button').forEach(b => b.onclick = () => setRange(b.dataset.r));
+    ['dFrom', 'dTo'].forEach(id => $(id).onchange = () => { document.querySelectorAll('#range button').forEach(x => x.classList.remove('on')); load(); });
+
+    async function load(silent) {
+      if (!silent) $('loading').hidden = false;
+      try {
+        const r = await (await fetch(`${API}?key=${encodeURIComponent(key)}&from=${$('dFrom').value}&to=${$('dTo').value}`)).json();
+        if (!r.ok) { if (r.error === 'key') { sessionStorage.removeItem('smiley-admin'); location.reload(); } return; }
+        rows = r.rows; render();
+        $('upd').textContent = 'อัปเดตล่าสุด ' + th().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+      } catch (e) { $('upd').textContent = '⚠️ โหลดข้อมูลไม่ได้ ลองใหม่อีกครั้ง'; }
+      $('loading').hidden = true;
+    }
+
+    // ---------- วาดหน้า ----------
+    function render() {
+      const sum = (f, x = rows) => x.filter(f).reduce((s, r) => s + r.amount, 0);
+      const cups = (f, x = rows) => x.filter(f).reduce((s, r) => s + r.qty, 0);
+      const bills = f => new Set(rows.filter(f).map(r => r.no)).size;
+      const total = sum(() => true), tCups = cups(() => true);
+      const days = Math.max(1, Math.round((new Date($('dTo').value) - new Date($('dFrom').value)) / 864e5) + 1);
+      $('kpis').innerHTML = `
+        <div class="kpi total"><div class="l">💰 ยอดขายรวม</div><div class="v">${fmt(total)}.-</div>
+          <div class="s"><b>${fmt(tCups)}</b> แก้ว${days > 1 ? ` · เฉลี่ย <b>${fmt(total / days)}</b>.-/วัน` : ''}</div></div>` +
+        CH.map(c => {
+          const s = sum(r => r.ch === c.k), n = cups(r => r.ch === c.k), pct = total ? s / total * 100 : 0;
+          const extra = c.k === 'LINE MAN' ? '' : ` · <b>${bills(r => r.ch === c.k)}</b> บิล`;
+          return `<div class="kpi"><div class="l"><span class="dot" style="background:${c.c}"></span>${c.ic} ${c.k}</div>
+            <div class="v">${fmt(s)}.-</div><div class="s"><b>${fmt(n)}</b> แก้ว${extra} · ${pct.toFixed(0)}%</div>
+            <div class="meter"><i style="width:${pct}%;background:${c.c}"></i></div></div>`;
+        }).join('');
+
+      // กราฟรายวัน
+      const dates = [];
+      for (let d = new Date($('dFrom').value); ymd(d) <= $('dTo').value; d.setDate(d.getDate() + 1)) dates.push(ymd(d));
+      draw('cDaily', {
+        type: 'bar',
+        data: { labels: dates.map(short), datasets: CH.map(c => ({ label: c.ic + ' ' + c.k, backgroundColor: c.c, borderRadius: 6, data: dates.map(d => sum(r => r.ch === c.k && r.date === d)) })) },
+        options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true } },
+          plugins: { legend: { position: 'bottom' }, tooltip: { callbacks: { footer: it => 'รวม ' + fmt(it.reduce((s, x) => s + x.parsed.y, 0)) + '.-' } } } }
+      });
+      // สัดส่วน
+      draw('cShare', {
+        type: 'doughnut',
+        data: { labels: CH.map(c => c.ic + ' ' + c.k), datasets: [{ data: CH.map(c => sum(r => r.ch === c.k)), backgroundColor: CH.map(c => c.c), borderWidth: 3, borderColor: '#fff' }] },
+        options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { position: 'bottom' } } }
+      });
+      // เมนูขายดี
+      const by = {};
+      rows.filter(r => r.ch !== 'LINE MAN').forEach(r => { const k = r.name + (r.v ? ' (' + r.v + ')' : ''); by[k] = (by[k] || 0) + r.qty; });
+      const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 10), max = top[0]?.[1] || 1;
+      $('top10').innerHTML = top.length ? top.map(([n, q], i) => `<div class="row"><span class="rk">${i + 1}</span><div class="bar2"><i style="width:${q / max * 100}%"></i><span>${esc(n)}</span></div><span class="n">${q} แก้ว</span></div>`).join('')
+        : '<div class="none">ยังไม่มีข้อมูลในช่วงนี้</div>';
+      // ช่วงเวลา
+      const hours = Array.from({ length: 12 }, (_, i) => i + 7), hc = hours.map(() => [0, 0]);
+      rows.filter(r => r.ts && r.ch !== 'LINE MAN').forEach(r => {
+        const h = new Date(new Date(r.ts).toLocaleString('en-US', { timeZone: 'Asia/Bangkok' })).getHours(), i = hours.indexOf(h);
+        if (i >= 0) hc[i][r.ch === 'หน้าร้าน' ? 0 : 1] += r.qty;
+      });
+      draw('cHour', {
+        type: 'bar',
+        data: { labels: hours.map(h => h + ':00'), datasets: [{ label: '🏪 หน้าร้าน', backgroundColor: CH[0].c, borderRadius: 5, data: hc.map(x => x[0]) }, { label: '💬 LINE/เว็บ', backgroundColor: CH[1].c, borderRadius: 5, data: hc.map(x => x[1]) }] },
+        options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } }, plugins: { legend: { position: 'bottom' } } }
+      });
+      orders();
+    }
+    function draw(id, cfg) {
+      if (typeof Chart === 'undefined') return;
+      Chart.defaults.font.family = 'Kanit, sans-serif';
+      if (charts[id]) charts[id].destroy();
+      charts[id] = new Chart($(id), cfg);
+    }
+
+    // ---------- ออเดอร์จากเว็บ ----------
+    function orders() {
+      const g = {};
+      rows.filter(r => r.ch === 'LINE/เว็บ').forEach(r => { (g[r.no] = g[r.no] || { ...r, items: [], sum: 0 }).items.push(r); g[r.no].sum += r.amount; });
+      const list = Object.values(g).sort((a, b) => b.ts - a.ts);
+      $('odCount').textContent = list.length ? `${list.length} ออเดอร์ · ใหม่ ${list.filter(o => o.status === 'ใหม่').length}` : '';
+      const next = { 'ใหม่': 'ทำแล้ว', 'ทำแล้ว': 'รับแล้ว' };
+      $('orders').innerHTML = list.length ? list.map(o => `
+        <div class="od ${o.status === 'ใหม่' ? 'new' : ''}">
+          <div class="h"><b>#${esc(o.no)} · ${esc(o.cust)}</b><span>${new Date(o.ts).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span></div>
+          <div class="it">${o.items.map(i => `${esc(i.name)} (${esc(i.v)}) ×${i.qty}${i.sweet ? ' · ' + esc(i.sweet) : ''}${i.tops ? ' · +' + esc(i.tops) : ''}`).join('<br>')}</div>
+          <div class="f"><span class="st ${esc(o.status)}">${esc(o.status)}</span><b>${fmt(o.sum)}.-</b><span>· ${esc(o.pay)} · มารับ ${esc(o.pick)}</span>
+            ${next[o.status] ? `<button type="button" data-no="${esc(o.no)}" data-s="${next[o.status]}">✓ ${next[o.status]}</button>` : ''}
+            <a href="tel:${esc(o.tel)}">📞 ${esc(o.tel)}</a></div>
+        </div>`).join('') : '<div class="none">ยังไม่มีออเดอร์จากเว็บในช่วงนี้</div>';
+      $('orders').querySelectorAll('button[data-no]').forEach(b => b.onclick = async () => {
+        b.disabled = true; b.textContent = '...';
+        try { await post({ action: 'status', key, no: b.dataset.no, status: b.dataset.s }); } catch (e) {}
+        load(true);
+      });
+    }
+
+    // ---------- กรอกยอด LINE MAN ----------
+    $('lmForm').onsubmit = async e => {
+      e.preventDefault();
+      $('lmMsg').textContent = 'กำลังบันทึก...';
+      try {
+        const r = await post({ action: 'lineman', key, date: $('lmDate').value, amount: $('lmAmt').value, cups: $('lmCups').value, note: $('lmNote').value });
+        $('lmMsg').textContent = r.ok ? `✓ บันทึกยอด LINE MAN วันที่ ${short($('lmDate').value)} แล้ว` : 'บันทึกไม่สำเร็จ';
+        if (r.ok) { $('lmAmt').value = ''; $('lmCups').value = ''; $('lmNote').value = ''; load(true); }
+      } catch (err) { $('lmMsg').textContent = 'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'; }
+    };
+
+    // ---------- ดาวน์โหลด CSV ----------
+    $('csv').onclick = () => {
+      const head = ['วันที่', 'เวลา', 'ช่องทาง', 'เลขออเดอร์', 'เมนู', 'แบบ', 'ความหวาน', 'ท็อปปิ้ง', 'จำนวนแก้ว', 'ยอดเงิน', 'ชำระ', 'สถานะ'];
+      const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const lines = rows.map(r => [r.date, r.ts ? new Date(r.ts).toLocaleTimeString('th-TH') : '', r.ch, r.no, r.name, r.v, r.sweet, r.tops, r.qty, r.amount, r.pay, r.status].map(q).join(','));
+      const blob = new Blob(['\ufeff' + [head.join(','), ...lines].join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `smiley-sales-${$('dFrom').value}_${$('dTo').value}.csv`; a.click();
+    };
+
+    function start() {
+      $('login').hidden = true; $('app').hidden = false;
+      $('lmDate').value = ymd(th());
+      setRange('today');
+      setInterval(() => load(true), 60000);
+    }
+    if (key && API) start();
+  </script>
+</body>
+</html>
