@@ -183,10 +183,30 @@
 
   // ---------- ปิดดรอปดาวน์ "สำหรับผู้ดูแลระบบ" เมื่อกดที่อื่น หรือกด Esc ----------
   const closeAdmin = except => document.querySelectorAll('.nav-admin.open').forEach(n => {
-    if (n === except) return; n.classList.remove('open'); const b = n.querySelector('button'); if (b) b.setAttribute('aria-expanded', 'false');
+    if (n === except) return; n.classList.remove('open'); const b = n.querySelector('button'); if (b) { b.setAttribute('aria-expanded', 'false'); b.blur(); }
   });
   document.addEventListener('click', e => closeAdmin(e.target.closest && e.target.closest('.nav-admin')));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAdmin(null); });
+  // ไม่ได้เข้าระบบ = ปุ่มกลับเป็นปกติเอง
+  //  - เอาเมาส์ออกจากเมนู (คอม) → ปิดภายใน 0.4 วินาที
+  //  - เปิดค้างไว้เฉย ๆ 6 วินาที → ปิดเอง
+  //  - กดเข้า Admin / POS แล้วกด "ย้อนกลับ" มาหน้านี้ → ปิดไว้แล้ว
+  document.querySelectorAll('.nav-admin').forEach(n => {
+    let t = 0;
+    const later = ms => { clearTimeout(t); t = setTimeout(() => { if (n.classList.contains('open')) closeAdmin(null); n.querySelector('button')?.blur(); }, ms); };
+    n.addEventListener('click', () => later(6000));
+    n.addEventListener('mouseenter', () => clearTimeout(t));
+    n.addEventListener('mouseleave', () => { if (matchMedia('(hover: hover) and (min-width: 901px)').matches) later(400); });
+    n.querySelectorAll('.nav-admin-sub a').forEach(a => a.addEventListener('click', () => closeAdmin(null)));
+  });
+  // กดเมนูไหนก็ได้ในแถบเมนู → ปิดดรอปดาวน์ และพับเมนูมือถือ (☰) ให้ด้วย
+  document.querySelectorAll('header .menu a').forEach(a => a.addEventListener('click', () => {
+    closeAdmin(null);
+    a.blur();                                   // ไม่ให้ปุ่มที่กดค้างสถานะไว้
+    document.querySelector('header .menu')?.classList.remove('open');
+  }));
+  addEventListener('hashchange', () => closeAdmin(null));
+  addEventListener('pageshow', () => { closeAdmin(null); document.activeElement?.closest?.('.nav-admin') && document.activeElement.blur(); });
 
   const go = () => { ticker(); popup(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
