@@ -6,7 +6,7 @@
 // ข้อมูลร้าน
 var SHOP = {
   name: 'Smiley Coffee',
-  line: 'https://line.me/ti/p/~SmileyCoffee',          // แชท LINE ร้าน
+  line: 'https://line.me/ti/p/Do-YrM1y-Y',          // แชท LINE ร้าน
   lineman: 'https://www.wongnai.com/delivery/businesses/2894984Nn/order',
   promptpay: '0863376712',                              // เลขพร้อมเพย์ (เบอร์มือถือ หรือเลขบัตรประชาชน 13 หลัก)
   phone: '086-337-6712',
